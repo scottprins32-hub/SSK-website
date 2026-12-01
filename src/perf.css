@@ -304,7 +304,7 @@ html[data-theme=donker] .ft2{--ft-bg:#000;--ft-fg:#a8a8a8;--ft-strong:#fff;--ft-
 @media (max-width:700px){.heri2-type{font-size:clamp(28px,9vw,40px)}}
 
 /* ---------- the official logo, large, in the footer ---------- */
-.ftr-mark span:first-child{color:var(--ft-strong,#fff);line-height:0}
+.ftr-mark span:first-child{line-height:0}
 .ftr-mark .logo-m{height:.74em}
 @media (max-width:380px){.hdr .logo i{display:none}}
 
