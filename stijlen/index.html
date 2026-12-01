@@ -46,11 +46,12 @@ h1{font:800 clamp(40px,6vw,76px)/.95 var(--display);text-transform:uppercase;mar
 .st span{color:var(--muted)}
 .st em{font-style:normal;margin-top:8px;font:700 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 @media (max-width:700px){.grid{grid-template-columns:1fr}}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo .lgsvg{height:.9em;width:auto;flex:none;display:block}.logo small{margin-left:0}
 </style>
 </head>
 <body>
 <div class="w top"><div class="kick">Conceptontwerpen · SSK Europe</div><h1>Vier stijlen voor de homepage</h1><p>Dezelfde webshop in vier verschillende vormgevingen. Alle producten, prijzen en links komen uit de webshop. Klik een stijl om hem te bekijken; ze werken ook op de telefoon. De huidige versie staat op <a href="../">de homepage</a>.</p></div>
 <main class="w grid"><a class="st" href="1-clean.html"><div class="im" style="background:#f5f5f5"><img src="img/2410112359.webp" alt=""></div><div class="tx"><small>Stijl 1 van 4</small><b>Clean</b><span>Wit canvas, grote beeldvlakken, ronde knoppen, carrousels van rand tot rand</span><em>Bekijk stijl 1 &rarr;</em></div></a><a class="st" href="2-performance.html"><div class="im" style="background:#0b0b0b"><img src="img/2410122391.webp" alt=""></div><div class="tx"><small>Stijl 2 van 4</small><b>Performance</b><span>Zwart, wit en rood, brede zware kapitalen, harde randen, strakke rasters</span><em>Bekijk stijl 2 &rarr;</em></div></a><a class="st" href="3-game-ready.html"><div class="im" style="background:#2c6e2a"><img src="img/glove-zwart-goud.webp" alt=""></div><div class="tx"><small>Stijl 3 van 4</small><b>Game Ready</b><span>In de lijn van SSK USA: handschoenen op het veld, kwastletters, fototegels</span><em>Bekijk stijl 3 &rarr;</em></div></a><a class="st" href="4-heritage.html"><div class="im" style="background:#f3f1f0"><img src="img/2382787655.webp" alt=""></div><div class="tx"><small>Stijl 4 van 4</small><b>Heritage</b><span>Zachte neutrale tinten met één rood, afgeronde kaarten, ronde categoriefoto's</span><em>Bekijk stijl 4 &rarr;</em></div></a></main>
-
+<script>document.querySelectorAll('.lgsvg').forEach(function(e){var a=e,c;while(a){c=getComputedStyle(a).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')break;a=a.parentElement;c='';}var m=(c||'rgb(255,255,255)').match(/[\d.]+/g).map(Number);if((.2126*m[0]+.7152*m[1]+.0722*m[2])/255<.5){e.style.setProperty('--lm','#f5f5f2');e.style.setProperty('--lt','#f5f5f2');}});</script>
 </body>
 </html>

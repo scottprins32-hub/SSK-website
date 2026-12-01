@@ -261,3 +261,7 @@ html[data-theme=licht] .hdr .search .ui{color:var(--g500)}
 .hdr,.ftr{--lm:#f5f5f2;--lt:#f5f5f2}
 .hdr.light,.ftr.ft2,html[data-theme=licht] .hdr,html[data-theme=licht] .ftr{--lm:#2b2a28;--lt:#e31e25}
 html[data-theme=donker] .ftr,html[data-theme=donker] .drawer{--lm:#f5f5f2;--lt:#f5f5f2}
+/* The footer logo rises out of a mask instead of fading in: a half-transparent logo would show other colours. */
+.js .ftr-mark.rv{overflow:hidden}
+.js .ftr-mark.rv span:first-child{opacity:1;transform:translateY(140%)}
+.js .ftr-mark.rv.in span:first-child{transform:none}
