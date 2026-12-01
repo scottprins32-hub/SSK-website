@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSK logo reveals</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+<style>
+@font-face{font-family:'Archivo Wide';src:url(../assets/fonts/archivo-wide-900.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fonts/barlow-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fonts/barlow-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(../assets/fonts/barlow-condensed-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(../assets/fonts/ibm-plex-mono-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--bg:#EDEDEA;--ink:#0A0A0A;--mut:#5d5d5d;--line:#D6D6D2;--red:#C8102E;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{padding:56px 0 28px}
+.kick{font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+h1{font:900 clamp(32px,5vw,64px)/.92 'Archivo Wide',sans-serif;text-transform:uppercase;letter-spacing:-.03em;margin:12px 0 16px}
+.lead{max-width:62ch;color:var(--mut)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0 8px}
+.rule{background:var(--card);border:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.rule .sw{grid-row:1/3;width:96px;height:44px;display:grid;place-items:center;padding:8px 10px}
+.rule b{font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.rule small{color:var(--mut);font-size:13px;line-height:1.3}
+.rule.no b{color:var(--red)}
+.rule .sw .lg{width:100%}
+.opts{display:grid;gap:22px;padding:22px 0 80px}
+.opt{background:var(--card);border:1px solid var(--line)}
+.stage{position:relative;overflow:hidden;aspect-ratio:16/7;display:grid;place-items:center;background:#fff;--lm:#2b2a28;--lt:#e31e25;isolation:isolate}
+.stage.dark{background:#0A0A0A;--lm:#f5f5f2;--lt:#f5f5f2}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}
+.bar h2{font:900 20px/1 'Archivo Wide',sans-serif;text-transform:uppercase;letter-spacing:-.02em;display:flex;gap:12px;align-items:baseline}
+.bar h2 span{font:600 13px/1 'IBM Plex Mono',monospace;color:var(--red);letter-spacing:0}
+.bar p{color:var(--mut);font-size:14px;margin-top:6px;max-width:64ch}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{height:38px;padding:0 14px;border:1px solid var(--line);background:#fff;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.ctl button:hover{border-color:var(--ink)}
+.ctl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ctl .play{background:var(--red);border-color:var(--red);color:#fff}
+.ctl .play:hover{background:#A00D24;border-color:#A00D24}
+/* the logo: every part is its own layer with the full viewBox, clipped to its own box */
+.lg{position:relative;width:min(62%,640px);aspect-ratio:1199.828/256.8202}
+.lg .part{position:absolute;inset:0}
+.lg svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+/* 01 slab */
+.slab{position:absolute;z-index:2;top:-10%;bottom:-10%;left:0;width:22%;background:var(--red);transform:translateX(-160%) skewX(-14deg);pointer-events:none}
+/* 02 pitch */
+.ball{position:absolute;z-index:2;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none}
+.ball:before,.ball:after{content:'';position:absolute;top:4px;bottom:4px;width:14px;border:2px dashed var(--red);border-radius:50%}
+.ball:before{left:-7px;border-left:0;border-top:0;border-bottom:0}
+.ball:after{right:-7px;border-right:0;border-top:0;border-bottom:0}
+/* 03 seam */
+.seam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:-1}
+.stage .two{position:relative;width:min(62%,640px);aspect-ratio:1199.828/256.8202}
+.stage .two .lg{position:absolute;inset:0;width:100%}
+/* 04 opener */
+.stage.op{background:#0A0A0A}
+.op .site{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.op .cover{position:absolute;inset:0;background:#0A0A0A;display:grid;place-items:center;align-content:center;gap:22px;--lm:#f5f5f2;--lt:#f5f5f2}
+.op .cover .lg{width:min(44%,440px)}
+.op .prog{width:min(44%,440px);height:3px;background:rgba(255,255,255,.12)}
+.op .prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.op .skip{position:absolute;right:16px;bottom:14px;font:600 12px/1 'IBM Plex Mono',monospace;color:rgba(255,255,255,.55)}
+/* 05 scroll */
+.stage.sc{display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sc .tall{height:170%;display:grid;grid-template-rows:auto 1fr auto}
+.sc .hint{padding:28px;font:700 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center}
+.sc .hint i{display:inline-block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
+.sc .foot{padding:28px 28px 34px;border-top:1px solid var(--line);display:grid;gap:18px}
+.sc.dark .foot{border-color:#262626}
+.sc .foot .lg{width:100%;max-width:none}
+.sc .links{display:flex;gap:28px;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* 06 stamp */
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1}
+.ring i{position:absolute;left:-1px;top:0;width:2px;height:26px;background:var(--red);transform-origin:50% 0;opacity:0}
+.stage.dark .ring i{background:#6b6b6b}
+.note{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media (max-width:760px){.rules{grid-template-columns:1fr}.stage{aspect-ratio:4/3}.lg,.stage .two{width:82%}.op .cover .lg,.op .prog{width:70%}}
+@media (prefers-reduced-motion:reduce){.sc .hint i{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="kick">SSK Europe · intern</div>
+  <h1>Logo reveals</h1>
+  <p class="lead">Zes manieren om het SSK-logo op de site te laten verschijnen. Klik op <b>Opnieuw</b> om een reveal nog eens te zien en wissel tussen een lichte en een donkere achtergrond. Het logo zelf verandert nooit van kleur of vorm: alleen maskers, schuiven en gelijkmatig schalen.</p>
+  <div class="rules">
+    <div class="rule"><div class="sw" style="background:#fff;--lm:#2b2a28;--lt:#e31e25" data-logo></div><b>Origineel</b><small>Zwarte S, rode letters. Op lichte achtergronden.</small></div>
+    <div class="rule"><div class="sw" style="background:#0A0A0A;--lm:#f5f5f2;--lt:#f5f5f2" data-logo></div><b>Helemaal wit</b><small>Op donkere achtergronden en foto's.</small></div>
+    <div class="rule no"><div class="sw" style="background:var(--bg)"><span style="font:700 28px/1 'Barlow Condensed';color:var(--red)">×</span></div><b>Niet toegestaan</b><small>Andere kleuren, mengvormen (bv. witte S met rode letters), omlijnd, uitgerekt of scheef.</small></div>
+  </div>
+</div></header>
+
+<main class="wrap opts" id="opts"></main>
+<p class="wrap note">Deze pagina staat niet in het menu van de site. Kies een optie, dan zet ik die op de site.</p>
+
+<script>
+const PARTS = /*PARTS*/;
+const VB = '0 0 1199.828 256.8202';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const inset = b => `inset(${b.t}% ${100 - b.r}% ${100 - b.b}% ${b.l}%)`;
+// One layer per part, clipped to its own box (the letters overlap in x).
+const logo = () => `<div class="lg" role="img" aria-label="SSK">${PARTS.map((p, i) => `<div class="part" data-i="${i}" style="clip-path:${inset(p.box)}"><svg viewBox="${VB}" aria-hidden="true"><g transform="translate(1 255.82) scale(1 -1)"><path fill-rule="evenodd" style="fill:var(--${p.c === 'm' ? 'lm' : 'lt'})" d="${p.d}"/></g></svg></div>`).join('')}</div>`;
+document.querySelectorAll('[data-logo]').forEach(el => el.innerHTML = logo());
+const svgs = el => [...el.querySelectorAll('.part svg')];
+const SNAP = 'cubic-bezier(.77,0,.18,1)', OUT = 'cubic-bezier(.2,.8,.2,1)', BACK = 'cubic-bezier(.2,.9,.25,1.25)';
+
+const OPTS = [
+  { n: '01', name: 'Snede', where: 'Paginawissel of de hero bij de eerste keer laden. Sluit aan op de rode diagonaal die de site al gebruikt.',
+    html: () => `<div class="slab"></div>${logo()}`,
+    run(s) {
+      // The slab's middle is the cut: the logo appears exactly where the slab has just passed.
+      const slab = s.querySelector('.slab'), lg = s.querySelector('.lg'), st = s.getBoundingClientRect(), r = lg.getBoundingClientRect();
+      const w = slab.offsetWidth, L = r.left - st.left, LW = r.width, x0 = -w * 1.6, x1 = st.width + w * .6;
+      const at = x => (x + w / 2 - x0 - w / 2) / (x1 - x0);  // eased progress at which the slab's middle reaches x
+      const o1 = at(L - w / 2), o2 = at(L + LW - w / 2);
+      const T = { duration: 1300, easing: SNAP, fill: 'both' };
+      return [
+        slab.animate([{ transform: `translateX(${x0}px) skewX(-14deg)` }, { transform: `translateX(${x1}px) skewX(-14deg)` }], T),
+        lg.animate([{ clipPath: 'inset(-20% 100% -20% 0)', offset: 0 }, { clipPath: 'inset(-20% 100% -20% 0)', offset: o1 }, { clipPath: 'inset(-20% 0% -20% 0)', offset: o2 }, { clipPath: 'inset(-20% 0% -20% 0)', offset: 1 }], T)
+      ];
+    } },
+  { n: '02', name: 'Worp', where: 'Homepage-hero. Een bal vliegt in en raakt de S; daarna komen de letters één voor één omhoog.',
+    html: () => `<div class="ball"></div>${logo()}`,
+    run(s) {
+      const ball = s.querySelector('.ball'), sv = svgs(s), st = s.getBoundingClientRect(), mk = s.querySelector('.part[data-i="0"]').getBoundingClientRect();
+      const tx = mk.left - st.left + mk.width * .55, ty = mk.top - st.top + mk.height * .5, sx = -40, sy = st.height * .85;
+      const out = [ball.animate([
+        { transform: `translate(${sx}px,${sy}px) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${(sx + tx) / 2}px,${st.height * .08}px) rotate(300deg)`, opacity: 1, offset: .5 },
+        { transform: `translate(${tx}px,${ty}px) rotate(620deg) scale(1)`, opacity: 1, offset: .92 },
+        { transform: `translate(${tx}px,${ty}px) rotate(620deg) scale(0)`, opacity: 1 }], { duration: 720, easing: 'cubic-bezier(.4,.1,.6,1)', fill: 'both' })];
+      out.push(sv[0].animate([{ transform: 'translateX(-55%)' }, { transform: 'none' }], { duration: 520, delay: 640, easing: OUT, fill: 'both' }));
+      sv.slice(1).forEach((el, i) => out.push(el.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 560, delay: 760 + i * 70, easing: BACK, fill: 'both' })));
+      return out;
+    } },
+  { n: '03', name: 'Naad', where: 'Over-ons / heritage-blok of als scheiding tussen secties. Twee helften schuiven als een naad in elkaar.',
+    html: () => `<div class="seam"></div><div class="two"><div class="h1">${logo()}</div><div class="h2">${logo()}</div></div>`,
+    run(s) {
+      const seam = s.querySelector('.seam'), [a, b] = s.querySelectorAll('.two .lg');
+      a.style.clipPath = 'inset(-5% -5% 50% -5%)'; b.style.clipPath = 'inset(50% -5% -5% -5%)';
+      return [
+        seam.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1, offset: .6 }, { transform: 'scaleX(1)', opacity: 0 }], { duration: 1300, easing: OUT, fill: 'both' }),
+        a.animate([{ transform: 'translateX(-130%)' }, { transform: 'none' }], { duration: 900, delay: 200, easing: SNAP, fill: 'both' }),
+        b.animate([{ transform: 'translateX(130%)' }, { transform: 'none' }], { duration: 900, delay: 200, easing: SNAP, fill: 'both' })
+      ];
+    } },
+  { n: '04', name: 'Opener', dark: true, where: 'Eén keer per bezoek, over de al geladen pagina. Kost de bezoeker ongeveer 1,5 seconde, dus alleen met een "overslaan" en niet bij elke klik.',
+    html: () => `<img class="site" src="site.webp" alt="" width="1200" height="750"><div class="cover">${logo()}<div class="prog"><i></i></div><span class="skip">Klik om over te slaan</span></div>`,
+    run(s) {
+      const cover = s.querySelector('.cover'), sv = svgs(s), bar = s.querySelector('.prog i');
+      const out = sv.map((el, i) => el.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 620, delay: 120 + i * 80, easing: OUT, fill: 'both' }));
+      out.push(bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: 300, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'both' }));
+      out.push(cover.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 650, delay: 1350, easing: SNAP, fill: 'both' }));
+      cover.onclick = () => out.forEach(a => a.finish());
+      return out;
+    } },
+  { n: '05', name: 'Scroll', where: 'Footer. De letters schuiven omhoog terwijl je naar beneden scrollt; scroll terug en ze zakken weer weg. Scroll in het vak.',
+    html: () => `<div class="tall"><div class="hint"><i></i> Scroll naar beneden</div><div></div><div class="foot"><div class="links"><span>Shop</span><span>Service</span><span>Voor clubs</span></div>${logo()}</div></div>`,
+    scroll: true,
+    run(s) {
+      const sv = svgs(s), lg = s.querySelector('.lg');
+      const upd = () => {
+        const sr = s.getBoundingClientRect(), r = lg.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (sr.bottom - r.top) / (r.height * 1.6)));
+        sv.forEach((el, i) => { const k = Math.max(0, Math.min(1, (p - i * .09) / .55)); el.style.transform = `translateY(${((1 - k) * 105).toFixed(1)}%)`; });
+      };
+      s.onscroll = upd; s.scrollTop = 0; upd();
+      return [];
+    } },
+  { n: '06', name: 'Stempel', where: 'Bevestigingen en kleine momenten, bijvoorbeeld na het versturen van een offerte-aanvraag of in de customizer bij "ontwerp delen".',
+    html: () => `<div class="ring">${Array.from({ length: 10 }, (_, i) => `<i style="transform:rotate(${i * 36}deg) translateY(70px)"></i>`).join('')}</div>${logo()}`,
+    run(s) {
+      const lg = s.querySelector('.lg'), rays = [...s.querySelectorAll('.ring i')];
+      const out = [lg.animate([{ transform: 'scale(2.2)', opacity: 0 }, { transform: 'scale(1.6)', opacity: 1, offset: .2 }, { transform: 'scale(.96)', offset: .7 }, { transform: 'scale(1)' }], { duration: 640, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' })];
+      out.push(s.animate([{ transform: 'none' }, { transform: 'translate(-4px,3px)' }, { transform: 'translate(3px,-2px)' }, { transform: 'none' }], { duration: 220, delay: 420 }));
+      rays.forEach((r, i) => out.push(r.animate([
+        { opacity: 0, transform: `rotate(${i * 36}deg) translateY(60px) scaleY(.2)` },
+        { opacity: 1, transform: `rotate(${i * 36}deg) translateY(110px) scaleY(1)`, offset: .4 },
+        { opacity: 0, transform: `rotate(${i * 36}deg) translateY(170px) scaleY(.3)` }], { duration: 650, delay: 430, easing: OUT, fill: 'both' })));
+      return out;
+    } }
+];
+
+const host = document.getElementById('opts');
+host.innerHTML = OPTS.map((o, i) => `<section class="opt" data-k="${i}" aria-labelledby="t${i}">
+  <div class="stage${o.dark ? ' dark op' : ''}${o.scroll ? ' sc' : ''}">${o.html()}</div>
+  <div class="bar"><div><h2 id="t${i}"><span>${o.n}</span>${o.name}</h2><p>${o.where}</p></div>
+    <div class="ctl">${o.scroll ? '' : '<button type="button" class="play">Opnieuw</button>'}${o.dark ? '' : '<button type="button" data-bg="light" aria-pressed="true">Licht</button><button type="button" data-bg="dark" aria-pressed="false">Donker</button>'}</div></div></section>`).join('');
+
+const live = new Map();
+function play(i) {
+  const o = OPTS[i], sec = host.querySelector(`[data-k="${i}"]`), s = sec.querySelector('.stage');
+  (live.get(i) || []).forEach(a => a.cancel());
+  const anims = o.run(s);
+  if (RM) anims.forEach(a => a.finish());
+  live.set(i, anims);
+}
+host.addEventListener('click', e => {
+  const sec = e.target.closest('.opt'); if (!sec) return; const i = +sec.dataset.k;
+  if (e.target.closest('.play')) play(i);
+  const bg = e.target.closest('[data-bg]');
+  if (bg) {
+    sec.querySelector('.stage').classList.toggle('dark', bg.dataset.bg === 'dark');
+    sec.querySelectorAll('[data-bg]').forEach(b => b.setAttribute('aria-pressed', b === bg));
+    play(i);
+  }
+});
+// Each option plays once by itself when it comes into view.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); play(+e.target.dataset.k); } }), { threshold: .55 });
+host.querySelectorAll('.opt').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
