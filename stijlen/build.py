@@ -21,6 +21,18 @@ e = lambda s: html.escape(str(s), quote=True)
 eur = lambda n: '€ ' + ('%.2f' % n).replace('.', ',')
 
 
+
+# The official SSK logo. SSK Japan allows only the original colours (#2b2a28 mark, #e31e25 letters) or all white
+# (#f5f5f2), so the small script below picks one of those two by the background behind each logo.
+_svg = open(os.path.join(ROOT, 'assets', 'brand', 'ssk-full-dark.svg'), encoding='utf-8').read()
+_paths = re.findall(r'<path fill="(#[0-9a-f]{6})" fill-rule="evenodd" d="([^"]+)"', _svg)
+LOGO = ('<svg class="lgsvg" viewBox="0 0 1199.828 256.8202" role="img" aria-label="SSK"><g transform="translate(1 255.82) scale(1 -1)" fill-rule="evenodd">'
+        + ''.join('<path style="fill:var(--%s)" d="%s"/>' % ('lm,#2b2a28' if f == '#2b2a28' else 'lt,#e31e25', d) for f, d in _paths) + '</g></svg>')
+LOGO_CSS = '.logo{display:inline-flex;align-items:center;gap:10px}.logo .lgsvg{height:.9em;width:auto;flex:none;display:block}.logo small{margin-left:0}\n'
+LOGO_JS = ("<script>document.querySelectorAll('.lgsvg').forEach(function(e){var a=e,c;while(a){c=getComputedStyle(a).backgroundColor;"
+           "if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')break;a=a.parentElement;c='';}var m=(c||'rgb(255,255,255)').match(/[\\d.]+/g).map(Number);"
+           "if((.2126*m[0]+.7152*m[1]+.0722*m[2])/255<.5){e.style.setProperty('--lm','#f5f5f2');e.style.setProperty('--lt','#f5f5f2');}});</script>")
+
 def img(rel):
     """Copy a photo from the repo into stijlen/img/ and return its page-relative path."""
     dest = os.path.join(IMG, os.path.basename(rel))
@@ -208,7 +220,7 @@ section{padding-block:42px}
     b = head('SSK Concept Clean', 'family=Anton&family=Inter+Tight:wght@400;500;600', css)
     b += concept(1, 'Clean')
     b += '<div class="util"><div class="w"><span>SSK European Baseball Center · Kwintsheul</span><ul><li><a href="%s/Openingstijden">Openingstijden</a></li><li><a href="%s/Webwinkel-Page-1182239/Levertijden.html">Levertijden</a></li><li><a href="%s/website/index.php?Show=WebShopUserLogin">Inloggen</a></li></ul></div></div>\n' % (SHOP, SHOP, SHOP)
-    b += '<header class="hdr"><div class="w"><a class="logo" href="%s">SSK<small>EUROPE</small></a><nav class="nav" aria-label="Hoofdmenu">%s</nav><a class="find" href="%s/website/index.php?Show=Search&KeyWord=handschoen">Zoeken</a></div></header>\n' % (
+    b += '<header class="hdr"><div class="w"><a class="logo" href="%s">@@LOGO@@<small>EUROPE</small></a><nav class="nav" aria-label="Hoofdmenu">%s</nav><a class="find" href="%s/website/index.php?Show=Search&KeyWord=handschoen">Zoeken</a></div></header>\n' % (
         SHOP, ''.join('<a href="%s">%s</a>' % (url(n), l) for n, l in [('New Arrivals', 'Nieuw'), ('Handschoenen', 'Handschoenen'), ('Knuppels', 'Knuppels'), ('Ballen', 'Ballen'), ('Kleding', 'Kleding'), ('Outlet', 'Outlet')]), SHOP)
     b += '<div class="promo"><div class="w">Op voorraad? Dan binnen 3–5 werkdagen in huis. <a href="%s">Bekijk wat nieuw is</a></div></div>\n' % url('New Arrivals')
     b += '<main>\n<div class="hero-img"><img class="b" src="%s" alt=""><img class="c" src="%s" alt=""><img class="a" src="%s" alt="Rawlings Pro Preferred eerste-honkhandschoen" fetchpriority="high"></div>\n' % (CUT['bat'], CUT['helmet'], CUT['glove'])
@@ -339,7 +351,7 @@ section{padding-block:56px}
     b = head('SSK Concept Performance', 'family=Archivo:wdth,wght@62..125,400..900', css)
     b += concept(2, 'Performance')
     b += '<div class="promo"><div class="w">Outlet: tot 50%% korting · <a href="%s">Shop de outlet</a></div></div>\n' % url('Outlet')
-    b += '<header class="hdr"><div class="w"><a class="logo" href="%s">SSK<i>/</i>EUROPE</a><nav class="nav" aria-label="Hoofdmenu">%s</nav><div class="acts"><a href="%s/website/index.php?Show=WebShopUserLogin">Account</a><a href="%s/website/index.php?Show=WebShopBasket">Winkelwagen</a></div></div></header>\n' % (
+    b += '<header class="hdr"><div class="w"><a class="logo" href="%s">@@LOGO@@<small>EUROPE</small></a><nav class="nav" aria-label="Hoofdmenu">%s</nav><div class="acts"><a href="%s/website/index.php?Show=WebShopUserLogin">Account</a><a href="%s/website/index.php?Show=WebShopBasket">Winkelwagen</a></div></div></header>\n' % (
         SHOP, ''.join('<a href="%s">%s</a>' % (url(n), n if n != 'New Arrivals' else 'Nieuw') for n in ['New Arrivals', 'Handschoenen', 'Knuppels', 'Helmen', 'Catcher', 'Clubkleding', 'Outlet']), SHOP, SHOP)
     b += '<main>\n<div class="hero"><div class="w"><div><span class="kick">Seizoen 2026</span><h1 class="wide">Gebouwd<br>voor het<br><em>veld.</em></h1><p>Handschoenen, knuppels en bescherming van SSK, Rawlings, Wilson en Easton. Online besteld, of gepast in de showroom in Kwintsheul.</p><div class="btns"><a class="btn wh" href="%s">Shop nieuw binnen %s</a><a class="btn ol" href="%s">Alle handschoenen</a></div></div><img src="%s" alt="Rawlings REV1X catcherhandschoen" fetchpriority="high"></div></div>\n' % (url('New Arrivals'), ARROW, url('Handschoenen'), CUT['rev'])
     b += '<div class="stats"><div class="w"><div><b class="wide">3–5</b><span>Werkdagen levertijd op voorraad</span></div><div><b class="wide">%d</b><span>Handschoenen in de webshop</span></div><div><b class="wide">%d</b><span>Knuppels in de webshop</span></div><div><b class="wide">%d</b><span>Verenigingen met clubkleding</span></div></div></div>\n' % (COUNT['handschoenen'], COUNT['knuppels'], CLUBS)
@@ -349,7 +361,7 @@ section{padding-block:56px}
     b += '<section style="padding-top:0"><div class="w"><div class="sh"><h2 class="wide">Knuppels 2026</h2><a href="%s">Alle knuppels %s</a></div><div class="grid">%s</div></div></section>\n' % (url('Knuppels'), ARROW, ''.join(pc(p, '2026') for p in BATS))
     b += '<div class="cz"><div class="w"><div><span class="kick">Glove Customizer</span><h2 class="wide">Jouw model.<br><em>Jouw kleuren.</em></h2><p>Stel een SSK Pro Custom samen en zie hem meteen van vier kanten. Vanaf € 374,95.</p><ul><li>20 onderdelen</li><li>5 webs</li><li>Naam op de duim</li></ul><div class="btns"><a class="btn wh" href="%s">Start de customizer %s</a></div></div><div class="cz-vis"><img src="%s" alt="" loading="lazy"><img src="%s" alt="SSK Pro Custom in cardinal en wit" loading="lazy"><img src="%s" alt="" loading="lazy"></div></div></div>\n' % (CZ, ARROW, CW['zwart-goud'], CW['cardinal'], CW['navy-columbia'])
     b += '<section><div class="w"><div class="sh"><h2 class="wide">Outlet</h2><a href="%s">Alles in de outlet %s</a></div><div class="grid">%s</div></div></section>\n</main>\n' % (url('Outlet'), ARROW, ''.join(pc(p, '') for p in SALE))
-    b += '<footer class="ftr"><div class="w"><div><div class="logo" style="color:var(--paper);margin-bottom:14px">SSK<i>/</i>EUROPE</div><p>SSK European Baseball Center<br>Heulweg 128B, 2295 KK Kwintsheul<br>+31 174 501 888 · info@sskeurope.com</p></div><div><h3>Shop</h3><ul>%s</ul></div><div><h3>Service</h3><ul>%s</ul></div><div><h3>Openingstijden</h3><table>%s</table></div></div></footer>\n' % (
+    b += '<footer class="ftr"><div class="w"><div><div class="logo" style="color:var(--paper);margin-bottom:14px">@@LOGO@@<small>EUROPE</small></div><p>SSK European Baseball Center<br>Heulweg 128B, 2295 KK Kwintsheul<br>+31 174 501 888 · info@sskeurope.com</p></div><div><h3>Shop</h3><ul>%s</ul></div><div><h3>Service</h3><ul>%s</ul></div><div><h3>Openingstijden</h3><table>%s</table></div></div></footer>\n' % (
         ''.join('<li><a href="%s">%s</a></li>' % (url(n), n) for n in ['Handschoenen', 'Knuppels', 'Ballen', 'Helmen', 'Schoenen', 'Tassen']),
         ''.join('<li><a href="%s%s">%s</a></li>' % (SHOP, u, l) for l, u in [('Levertijden', '/Webwinkel-Page-1182239/Levertijden.html'), ('Retour zenden', '/Webwinkel-Page-1182445/Retour-Zenden.html'), ('Maten', '/Maten'), ('Garantie', '/Garantie')]) + '<li><a href="%s">Route plannen</a></li>' % MAPS, hours_rows())
     return b
@@ -449,7 +461,7 @@ h2.t{font:800 clamp(22px,3vw,34px)/1.1 var(--display);text-transform:uppercase;t
     b = head('SSK Concept Game Ready', 'family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Karla:wght@400;600&family=Permanent+Marker', css)
     b += concept(3, 'Game Ready')
     b += '<div class="top"><div class="w">Op voorraad binnen 3–5 werkdagen in huis</div></div>\n'
-    b += '<header class="hdr"><div class="w"><a class="find" href="%s/website/index.php?Show=Search&KeyWord=handschoen"><span>Zoeken</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a><a class="logo" href="%s">SSK<small>EUROPE</small></a><div class="acts"><a href="%s/website/index.php?Show=WebShopUserLogin">Inloggen</a><a href="%s/website/index.php?Show=WebShopBasket">Winkelwagen</a></div></div><nav class="nav w" aria-label="Hoofdmenu">%s</nav></header>\n' % (
+    b += '<header class="hdr"><div class="w"><a class="find" href="%s/website/index.php?Show=Search&KeyWord=handschoen"><span>Zoeken</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a><a class="logo" href="%s">@@LOGO@@<small>EUROPE</small></a><div class="acts"><a href="%s/website/index.php?Show=WebShopUserLogin">Inloggen</a><a href="%s/website/index.php?Show=WebShopBasket">Winkelwagen</a></div></div><nav class="nav w" aria-label="Hoofdmenu">%s</nav></header>\n' % (
         SHOP, SHOP, SHOP, SHOP, ''.join('<a href="%s">%s</a>' % (url(n), n) for n in ['Handschoenen', 'Knuppels', 'Kleding', 'Accessoires', 'Catcher', 'Clubkleding']))
     b += '<div class="strip" aria-hidden="true">%s</div>\n' % ('<span><b>SSK</b> Pro Custom</span>' * 24)
     b += '<main>\n<div class="hero"><div class="w"><div class="splash"><small>Het thuis van de</small><b>Game Ready Glove</b></div><svg class="swipe" viewBox="0 0 440 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 90 2, 180 12, 260 6 S 400 4, 436 8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><div class="lineup">%s</div><a class="box" href="%s">Shop nu</a></div></div>\n' % (
@@ -571,7 +583,7 @@ section{padding-block:48px}
     b = head('SSK Concept Heritage', 'family=Figtree:wght@400;500;600;700;800;900', css)
     b += concept(4, 'Heritage')
     b += '<div class="top"><div class="w">Op voorraad binnen 3–5 werkdagen in huis · <a href="%s/Webwinkel-Page-1182239/Levertijden.html">Alle levertijden</a></div></div>\n' % SHOP
-    b += '<header class="hdr"><div class="w"><a class="logo" href="%s">SSK<span>.</span>europe</a><nav class="nav" aria-label="Hoofdmenu">%s</nav><div class="acts"><a class="find" href="%s/website/index.php?Show=Search&KeyWord=handschoen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Zoek in de webshop</span></a><a href="%s/website/index.php?Show=WebShopBasket">Winkelwagen</a></div></div></header>\n' % (
+    b += '<header class="hdr"><div class="w"><a class="logo" href="%s">@@LOGO@@<small>europe</small></a><nav class="nav" aria-label="Hoofdmenu">%s</nav><div class="acts"><a class="find" href="%s/website/index.php?Show=Search&KeyWord=handschoen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Zoek in de webshop</span></a><a href="%s/website/index.php?Show=WebShopBasket">Winkelwagen</a></div></div></header>\n' % (
         SHOP, ''.join('<a href="%s">%s</a>' % (url(n), l) for n, l in [('New Arrivals', 'Nieuw'), ('Handschoenen', 'Handschoenen'), ('Knuppels', 'Knuppels'), ('Schoenen', 'Schoenen'), ('Clubkleding', 'Clubkleding'), ('Outlet', 'Outlet')]), SHOP, SHOP)
     b += '<main>\n<div class="w"><div class="hero"><div class="card main"><img src="%s" alt="Rawlings Pro Preferred eerste-honkhandschoen in navy en rood" fetchpriority="high"><span class="eyebrow">Nieuw seizoen</span><h1>Gemaakt voor het spel.</h1><p>Handschoenen van SSK, Rawlings en Wilson. Kom ze passen in Kwintsheul of bestel online.</p><div class="btns"><a class="btn k" href="%s">Shop handschoenen</a><a class="btn o" href="%s">Shop knuppels</a></div></div>' % (CUT['glove'], url('Handschoenen'), url('Knuppels'))
     b += '<div class="side"><a class="card r" href="%s"><img src="%s" alt="" loading="lazy"><span style="font-weight:700;font-size:13px">Outlet</span><h2>Tot 50%% korting</h2><span class="btn wh">Bekijk de outlet</span></a><a class="card g" href="%s"><img src="%s" alt="" loading="lazy"><span class="eyebrow" style="color:inherit">Voor verenigingen</span><h2>Clubkleding voor %d clubs</h2><span class="btn wh">Zoek je club</span></a></div></div></div>\n' % (url('Outlet'), CUT['helmet'], url('Clubkleding'), CUT['ball'], CLUBS)
@@ -581,7 +593,7 @@ section{padding-block:48px}
     b += '<section style="padding-top:0"><div class="w"><div class="sh"><h2>Knuppels 2026</h2><a href="%s">Alle knuppels</a></div><div class="grid">%s</div></div></section>\n' % (url('Knuppels'), ''.join(pc(p) for p in BATS))
     b += '<section style="padding-top:0"><div class="w"><div class="sh"><h2>Aanbiedingen</h2><a href="%s">Alles in de outlet</a></div><div class="grid">%s</div></div></section>\n' % (url('Outlet'), ''.join(pc(p) for p in SALE))
     b += '<div class="room"><div class="w"><div><span class="eyebrow">Showroom</span><h2>Handschoenen moet je passen.</h2><p>In de showroom van het SSK European Baseball Center vind je de complete collectie.</p><address>Heulweg 128B, 2295 KK Kwintsheul<br>+31 174 501 888<br>info@sskeurope.com</address><div class="btns"><a class="btn k" href="%s">Route plannen</a></div></div><table><caption class="sr">Openingstijden</caption>%s</table></div></div>\n</main>\n' % (MAPS, hours_rows())
-    b += '<footer class="ftr"><div class="w"><div><div class="logo" style="margin-bottom:12px">SSK<span>.</span>europe</div><p>Honkbal en softbal voor spelers, teams en verenigingen.</p></div><div><h3>Shop</h3><ul>%s</ul></div><div><h3>Service</h3><ul>%s</ul></div><div><h3>Voor clubs</h3><ul>%s</ul></div></div><div class="sub"><div class="w"><span>© 2026 SSK Europe</span><span>Heulweg 128B, 2295 KK Kwintsheul</span></div></div></footer>\n' % (
+    b += '<footer class="ftr"><div class="w"><div><div class="logo" style="margin-bottom:12px">@@LOGO@@<small>europe</small></div><p>Honkbal en softbal voor spelers, teams en verenigingen.</p></div><div><h3>Shop</h3><ul>%s</ul></div><div><h3>Service</h3><ul>%s</ul></div><div><h3>Voor clubs</h3><ul>%s</ul></div></div><div class="sub"><div class="w"><span>© 2026 SSK Europe</span><span>Heulweg 128B, 2295 KK Kwintsheul</span></div></div></footer>\n' % (
         ''.join('<li><a href="%s">%s</a></li>' % (url(n), n) for n in ['Handschoenen', 'Knuppels', 'Ballen', 'Helmen', 'Tassen']),
         ''.join('<li><a href="%s%s">%s</a></li>' % (SHOP, u, l) for l, u in [('Levertijden', '/Webwinkel-Page-1182239/Levertijden.html'), ('Retour zenden', '/Webwinkel-Page-1182445/Retour-Zenden.html'), ('Maten', '/Maten'), ('Garantie', '/Garantie')]),
         ''.join('<li><a href="%s%s">%s</a></li>' % (SHOP, u, l) for l, u in [('Clubkleding', NAV['Clubkleding']), ('Bedrukken en borduren', '/3d-borduring'), ('Scheidsrechter', NAV['Scheidsrechter'])]))
@@ -597,6 +609,7 @@ INFO = [('1-clean.html', 'Clean', 'Wit canvas, grote beeldvlakken, ronde knoppen
 
 def document(body):
     """GitHub Pages serves each file as it is, so it gets its own doctype and <html> around the page."""
+    body = body.replace('@@LOGO@@', LOGO).replace('</style>\n', LOGO_CSS + '</style>\n', 1) + LOGO_JS
     return '<!doctype html>\n<html lang="nl">\n<head>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex">\n' + body.replace('</style>\n', '</style>\n</head>\n<body>\n', 1) + '\n</body>\n</html>\n'
 
 

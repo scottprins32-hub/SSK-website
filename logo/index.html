@@ -87,7 +87,7 @@ h1{font:900 clamp(32px,5vw,64px)/.92 'Archivo Wide',sans-serif;text-transform:up
 <header class="top"><div class="wrap">
   <div class="kick">SSK Europe · intern</div>
   <h1>Logo reveals</h1>
-  <p class="lead">Zes manieren om het SSK-logo op de site te laten verschijnen. Klik op <b>Opnieuw</b> om een reveal nog eens te zien en wissel tussen een lichte en een donkere achtergrond. Het logo zelf verandert nooit van kleur of vorm: alleen maskers, schuiven en gelijkmatig schalen.</p>
+  <p class="lead">Zes manieren om het SSK-logo op de site te laten verschijnen. Klik op <b>Opnieuw</b> om een reveal nog eens te zien en wissel tussen een lichte en een donkere achtergrond. Het logo zelf verandert nooit van kleur of vorm en wordt nooit half doorzichtig: alleen maskers, schuiven en gelijkmatig schalen.</p>
   <div class="rules">
     <div class="rule"><div class="sw" style="background:#fff;--lm:#2b2a28;--lt:#e31e25" data-logo></div><b>Origineel</b><small>Zwarte S, rode letters. Op lichte achtergronden.</small></div>
     <div class="rule"><div class="sw" style="background:#0A0A0A;--lm:#f5f5f2;--lt:#f5f5f2" data-logo></div><b>Helemaal wit</b><small>Op donkere achtergronden en foto's.</small></div>
@@ -169,6 +169,7 @@ const OPTS = [
         const p = Math.max(0, Math.min(1, (sr.bottom - r.top) / (r.height * 1.6)));
         sv.forEach((el, i) => { const k = Math.max(0, Math.min(1, (p - i * .09) / .55)); el.style.transform = `translateY(${((1 - k) * 105).toFixed(1)}%)`; });
       };
+      if (RM) { sv.forEach(el => el.style.transform = 'none'); return []; }
       s.onscroll = upd; s.scrollTop = 0; upd();
       return [];
     } },
@@ -176,7 +177,7 @@ const OPTS = [
     html: () => `<div class="ring">${Array.from({ length: 10 }, (_, i) => `<i style="transform:rotate(${i * 36}deg) translateY(70px)"></i>`).join('')}</div>${logo()}`,
     run(s) {
       const lg = s.querySelector('.lg'), rays = [...s.querySelectorAll('.ring i')];
-      const out = [lg.animate([{ transform: 'scale(2.2)', opacity: 0 }, { transform: 'scale(1.6)', opacity: 1, offset: .2 }, { transform: 'scale(.96)', offset: .7 }, { transform: 'scale(1)' }], { duration: 640, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' })];
+      const out = [lg.animate([{ transform: 'scale(2.2)', clipPath: 'circle(0% at 50% 50%)' }, { transform: 'scale(1.6)', clipPath: 'circle(90% at 50% 50%)', offset: .25 }, { transform: 'scale(.96)', clipPath: 'circle(90% at 50% 50%)', offset: .7 }, { transform: 'scale(1)', clipPath: 'circle(90% at 50% 50%)' }], { duration: 640, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' })];
       out.push(s.animate([{ transform: 'none' }, { transform: 'translate(-4px,3px)' }, { transform: 'translate(3px,-2px)' }, { transform: 'none' }], { duration: 220, delay: 420 }));
       rays.forEach((r, i) => out.push(r.animate([
         { opacity: 0, transform: `rotate(${i * 36}deg) translateY(60px) scaleY(.2)` },
