@@ -123,7 +123,6 @@ html[data-theme=licht] .ftr .soc a{border-color:var(--g300)}
 html[data-theme=licht] .ftr .soc a:hover{border-color:var(--navy-900)}
 html[data-theme=licht] .ftr .bot,html[data-theme=licht] .ftr-mark{border-top-color:var(--g200);color:var(--g500)}
 html[data-theme=licht] .ftr-mark{color:transparent;-webkit-text-stroke-color:rgba(0,0,0,.28)}
-html[data-theme=licht] .ftr-mark span:first-child{color:var(--navy-900)}
 
 /* ---------- 4. Donker ---------- */
 html[data-theme=donker]{color-scheme:dark;--chalk:#0B0B0B;--sh-card:0 0 0 1px rgba(255,255,255,.02);--sh-raised:0 18px 40px -12px rgba(0,0,0,.8)}
@@ -255,3 +254,14 @@ html[data-theme=licht] .ftr.ft2{background:#fff}
 html[data-theme=licht] .hdr .search{color:var(--g700)}
 html[data-theme=licht] .hdr .search input::placeholder{color:var(--g500)}
 html[data-theme=licht] .hdr .search .ui{color:var(--g500)}
+
+/* ---------- SSK logo colours ----------
+   Only the original pair or all white are allowed (agreement with SSK Japan). Never site colours, never a mix. */
+:root{--lm:#2b2a28;--lt:#e31e25}
+.hdr,.ftr{--lm:#f5f5f2;--lt:#f5f5f2}
+.hdr.light,.ftr.ft2,html[data-theme=licht] .hdr,html[data-theme=licht] .ftr{--lm:#2b2a28;--lt:#e31e25}
+html[data-theme=donker] .ftr,html[data-theme=donker] .drawer{--lm:#f5f5f2;--lt:#f5f5f2}
+/* The footer logo rises out of a mask instead of fading in: a half-transparent logo would show other colours. */
+.js .ftr-mark.rv{overflow:hidden}
+.js .ftr-mark.rv span:first-child{opacity:1;transform:translateY(140%)}
+.js .ftr-mark.rv.in span:first-child{transform:none}

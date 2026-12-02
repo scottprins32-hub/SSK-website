@@ -53,7 +53,13 @@ Motion: the red diagonal opens the page by sweeping back from full width while t
 
 ### Logo
 
-The header, the menu drawer and the footer use the official SSK logo from the Drive folder *SSK Europe / ssk-custom-kleding / brand*. The four original files are in `assets/brand/`; `src/ui.js` draws the logo from the same paths, with the S mark in the text colour (dark on light, light on dark) and the letters in SSK red. `assets/brand/favicon.svg` is the S mark alone.
+The header, the menu drawer and the footer use the official SSK logo from the Drive folder *SSK Europe / ssk-custom-kleding / brand*. The four original files are in `assets/brand/`; `src/ui.js` draws the logo from the same paths, with the S mark in the text colour (dark on light, light on dark) and the letters in SSK red. `assets/brand/favicon.svg` is the full logo in its original colours on a white tile.
+
+**Colour rule (agreement with SSK Japan):** the logo may only appear in its original colours (#2b2a28 mark, #e31e25 letters) or all white (#f5f5f2, the brand folder's light file). Never site colours and never a mix such as a white S with red letters. `theme.css` sets `--lm`/`--lt` per context: all white on the dark header and dark footer, original on light backgrounds. When changing styles, check that every visible `.logo-m` still gets one of the two pairs.
+
+### Logo reveals
+
+`logo/index.html` (built from `src/logo-reveals.html`, not linked from the site) shows six ways to reveal the logo, for SSK Europe to choose from. The shapes come straight from `assets/brand/ssk-full-dark.svg`; the reveals only use masks, movement and even scaling, never a colour change.
 
 ### Themes
 

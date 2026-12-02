@@ -126,3 +126,22 @@ for f in sorted(glob.glob(os.path.join(src, 'catalog', '*.json'))):
 
 for f in sorted(glob.glob(os.path.join(src, '0*.html'))):
     write(os.path.join(here, 'concepts', os.path.basename(f)), page(open(f, encoding='utf-8').read(), '../'))
+
+
+# Logo reveal options for SSK Europe to choose from (not linked from the site): logo/index.html.
+# The parts come straight from the official file, so the shapes and colours can never drift from it.
+def logo_parts():
+    svg = open(os.path.join(here, 'assets', 'brand', 'ssk-full-dark.svg'), encoding='utf-8').read()
+    W, H = 1199.828, 256.8202
+    parts = []
+    for fill, d in re.findall(r'<path fill="(#[0-9a-f]{6})" fill-rule="evenodd" d="([^"]+)"', svg):
+        n = [float(x) for x in re.findall(r'-?\d+(?:\.\d+)?', d)]
+        xs, ys = n[0::2], n[1::2]
+        pad = 1.2  # percent of the box, so antialiased edges are never cut
+        box = {'l': round((min(xs) + 1) / W * 100 - pad, 2), 'r': round((max(xs) + 1) / W * 100 + pad, 2),
+               't': round((255.82 - max(ys)) / H * 100 - pad * 4, 2), 'b': round((255.82 - min(ys)) / H * 100 + pad * 4, 2)}
+        parts.append({'c': 'm' if fill == '#2b2a28' else 't', 'd': d, 'box': box})
+    return sorted(parts, key=lambda p: (p['c'] != 'm', p['box']['l']))  # mark first, then the letters left to right
+
+
+write(os.path.join(here, 'logo', 'index.html'), rd('logo-reveals.html').replace('/*PARTS*/', json.dumps(logo_parts(), separators=(',', ':'))))
