@@ -48,10 +48,13 @@ h1{font:900 clamp(32px,5vw,64px)/.92 'Archivo Wide',sans-serif;text-transform:up
 /* 01 slab */
 .slab{position:absolute;z-index:2;top:-10%;bottom:-10%;left:0;width:22%;background:var(--red);transform:translateX(-160%) skewX(-14deg);pointer-events:none}
 /* 02 pitch */
-.ball{position:absolute;z-index:2;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none}
-.ball:before,.ball:after{content:'';position:absolute;top:4px;bottom:4px;width:14px;border:2px dashed var(--red);border-radius:50%}
-.ball:before{left:-7px;border-left:0;border-top:0;border-bottom:0}
-.ball:after{right:-7px;border-right:0;border-top:0;border-bottom:0}
+.ball{position:absolute;z-index:2;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset -6px -8px 12px rgba(0,0,0,.12),0 10px 18px rgba(0,0,0,.28);opacity:0;pointer-events:none}
+.ball.trail{box-shadow:none;background:#cfcfcf}
+.stage.dark .ball.trail{background:#fff}
+.ball.trail:before,.ball.trail:after{display:none}
+.ball:before,.ball:after{content:'';position:absolute;top:6px;bottom:6px;width:20px;border:2px dashed var(--red);border-radius:50%}
+.ball:before{left:-10px;border-left:0;border-top:0;border-bottom:0}
+.ball:after{right:-10px;border-right:0;border-top:0;border-bottom:0}
 /* 03 seam */
 .seam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:-1}
 .stage .two{position:relative;width:min(62%,640px);aspect-ratio:1199.828/256.8202}
@@ -65,14 +68,14 @@ h1{font:900 clamp(32px,5vw,64px)/.92 'Archivo Wide',sans-serif;text-transform:up
 .op .prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
 .op .skip{position:absolute;right:16px;bottom:14px;font:600 12px/1 'IBM Plex Mono',monospace;color:rgba(255,255,255,.55)}
 /* 05 scroll */
-.stage.sc{display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.sc .tall{height:170%;display:grid;grid-template-rows:auto 1fr auto}
+.stage.sc{display:block;place-items:normal;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sc .tall{height:170%;display:grid;grid-template-columns:100%;grid-template-rows:auto 1fr auto}
 .sc .hint{padding:28px;font:700 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center}
 .sc .hint i{display:inline-block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
-.sc .foot{padding:28px 28px 34px;border-top:1px solid var(--line);display:grid;gap:18px}
+.sc .foot{position:relative;overflow:hidden;padding:28px 28px 34px;border-top:1px solid var(--line);display:grid;gap:18px}
 .sc.dark .foot{border-color:#262626}
-.sc .foot .lg{width:100%;max-width:none}
+.sc .foot .lg{width:min(72%,820px);max-width:none}
 .sc .links{display:flex;gap:28px;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 /* 06 stamp */
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1}
@@ -124,18 +127,25 @@ const OPTS = [
         lg.animate([{ clipPath: 'inset(-20% 100% -20% 0)', offset: 0 }, { clipPath: 'inset(-20% 100% -20% 0)', offset: o1 }, { clipPath: 'inset(-20% 0% -20% 0)', offset: o2 }, { clipPath: 'inset(-20% 0% -20% 0)', offset: 1 }], T)
       ];
     } },
-  { n: '02', name: 'Worp', where: 'Homepage-hero. Een bal vliegt in en raakt de S; daarna komen de letters één voor één omhoog.',
-    html: () => `<div class="ball"></div>${logo()}`,
+  { n: '02', name: 'Worp', where: 'Homepage-hero. Een bal wordt in een hoge boog gegooid en raakt de S; daarna komen de letters één voor één omhoog.',
+    html: () => `${'<div class="ball trail"></div>'.repeat(4)}<div class="ball"></div>${logo()}`,
     run(s) {
-      const ball = s.querySelector('.ball'), sv = svgs(s), st = s.getBoundingClientRect(), mk = s.querySelector('.part[data-i="0"]').getBoundingClientRect();
-      const tx = mk.left - st.left + mk.width * .55, ty = mk.top - st.top + mk.height * .5, sx = -40, sy = st.height * .85;
-      const out = [ball.animate([
-        { transform: `translate(${sx}px,${sy}px) rotate(0deg)`, opacity: 1 },
-        { transform: `translate(${(sx + tx) / 2}px,${st.height * .08}px) rotate(300deg)`, opacity: 1, offset: .5 },
-        { transform: `translate(${tx}px,${ty}px) rotate(620deg) scale(1)`, opacity: 1, offset: .92 },
-        { transform: `translate(${tx}px,${ty}px) rotate(620deg) scale(0)`, opacity: 1 }], { duration: 720, easing: 'cubic-bezier(.4,.1,.6,1)', fill: 'both' })];
-      out.push(sv[0].animate([{ transform: 'translateX(-55%)' }, { transform: 'none' }], { duration: 520, delay: 640, easing: OUT, fill: 'both' }));
-      sv.slice(1).forEach((el, i) => out.push(el.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 560, delay: 760 + i * 70, easing: BACK, fill: 'both' })));
+      // The ball flies a high, slow arc (with a fading trail) and hits the S; then the letters come up one by one.
+      const balls = [...s.querySelectorAll('.ball')], sv = svgs(s), st = s.getBoundingClientRect(), mk = s.querySelector('.part[data-i="0"]').getBoundingClientRect();
+      const tx = mk.left - st.left + mk.width * .55, ty = mk.top - st.top + mk.height * .5, sx = -60, sy = st.height * .95, D = 1350;
+      const path = (sc0, sc1) => [
+        { transform: `translate(${sx}px,${sy}px) rotate(0deg) scale(${sc0})` },
+        { transform: `translate(${sx + (tx - sx) * .25}px,${st.height * .22}px) rotate(260deg) scale(${sc0})`, offset: .3 },
+        { transform: `translate(${(sx + tx) / 2}px,${st.height * .04}px) rotate(430deg) scale(${sc0})`, offset: .5 },
+        { transform: `translate(${tx}px,${ty}px) rotate(900deg) scale(${sc1})`, offset: .94 },
+        { transform: `translate(${tx}px,${ty}px) rotate(900deg) scale(0)` }];
+      const out = balls.map((el, i) => {
+        const trail = el.classList.contains('trail'), lag = trail ? (4 - i) * 45 : 0;
+        el.style.opacity = trail ? (.12 + i * .07).toFixed(2) : 1;
+        return el.animate(path(trail ? .55 + i * .1 : 1, 1), { duration: D, delay: lag, easing: 'cubic-bezier(.35,.1,.65,1)', fill: 'both' });
+      });
+      out.push(sv[0].animate([{ transform: 'translateX(-55%)' }, { transform: 'none' }], { duration: 560, delay: D - 60, easing: OUT, fill: 'both' }));
+      sv.slice(1).forEach((el, i) => out.push(el.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 600, delay: D + 80 + i * 80, easing: BACK, fill: 'both' })));
       return out;
     } },
   { n: '03', name: 'Naad', where: 'Over-ons / heritage-blok of als scheiding tussen secties. Twee helften schuiven als een naad in elkaar.',
@@ -159,15 +169,19 @@ const OPTS = [
       cover.onclick = () => out.forEach(a => a.finish());
       return out;
     } },
-  { n: '05', name: 'Scroll', where: 'Footer. De letters schuiven omhoog terwijl je naar beneden scrollt; scroll terug en ze zakken weer weg. Scroll in het vak.',
+  { n: '05', name: 'Scroll', where: 'Footer. De S en de letters glijden één voor één van onderen in beeld terwijl je naar beneden scrollt; scroll terug en ze zakken weer weg. Scroll in het vak.',
     html: () => `<div class="tall"><div class="hint"><i></i> Scroll naar beneden</div><div></div><div class="foot"><div class="links"><span>Shop</span><span>Service</span><span>Voor clubs</span></div>${logo()}</div></div>`,
     scroll: true,
     run(s) {
       const sv = svgs(s), lg = s.querySelector('.lg');
+      // Open the clip downwards, so each part is seen travelling up from below the footer into place.
+      s.querySelectorAll('.part').forEach(pt => { const b = PARTS[+pt.dataset.i].box; pt.style.clipPath = `inset(${b.t}% ${100 - b.r}% -400% ${b.l}%)`; });
+      const ease = k => 1 - Math.pow(1 - k, 3);
       const upd = () => {
-        const sr = s.getBoundingClientRect(), r = lg.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (sr.bottom - r.top) / (r.height * 1.6)));
-        sv.forEach((el, i) => { const k = Math.max(0, Math.min(1, (p - i * .09) / .55)); el.style.transform = `translateY(${((1 - k) * 105).toFixed(1)}%)`; });
+        // 0 when the footer starts to come into view, 1 at the very bottom of the scroll
+        const foot = lg.closest('.foot'), max = s.scrollHeight - s.clientHeight, from = Math.min(max - 1, foot.offsetTop - s.clientHeight * .85);
+        const p = Math.max(0, Math.min(1, (s.scrollTop - from) / (max - from)));
+        sv.forEach((el, i) => { const k = Math.max(0, Math.min(1, (p - i * .1) / .55)); el.style.transform = `translateY(${((1 - ease(k)) * 230).toFixed(1)}%)`; });
       };
       if (RM) { sv.forEach(el => el.style.transform = 'none'); return []; }
       s.onscroll = upd; s.scrollTop = 0; upd();
