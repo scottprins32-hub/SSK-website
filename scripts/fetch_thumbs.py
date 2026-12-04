@@ -5,12 +5,16 @@ three biggest discounts that sale pages show in their hero) then loads from this
 the shop's server, which keeps those pages under half a second. Every other photo still loads
 from the shop when it is needed. Run after scripts/fetch_catalog.py; it marks each copied product
 with "t" in src/catalog/<slug>.json and removes thumbnails no category uses any more.
+
+A photo that is too small in the shop can have a sharp copy in assets/sharp/ (scripts/upscale.py).
+Such a product always gets its thumbnail, made from that copy, wherever it stands in the list.
 """
 import glob, io, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(here, 'assets', 'thumbs')
+SHARP = os.path.join(here, 'assets', 'sharp')
 FIRST, SIZE, QUALITY = 32, 400, 72
 FORCE = '--force' in sys.argv  # make every thumbnail again, e.g. after changing SIZE or QUALITY
 
@@ -37,18 +41,29 @@ def hero_pick(cat):
 DONE = set()
 
 
+def has_sharp(url):
+    m = re.search(r'/(\d+)\.(?:png|jpe?g)(?:\.webp)?$', url)
+    return bool(m) and os.path.exists(os.path.join(SHARP, m.group(1) + '.webp'))
+
+
 def thumb(url):
     m = re.search(r'/(\d+)\.(?:png|jpe?g)(?:\.webp)?$', url)
     if not m:
         return None
     rel = 'assets/thumbs/%s.webp' % m.group(1)
     dest = os.path.join(here, rel)
-    if os.path.exists(dest) and not (FORCE and rel not in DONE):
-        return rel
+    sharp = os.path.join(SHARP, m.group(1) + '.webp')
     try:
         from PIL import Image
-        raw = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (SSK thumbnails)'}), timeout=40).read()
-        im = Image.open(io.BytesIO(raw)).convert('RGBA')
+        if os.path.exists(sharp):   # always made again from the sharp copy (local, quick), so it replaces one made from the shop's small photo
+            if rel in DONE:
+                return rel
+            im = Image.open(sharp).convert('RGBA')
+        elif os.path.exists(dest) and not (FORCE and rel not in DONE):
+            return rel
+        else:
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (SSK thumbnails)'}), timeout=40).read()
+            im = Image.open(io.BytesIO(raw)).convert('RGBA')
         im.thumbnail((SIZE, SIZE), Image.LANCZOS)
         im.save(dest, 'WEBP', quality=QUALITY, method=6)
         DONE.add(rel)
@@ -66,6 +81,7 @@ def main():
         ps = cat['products']
         pick = ps[:FIRST] + sorted([p for p in ps if p.get('w')], key=lambda p: p['p'] / p['w'])[:3]
         pick += [ps[p['k']] for p in hero_pick(cat)[0]]   # the three products in the hero
+        pick += [p for p in ps if has_sharp(p.get('i', ''))]   # photos that are too small in the shop: always the sharp copy
         jobs = [p for p in pick if p.get('i')]
         with ThreadPoolExecutor(8) as ex:
             for p, rel in zip(jobs, ex.map(lambda p: thumb(p['i']), jobs)):

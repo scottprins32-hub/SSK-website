@@ -57,6 +57,11 @@
     /* ----- gallery: one sideways row of photos that snaps; thumbs, arrows and keys move it ----- */
     const imgs = (d.imgs || []).slice(0, 10);
     const cut = i => (d.ia || String(d.al || 0)).charAt(i) === '1' ? ' cut' : '';   // a cut-out photo stands free; the others get a light tile
+    // A photo that is too small in the shop has a sharp copy on this site ("hq", scripts/upscale.py). Every other photo comes
+    // from the shop: 620 px, and the 1200 px version on a screen with twice the pixels, so it is as sharp as the original allows.
+    const sharp = i => (d.hq || '').charAt(i) === '1';
+    const big = i => sharp(i) ? HOME + 'assets/sharp/' + imgs[i].replace(/\.\w+$/, '') + '.webp' : photo(imgs[i], '1200x1800');
+    const src = i => sharp(i) ? `src="${big(i)}"` : `src="${photo(imgs[i], '620x620')}" srcset="${photo(imgs[i], '620x620')} 1x, ${big(i)} 2x"`;
     const first = d.t ? HOME + d.t : imgs.length ? photo(imgs[0], '620x620') : d.pic || '';
     const slides = $('#slides'), thumbs = $('#thumbs'), stage = $('#stage');
     if (!imgs.length) {
@@ -66,7 +71,7 @@
     } else {
       // The first photo shows at once from the small copy the category page already loaded; the sharp one fades over it.
       slides.innerHTML = imgs.map((f, i) => `<button type="button" class="pd-slide${cut(i)}" data-i="${i}" aria-label="Foto ${i + 1} van ${imgs.length} groot bekijken"${i === 0 && first ? ` style="background-image:url('${esc(first)}')"` : ''}>
-        <img ${i === 0 ? 'fetchpriority="high" src' : 'loading="lazy" src'}="${photo(f, '620x620')}" alt="${i === 0 ? esc(d.n) : ''}" width="620" height="620" onload="this.classList.add('ok')" onerror="this.remove()"></button>`).join('');
+        <img ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} ${src(i)} alt="${i === 0 ? esc(d.n) : ''}" width="620" height="620" onload="this.classList.add('ok')" onerror="this.remove()"></button>`).join('');
       if (imgs.length > 1) {
         thumbs.innerHTML = imgs.map((f, i) => `<button type="button" class="${cut(i).trim()}" data-i="${i}" aria-label="Foto ${i + 1}" aria-pressed="${i === 0}"><img src="${photo(f, '200x200')}" alt="" width="64" height="64" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('');
         stage.insertAdjacentHTML('beforeend', `<button class="rbtn pd-nav prev" type="button" aria-label="Vorige foto" disabled>${arrow}</button><button class="rbtn pd-nav next" type="button" aria-label="Volgende foto">${arrow}</button><span class="pd-count mono" id="pd-count" aria-hidden="true">1 / ${imgs.length}</span>`);
@@ -89,7 +94,7 @@
       slides.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
       // large view
       const dlg = $('#zoom'), zi = $('#zoom-img');
-      function zoom(i) { if (!dlg.showModal) return; zi.src = photo(imgs[i], '1200x1800'); zi.alt = d.n; dlg.showModal(); }
+      function zoom(i) { if (!dlg.showModal) return; zi.src = big(i); zi.alt = d.n; dlg.showModal(); }
       dlg.addEventListener('click', e => { if (e.target !== zi) dlg.close(); });
     }
 
