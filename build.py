@@ -173,6 +173,11 @@ def products():
 products()
 write(os.path.join(here, 'product', 'index.html'), page(rd('product.html'), '../', {'/*PROD_CSS*/': rd('product.css'), '/*PROD_JS*/': rd('product.js')}, perf=True))
 
+# 404.html: what GitHub Pages shows for an address that does not exist, at any depth. Its links and files therefore
+# start at the site's own address instead of "../". On another address (a custom domain), change SITE_ROOT to "/".
+SITE_ROOT = '/SSK-website/'
+write(os.path.join(here, '404.html'), page(rd('404.html'), SITE_ROOT, {'/*CAT_CSS*/': cat_css}, perf=True))
+
 # Logo reveal options for SSK Europe to choose from (not linked from the site): logo/index.html.
 # The parts come straight from the official file, so the shapes and colours can never drift from it.
 def logo_parts():

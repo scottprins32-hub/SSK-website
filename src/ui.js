@@ -389,6 +389,27 @@
     // "/" focuses the search, like most shops.
     document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); } });
   }
+  // A slow connection: after a click on a link, a thin red line runs along the top until the next page is there.
+  // It waits a quarter of a second first, so a page that comes at once shows nothing.
+  (function () {
+    const root = document.documentElement;
+    let wait = 0, stop = 0, line = null;
+    const off = () => { clearTimeout(wait); clearTimeout(stop); root.classList.remove('nav-busy'); };
+    addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      let u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (!/^https?:$/.test(u.protocol) || (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search)) return;
+      off();
+      wait = setTimeout(() => {
+        if (!line) { line = document.createElement('div'); line.className = 'ssk-nav'; line.setAttribute('aria-hidden', 'true'); document.body.appendChild(line); }
+        requestAnimationFrame(() => root.classList.add('nav-busy'));
+        stop = setTimeout(off, 12000);   // the visit was cancelled or became a download
+      }, 250);
+    });
+    addEventListener('pageshow', off);   // also when the browser brings this page back from its memory
+  })();
+
   function mount(map) { for (const k in map) document.querySelectorAll(`[data-ui="${k}"]`).forEach(el => el.outerHTML = map[k]); wire(); search(); }
 
   window.UI = { seen, seenPush, openNow, esc, logo, rounds, footer2, lazy, ui, ic, photo, header, card, grid, secHead, cats, chips, usp, customizer, club, brands, showroom, footer, mount, nav };

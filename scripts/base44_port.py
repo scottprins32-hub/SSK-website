@@ -44,6 +44,54 @@ CUT = set()                # shop paths of the products whose main photo is a cu
 for f in glob.glob(REPO + '/src/catalog/*.json'):
     CUT.update(urllib.parse.unquote(q['u'].split('://', 1)[-1].split('/', 1)[-1]) for q in json.load(open(f, encoding='utf-8'))['products'] if q.get('a'))
 is_cut = lambda u: urllib.parse.unquote(u.split('://', 1)[-1].split('/', 1)[-1]) in CUT
+# Loading: the thin line while the next page is on its way (every page), and in the app's shell a loading screen
+# and a "page not found" screen in the same look (see README, "Loading and 404").
+base_css = rd(REPO + '/src/base.css')
+LOAD_CSS = base_css[base_css.index('/* ---------- loading: one look for every SSK screen'):]
+NAV_JS = ui_js[ui_js.index('  // A slow connection: after a click on a link'):ui_js.index('  function mount(map) {')]
+assert NAV_JS.count('(function () {') == 1 and NAV_JS.rstrip().endswith('})();')
+svg = lambda f: re.sub(r'^<svg ', '<svg class="ssk-boot-logo %s" role="img" aria-label="SSK" ' % f, rd(REPO + '/assets/brand/ssk-full-%s.svg' % f).strip())
+BOOT_LOGO = svg('light') + svg('dark')   # the official file twice: all white on dark, the original pair on light; CSS shows one
+SHELL_CSS = LOAD_CSS + r"""
+/* The loading screen of this app's shell: it waits a moment before showing itself, so a page that comes at once shows nothing. */
+body:has(.ssk-boot),body:has(.ssk-404){background:#0A0A0A}
+.ssk-boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;background:#0A0A0A;color:#fff;opacity:0;animation:ssk-in .3s ease .35s forwards}
+@keyframes ssk-in{to{opacity:1}}
+.ssk-boot-logo{width:132px;height:auto;display:block}
+.ssk-boot-logo.dark,.ssk-404 .ssk-boot-logo.dark{display:none}
+.ssk-line{position:relative;width:132px;height:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.ssk-line::after{content:"";position:absolute;inset:0;background:var(--red-600);transform:translateX(-101%);animation:ssk-line 1.25s cubic-bezier(.65,0,.35,1) infinite}
+.ssk-boot-txt{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--g400)}
+.ssk-404{min-height:100vh;display:grid;place-content:center;justify-items:start;gap:18px;padding:32px 24px;background:#0A0A0A;color:#fff}
+.ssk-404 .ssk-boot-logo{width:112px;margin-bottom:26px}
+.ssk-404-code{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red-600)}
+.ssk-404 h1{font:900 clamp(34px,9vw,84px)/.95 'Archivo Wide','Arial Black',sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#fff;max-width:12em}
+.ssk-404 h1::after{content:".";color:var(--red-600)}
+.ssk-404 p{max-width:44ch;color:var(--g300);font-size:17px;line-height:1.5}
+.ssk-404-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.ssk-404-go .btn-line{background:none;color:#fff;border-color:rgba(255,255,255,.35)}.ssk-404-go .btn-line:hover{border-color:#fff}
+html[data-theme=licht] body:has(.ssk-boot),html[data-theme=licht] body:has(.ssk-404),html[data-theme=licht] .ssk-boot,html[data-theme=licht] .ssk-404{background:#F5F5F5;color:#0A0A0A}
+html[data-theme=licht] .ssk-boot-logo.light{display:none}html[data-theme=licht] .ssk-boot-logo.dark{display:block}
+html[data-theme=licht] .ssk-line{background:rgba(0,0,0,.12)}
+html[data-theme=licht] .ssk-404 h1{color:#0A0A0A}html[data-theme=licht] .ssk-404 p{color:var(--g600)}
+html[data-theme=licht] .ssk-404-go .btn-line{color:#0A0A0A;border-color:var(--g300)}
+@media (prefers-reduced-motion:reduce){.ssk-line::after{transform:none;animation:ssk-pulse 1.6s ease-in-out infinite}}
+"""
+SHELL_BOOT = '<main aria-live="polite"><div class="ssk-boot" role="status">' + BOOT_LOGO + '<div class="ssk-line" aria-hidden="true"></div><span class="ssk-boot-txt">Laden</span></div></main>'
+SHELL_MESSAGE = r"""function message(title, text, code) {
+    const main = document.querySelector('main');
+    document.title = (code ? 'Pagina niet gevonden' : title) + ' · SSK Europe';
+    const el = (tag, cls, txt) => { const x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; };
+    const box = el('div', 'ssk-404');
+    const logo = el('a'); logo.href = '/'; logo.setAttribute('aria-label', 'SSK Europe, naar de homepage'); logo.innerHTML = BOOT_LOGO;
+    const go = el('div', 'ssk-404-go');
+    const home = el('a', 'btn btn-red', 'Naar de homepage'); home.href = '/';
+    const shop = el('a', 'btn btn-line', 'Bekijk de webshop'); shop.href = 'https://sskeurope.ccvshop.nl/';
+    go.append(home, shop);
+    box.append(logo, el('span', 'ssk-404-code', code || 'Er ging iets mis'), el('h1', '', title), el('p', '', text), go);
+    main.replaceChildren(box);
+  }
+  """
 SHARP = {os.path.basename(f)[:-5] for f in glob.glob(REPO + '/assets/sharp/*.webp')}   # photos with a sharp copy (scripts/upscale.py)
 POS = json.loads(re.search(r'window\.SSK_POS=(\{.*?\});\n', rd(REPO + '/index.html')).group(1))   # the homepage's position photos
 
@@ -91,7 +139,10 @@ def patch(h, route):
     sub(r'  const I = \{\n.*?\n  \};\n  function icon\(name, cls\) \{\n.*?\n  \}\n', ICONS, 1, re.S)
     sub(r"\['Kleding', 'shirt'", "['Kleding', 'hoodie'")
     sub(r'\n;\(function \(\) \{\n  // Product links open the product page on this site\..*?\n\}\)\(\);\n', '', flags=re.S)
-    sub(r'icon, eur, img \};\n\}\)\(\);\n', 'icon, eur, img };\n})();\n' + LINK_SHIM, 1)
+    sub(r'/\*ssk-nav\*/.*?/\*end ssk-nav\*/\n', '', flags=re.S)
+    sub(r'icon, eur, img \};\n\}\)\(\);\n', 'icon, eur, img };\n})();\n' + LINK_SHIM + '/*ssk-nav*/;' + NAV_JS.strip() + '/*end ssk-nav*/\n', 1)
+    sub(r'<style id="ssk-load">.*?</style>\n', '', flags=re.S)
+    sub(r'</head>', '<style id="ssk-load">\n' + LOAD_CSS + '\n</style>\n</head>', 1)
     once(r'href="\$\{esc\(S\.shopUrl\(p\.url\)\)\}"', 'href="${esc(S.plink(S.shopUrl(p.url)))}"')
     once(r'class="sg-p" href="\$\{esc\(S\.shopUrl\(product\.url\)\)\}"', 'class="sg-p" href="${esc(S.plink(S.shopUrl(product.url)))}"')
     sub(r'href="\$\{esc\(p\.u\)\}"', 'href="${esc(S.plink(p.u))}"')
@@ -184,6 +235,21 @@ open(OUT + '/ssk-site-manifest.json', 'w', encoding='utf-8').write(json.dumps(ma
 shell = rd(W + '/index.html')
 shell, k = re.subn(r'const pages = \{.*?\};', lambda m: 'const pages = ' + json.dumps(man['routes'], separators=(',', ':'), ensure_ascii=False) + ';', shell, count=1, flags=re.S)
 assert k == 1
+
+
+def shell_patch(pat, rep, flags=re.S):
+    global shell
+    shell, k = re.subn(pat, lambda m: rep, shell, count=1, flags=flags)
+    assert k == 1, pat[:60]
+
+
+shell = re.sub(r'<style id="ssk-load">.*?</style>\n', '', shell, flags=re.S)
+shell_patch(r'</head>', '<style id="ssk-load">\n' + SHELL_CSS + '\n</style>\n</head>')
+shell_patch(r'<main\b[^>]*>.*?</main>', SHELL_BOOT)                                     # the loading screen
+shell = re.sub(r'  const BOOT_LOGO = .*?;\n', '', shell, count=1, flags=re.S)
+shell_patch(r'  function message\(.*?\n  \}\n  (?=let path = )', '  const BOOT_LOGO = ' + json.dumps(BOOT_LOGO) + ';\n  ' + SHELL_MESSAGE)
+shell_patch(r"message\('(?:Pagina niet gevonden|Foutslag)'.*?\);", "message('Foutslag', 'Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.', '404 · Pagina niet gevonden');")
+shell_patch(r"message\('Pagina kon niet laden'.*?\);", "message('Pagina kon niet laden', 'Probeer deze pagina opnieuw te laden, of ga terug naar de homepage.');")
 open(OUT + '/index.html', 'w', encoding='utf-8').write(shell)
 print('pages:', len(new), '| product page bytes:', os.path.getsize(OUT + new['/product/']))
 for r, f in new.items():

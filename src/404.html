@@ -1,0 +1,62 @@
+Pagina niet gevonden · SSK Europe
+<meta name="robots" content="noindex">
+<meta name="description" content="Deze pagina bestaat niet of is verplaatst. Ga terug naar de homepage van SSK Europe of kies een categorie.">
+<meta name="theme-color" content="#000000">
+<style>
+/*HOME_CSS*/
+/*CAT_CSS*/
+/* 404: the hero of a category page, with a way back instead of products */
+.nf .ch-in{grid-template-columns:1fr;min-height:min(560px,68vh)}
+.nf-code{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red-600)}
+.nf .ch-title{max-width:11em}
+.nf-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.nf-go .btn-line{background:none;color:#fff;border-color:rgba(255,255,255,.35)}.nf-go .btn-line:hover{border-color:#fff}
+html[data-theme=licht] .nf-go .btn-line{color:var(--navy-900);border-color:var(--g300)}html[data-theme=licht] .nf-go .btn-line:hover{border-color:var(--navy-900)}
+</style>
+</head>
+<body class="home catpage nf">
+<a class="skip" href="#main">Naar de inhoud</a>
+<div data-ui="header"></div>
+<main id="main">
+
+  <section class="ch novis" aria-labelledby="ch-title">
+    <div class="hx-grain" aria-hidden="true"></div>
+    <div class="ch-glow" aria-hidden="true"></div>
+    <div class="hx-slab" aria-hidden="true"></div>
+    <div class="wrap ch-in">
+      <div class="ch-copy">
+        <div class="nf-code">404 · Pagina niet gevonden</div>
+        <h1 class="ch-title one" id="ch-title" style="--len:8.9"><span class="w"><span>Foutslag</span></span></h1>
+        <p class="ch-sub">Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.</p>
+        <div class="nf-go"><a class="btn btn-red" id="nf-home" href="./">Naar de homepage</a><a class="btn btn-line" href="#others-sec">Kies een categorie</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight others" id="others-sec" aria-labelledby="oth-title"><div class="wrap">
+    <div class="sec-h"><div><div class="kick">Verder kijken</div><h2 class="d-lg" id="oth-title">Alle categorieën</h2></div></div>
+    <div id="others"></div>
+  </div></section>
+</main>
+<div data-ui="footer"></div>
+<script>
+/*DATA*/
+</script>
+<script>
+(function () {
+  const S = window.SSK, U = window.UI;
+  window.SSK_DEFER = false;
+  U.mount({ header: U.header(), footer: U.footer2() });
+  document.getElementById('nf-home').href = S.ROOT;
+  document.getElementById('others').innerHTML = U.rounds();
+  // The wide title fills the column once its font is in: same fit as a category page.
+  const title = document.getElementById('ch-title');
+  if (document.fonts && document.fonts.load) document.fonts.load('900 100px "Archivo Wide"').then(() => {
+    const c = document.createElement('canvas').getContext('2d'); c.font = '900 100px "Archivo Wide"';
+    const w = c.measureText('FOUTSLAG').width / 100; if (w > 1) title.style.setProperty('--len', (w * .985 + .75).toFixed(2));
+  }).catch(() => {});
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+})();
+</script>
+</body>
+</html>
