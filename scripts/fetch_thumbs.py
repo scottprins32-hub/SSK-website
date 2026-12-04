@@ -1,13 +1,14 @@
-"""Copy the photos a category page shows first into assets/thumbs/, small and same-origin.
+"""Copy the first photo of every product into assets/thumbs/, small and same-origin.
 
-The first screen of every category page (the first 32 products in the default order, plus the
-three biggest discounts that sale pages show in their hero) then loads from this site instead of
-the shop's server, which keeps those pages under half a second. Every other photo still loads
-from the shop when it is needed. Run after scripts/fetch_catalog.py; it marks each copied product
-with "t" in src/catalog/<slug>.json and removes thumbnails no category uses any more.
+The shop's server takes about half a second per photo; this site's host answers in a tenth of that.
+So every photo a category page, the homepage, the search or the first screen of a product page shows
+is a 400 px copy from here, and those pages are complete within a second on a phone. Only the large
+photos on a product page still come from the shop, over the small one that is already there.
+Run after scripts/fetch_catalog.py; it marks each copied product with "t" in src/catalog/<slug>.json
+and removes thumbnails no product uses any more. A thumbnail that exists is not fetched again.
 
 A photo that is too small in the shop can have a sharp copy in assets/sharp/ (scripts/upscale.py).
-Such a product always gets its thumbnail, made from that copy, wherever it stands in the list.
+Its thumbnail is made from that copy.
 """
 import glob, io, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(here, 'assets', 'thumbs')
 SHARP = os.path.join(here, 'assets', 'sharp')
-FIRST, SIZE, QUALITY = 32, 400, 72
+SIZE, QUALITY = 400, 72
 FORCE = '--force' in sys.argv  # make every thumbnail again, e.g. after changing SIZE or QUALITY
 
 
@@ -79,16 +80,13 @@ def main():
     for f in sorted(glob.glob(os.path.join(here, 'src', 'catalog', '*.json'))):
         cat = json.load(open(f, encoding='utf-8'))
         ps = cat['products']
-        pick = ps[:FIRST] + sorted([p for p in ps if p.get('w')], key=lambda p: p['p'] / p['w'])[:3]
-        pick += [ps[p['k']] for p in hero_pick(cat)[0]]   # the three products in the hero
-        pick += [p for p in ps if has_sharp(p.get('i', ''))]   # photos that are too small in the shop: always the sharp copy
-        jobs = [p for p in pick if p.get('i')]
-        with ThreadPoolExecutor(8) as ex:
+        jobs = [p for p in ps if p.get('i')]
+        with ThreadPoolExecutor(12) as ex:
             for p, rel in zip(jobs, ex.map(lambda p: thumb(p['i']), jobs)):
                 if rel:
                     p['t'] = rel; used.add(rel)
         for p in ps:
-            if p not in pick:
+            if not p.get('i'):
                 p.pop('t', None)
         with open(f, 'w', encoding='utf-8') as fh:
             json.dump(cat, fh, ensure_ascii=False, separators=(',', ':'))

@@ -141,7 +141,7 @@
     return `<a class="card pc pk${p.a ? ' cut' : ''}" href="${esc(S.plink(p.u))}" style="--i:${i % PAGE}">
       <div class="ph">${tag ? `<span class="badge b-sale">${esc(tag)}</span>` : ''}
         ${p.i ? `<img class="a" ${i < EAGER ? `src="${src(p)}" fetchpriority="high"` : `data-src="${src(p)}"`} alt="${esc(p.n)}" width="400" height="400" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="if(this.dataset.fb!=='1'&&this.src!=='${p.i}'){this.dataset.fb='1';this.src='${p.i}'}else this.remove()">` : U.ic(NAV.icon)}
-        ${p.j ? `<img class="b" data-src="${p.j}" alt="" aria-hidden="true">` : ''}</div>
+        ${p.j ? `<img class="b" data-wait data-src="${p.j}" alt="" aria-hidden="true">` : ''}</div>
       <div class="info"><span class="brand">${esc(p.b || ' ')}</span><span class="name">${esc(p.b && p.n.toLowerCase().startsWith(p.b.toLowerCase() + " ") ? p.n.slice(p.b.length + 1) : p.n)}</span>
       <span class="price${p.w ? ' sale' : ''}"><b>${eur(p.p)}</b>${p.w ? `<s>${eur(p.w)}</s>` : ''}</span></div></a>`;
   }
@@ -174,8 +174,8 @@
   }
   $('#more').addEventListener('click', appendMore);
   // Photos past the first row wait for the load event and then load as they near the screen (UI.lazy).
-  // Second photo on hover: load it only when the pointer gets there.
-  grid.addEventListener('pointerover', e => { const b = e.target.closest('.pk')?.querySelector('img.b[data-src]'); if (b) { b.src = b.dataset.src; b.removeAttribute('data-src'); } });
+  // Second photo on hover: load it only when a mouse gets there (data-wait keeps UI.lazy off it). A finger never asks for it.
+  grid.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.pk')?.querySelector('img.b[data-src]'); if (b) { b.src = b.dataset.src; b.removeAttribute('data-src'); } });
 
   /* ---------- active filter pills ---------- */
   function pills() {
