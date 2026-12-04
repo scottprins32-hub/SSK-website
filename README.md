@@ -45,6 +45,20 @@ Every category has its own page: `handschoenen/`, `knuppels/`, `ballen/`, `helme
 
 The products come from `src/catalog/<slug>.json`, written by `scripts/fetch_catalog.py`, which reads every page and subcategory of each category in the shop. Photos load from the shop's own 620×620 thumbnails. The *Catalogue* GitHub Action runs it every Monday (or on demand from the Actions tab), rebuilds the pages and commits the result, so prices stay current.
 
+### Product pages
+
+Every product has a page on this site: `product/?p=<the product's path in the shop>`. All product cards, the hero, the search and "Laatst bekeken" link to it; ordering still happens in the shop ("Bestel in de webshop").
+
+- **What it shows:** every photo (swipe, thumbnails, large view), brand, name, article number, price with discount, stock as the shop reports it, sibling colours, the sizes or other options the shop offers, the shop's description, a short specification list, eight related products and the recently viewed row. On phones the price and the order button stay in reach in a bar at the bottom.
+- **One page, one small file per product:** `src/product.html` + `product.css` + `product.js` build into `product/index.html`. Each product's data is `product/d/<id>.json`, where the id is a hash of the shop path (the same function in `scripts/fetch_products.py` and in the page's `<head>`), so a link needs no lookup table. The page starts loading that file before it draws.
+- **Where the data comes from:** `scripts/fetch_products.py` reads each product's own page in the shop (photos, article number, stock, description, options, sibling colours). The description is reduced to plain structure: paragraphs, headings, lists, tables, bold and italic, with every attribute, link, image and script dropped. `build.py` then adds price, category, the small local photo and related products from the catalogue.
+- **Fallbacks:** a product whose shop page gives an error still gets a page from what the catalogue knows; an unknown `?p=` shows a short "niet gevonden" page with a link to the shop.
+- **Refresh:** the weekly Catalogue workflow fetches new products, products whose price changed and the 400 least recently fetched ones. `python3 scripts/fetch_products.py --all` fetches everything again (about ten minutes).
+
+### Icons
+
+Category and service icons (`I` in `src/data.js`) are on one 256 grid with one line weight. Most come from [Phosphor Icons](https://phosphoricons.com) (regular weight, MIT licence, `assets/icons-LICENSE.txt`). Phosphor has no fielding glove, bat, batting glove, catcher's mask, field or whistle, so those six are drawn in the same weight and corner style.
+
 ### Performance mix
 
 The live site is the homepage and category pages above, restyled with the Performance concept from `stijlen/`: wide black capitals for every heading (one small self-hosted font file, `assets/fonts/archivo-wide-900.woff2`), hard edges, a red diagonal in the hero, a stats bar with counters, black label bars on the category tiles and flush tags on the product cards. `src/perf.css` holds the look and `src/motion.js` the movement; `build.py` adds both to the homepage and the category pages only.

@@ -1,5 +1,5 @@
 name: Catalogue
-# Refreshes the products, prices and photos of every category page from the live shop,
+# Refreshes the products, prices, photos and product pages from the live shop,
 # rebuilds the pages and commits the result. Runs every Monday morning and on demand.
 on:
   schedule:
@@ -20,11 +20,12 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install pillow rjsmin rcssmin
       - run: python scripts/fetch_catalog.py
+      - run: python scripts/fetch_products.py
       - run: python scripts/fetch_thumbs.py
       - run: python build.py
       - name: Commit changes
         run: |
-          git add src/catalog assets/thumbs '*/index.html' index.html concepts
+          git add src/catalog assets/thumbs product '*/index.html' index.html concepts
           if git diff --cached --quiet; then echo "Catalogue unchanged"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898333+github-actions[bot]@users.noreply.github.com" commit -m "Refresh the catalogue from the shop"
           git push
