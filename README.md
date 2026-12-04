@@ -55,6 +55,8 @@ Every product has a page on this site: `product/?p=<the product's path in the sh
 - **Fallbacks:** a product whose shop page gives an error still gets a page from what the catalogue knows; an unknown `?p=` shows a short "niet gevonden" page with a link to the shop.
 - **Refresh:** the weekly Catalogue workflow fetches new products, products whose price changed and the 400 least recently fetched ones. `python3 scripts/fetch_products.py --all` fetches everything again (about ten minutes).
 
+- **The copy on Base44:** the "SSK Europe website" app on Base44 is a separate copy with its own menu and links. `scripts/base44_port.py` puts the product page and the icon set into that copy; its product page reads the product files from this site (`window.SSK_PDATA`), so the weekly refresh here reaches it too.
+
 ### Icons
 
 Category and service icons (`I` in `src/data.js`) are on one 256 grid with one line weight. Most come from [Phosphor Icons](https://phosphoricons.com) (regular weight, MIT licence, `assets/icons-LICENSE.txt`). Phosphor has no fielding glove, bat, batting glove, catcher's mask, field or whistle, so those six are drawn in the same weight and corner style.

@@ -6,7 +6,8 @@ Product · SSK Europe
 <link rel="preconnect" href="https://sskeurope.ccvshop.nl">
 <script>
 /* Which product: ?p=<the product's path in the shop>. Its file is named after a hash of that path
-   (the same hash scripts/fetch_products.py uses), and loading starts here, before the page is drawn. */
+   (the same hash scripts/fetch_products.py uses), and loading starts here, before the page is drawn.
+   A copy of the site on another host sets window.SSK_PDATA to this site's address to read the product files from here. */
 (function () {
   var k = new URLSearchParams(location.search).get('p') || '';
   function pid(s) {
@@ -17,7 +18,7 @@ Product · SSK Europe
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
   }
   window.PKEY = k;
-  window.PDATA = k ? fetch('d/' + pid(k) + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
+  window.PDATA = k ? fetch((window.SSK_PDATA ? window.SSK_PDATA + 'product/' : '') + 'd/' + pid(k) + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
 })();
 </script>
 <style>
