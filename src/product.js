@@ -22,6 +22,7 @@
   if (fbot) fbot.insertAdjacentHTML('beforebegin', '<div class="ftr-mark rv" aria-hidden="true"><span>' + U.logo() + '</span><span>Europe</span></div>');
 
   const key = window.PKEY || '';
+  // The shop link is rebuilt from the key with every special character encoded: a few product paths contain & ; and #.
   const shopUrl = key ? S.BASE + '/' + key.split('/').map(encodeURIComponent).join('/') : S.BASE;
   const self = new URL(S.plink(S.BASE + '/' + key), location.href).href;
 
@@ -99,7 +100,7 @@
           ${vars.map(v => `<a href="${S.plink(S.BASE + '/' + v[0].split('/').map(encodeURIComponent).join('/'))}" title="${esc(v[1])}"><img src="${photo(v[2], '200x200')}" alt="${esc(v[1])}" width="56" height="56" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div></div>` : ''}
       ${(d.opts || []).map(([t, vals]) => `<div class="pd-opt"><h2>${esc(t)}</h2><ul class="pd-sizes">${vals.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}
       ${(d.opts || []).length ? `<p class="pd-note">Je kiest ${esc(d.opts.map(x => x[0].toLowerCase()).join(' en '))} bij het bestellen in de webshop.</p>` : ''}
-      <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(shop(d.u || shopUrl))}">Bestel in de webshop ${arrow}</a>${glove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen</a>` : ''}</div>
+      <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(shop(shopUrl))}">Bestel in de webshop ${arrow}</a>${glove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen</a>` : ''}</div>
       <ul class="pd-usp">
         <li>${U.ui('truck')}<span><b>Op voorraad binnen 3–5 werkdagen in huis</b><a href="${S.PAGE['Levertijden']}">Alle levertijden</a></span></li>
         <li>${U.ui('store')}<span><b>Passen in de showroom in Kwintsheul</b><span class="open-now${o.open ? ' yes' : ''}">${o.text}</span></span></li>
@@ -144,7 +145,7 @@
 
     /* ----- phone: the price and the order button stay in reach once the main button scrolls away ----- */
     const bar = $('#buybar');
-    bar.innerHTML = `<span><small>${esc(brand)}</small><b class="mono">${eur(price)}</b></span><a class="btn btn-red" href="${esc(shop(d.u || shopUrl))}">Bestel ${arrow}</a>`;
+    bar.innerHTML = `<span><small>${esc(brand)}</small><b class="mono">${eur(price)}</b></span><a class="btn btn-red" href="${esc(shop(shopUrl))}">Bestel ${arrow}</a>`;
     bar.hidden = false;
     new IntersectionObserver(es => { const e = es[0]; bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe($('#buy'));
   }
