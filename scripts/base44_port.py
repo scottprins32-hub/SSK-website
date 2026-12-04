@@ -248,7 +248,7 @@ shell_patch(r'</head>', '<style id="ssk-load">\n' + SHELL_CSS + '\n</style>\n</h
 shell_patch(r'<main\b[^>]*>.*?</main>', SHELL_BOOT)                                     # the loading screen
 shell = re.sub(r'  const BOOT_LOGO = .*?;\n', '', shell, count=1, flags=re.S)
 shell_patch(r'  function message\(.*?\n  \}\n  (?=let path = )', '  const BOOT_LOGO = ' + json.dumps(BOOT_LOGO) + ';\n  ' + SHELL_MESSAGE)
-shell_patch(r"message\('(?:Pagina niet gevonden|Foutslag)'.*?\);", "message('Foutslag', 'Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.', '404 · Pagina niet gevonden');")
+shell_patch(r"message\('(?:Pagina niet gevonden|Foutslag|Foutbal)'.*?\);", "message('Foutbal', 'Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.', '404 · Pagina niet gevonden');")
 shell_patch(r"message\('Pagina kon niet laden'.*?\);", "message('Pagina kon niet laden', 'Probeer deze pagina opnieuw te laden, of ga terug naar de homepage.');")
 open(OUT + '/index.html', 'w', encoding='utf-8').write(shell)
 print('pages:', len(new), '| product page bytes:', os.path.getsize(OUT + new['/product/']))

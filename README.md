@@ -100,7 +100,7 @@ The product page has a back button next to the breadcrumb. Coming from this site
 One look for every SSK screen (this site and the glove, bag and clothing configurators): the official logo, a 2 px line with a red part running through it, and a small label in the mono type.
 
 - **Loading line:** these pages are complete when they arrive, so there is no loading screen in front of them. After a click on a link a thin red line runs along the top until the next page is there, but only when that takes longer than a quarter of a second (`.ssk-nav` in `src/base.css`, the script is in `src/ui.js`). On a normal connection nobody sees it. The product page shows grey placeholder bars while its product file loads.
-- **404:** `404.html` is what GitHub Pages shows for an address that does not exist ("Foutslag."): the hero of a category page with a way back, and all categories below it. It is built from `src/404.html`; because it can show at any depth, its links start at `SITE_ROOT` in `build.py` (`/SSK-website/`; change it to `/` on a custom domain).
+- **404:** `404.html` is what GitHub Pages shows for an address that does not exist ("Foutbal."): the hero of a category page with a way back, and all categories below it. It is built from `src/404.html`; because it can show at any depth, its links start at `SITE_ROOT` in `build.py` (`/SSK-website/`; change it to `/` on a custom domain).
 - **Base44 copy:** that app loads every page as data, so there it does have a loading screen (it shows itself after 0.35 s, so a page that comes at once shows nothing), and its "page not found" and "page could not load" screens have the same look. `scripts/base44_port.py` puts all three in the app's shell.
 
 ### Speed

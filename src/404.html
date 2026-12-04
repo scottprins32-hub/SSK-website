@@ -26,7 +26,7 @@ html[data-theme=licht] .nf-go .btn-line{color:var(--navy-900);border-color:var(-
     <div class="wrap ch-in">
       <div class="ch-copy">
         <div class="nf-code">404 · Pagina niet gevonden</div>
-        <h1 class="ch-title one" id="ch-title" style="--len:8.9"><span class="w"><span>Foutslag</span></span></h1>
+        <h1 class="ch-title one" id="ch-title" style="--len:7.01"><span class="w"><span>Foutbal</span></span></h1>
         <p class="ch-sub">Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.</p>
         <div class="nf-go"><a class="btn btn-red" id="nf-home" href="./">Naar de homepage</a><a class="btn btn-line" href="#others-sec">Kies een categorie</a></div>
       </div>
@@ -53,7 +53,7 @@ html[data-theme=licht] .nf-go .btn-line{color:var(--navy-900);border-color:var(-
   const title = document.getElementById('ch-title');
   if (document.fonts && document.fonts.load) document.fonts.load('900 100px "Archivo Wide"').then(() => {
     const c = document.createElement('canvas').getContext('2d'); c.font = '900 100px "Archivo Wide"';
-    const w = c.measureText('FOUTSLAG').width / 100; if (w > 1) title.style.setProperty('--len', (w * .985 + .75).toFixed(2));
+    const w = c.measureText('FOUTBAL').width / 100; if (w > 1) title.style.setProperty('--len', (w * .985 + .75).toFixed(2));
   }).catch(() => {});
   requestAnimationFrame(() => document.body.classList.add('ready'));
 })();
