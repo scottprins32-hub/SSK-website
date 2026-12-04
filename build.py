@@ -8,6 +8,8 @@ import base64, glob, html as H, json, os, re, sys, unicodedata
 here = os.path.dirname(os.path.abspath(__file__))
 src = os.path.join(here, 'src')
 rd = lambda f: open(os.path.join(src, f), encoding='utf-8').read()
+sys.path.insert(0, os.path.join(here, 'scripts'))
+from fetch_thumbs import hero_pick  # which three products a category shows in its hero
 try:  # smaller pages when the minifiers are installed (pip install rjsmin rcssmin); the site builds the same without
     import rcssmin, rjsmin
     mincss, minjs = rcssmin.cssmin, rjsmin.jsmin
@@ -40,17 +42,9 @@ def page(text, assets, extra=None, perf=False):
 
 def preloads(cat):
     """Preload the hero photos and the first row of products, so the browser fetches them while it reads
-    the page instead of after the script has drawn it. Mirrors the hero pick in src/cat.js."""
-    ps = [dict(p, k=k, off=round((1 - p['p'] / p['w']) * 100) if p.get('w') else 0) for k, p in enumerate(cat['products'])]
-    pool = sorted(ps, key=lambda p: (-p['off'], p['k'])) if re.search('korting|outlet', cat['name'], re.I) else ps
-    pool = [p for p in pool if p.get('i')]
-    seen, hero = set(), []
-    for p in pool:
-        key = p['s'][0] if p.get('s') else p.get('b', '') + str(p['k'])
-        if key not in seen:
-            seen.add(key); hero.append(p)
-        if len(hero) == 3:
-            break
+    the page instead of after the script has drawn it."""
+    ps = cat['products']
+    hero = hero_pick(cat)[0]
     urls, wide = [], set()  # wide: only needed where four products fit in a row, so a phone skips them
     for k, p in enumerate(hero[:1] + ps[:2] + hero[1:] + ps[2:4]):
         u = '../' + p['t'] if p.get('t') else p.get('i')
@@ -76,7 +70,8 @@ slugify = lambda t: re.sub(r'[^a-z0-9]+', '-', ''.join(c for c in unicodedata.no
 
 
 def positions():
-    """For every position: how many products match, a photo of one of them, and the link to the filtered category page."""
+    """For every position: how many products match, a photo of one of them, and the link to the filtered category page.
+    A cut-out photo is preferred ("a": 1): it stands free on the dark card instead of in a white box."""
     out, used = {}, set()
     for key, (cat, sub, word) in POS.items():
         c = count(cat)
@@ -86,10 +81,13 @@ def positions():
             ps = [p for p in ps if i in (p.get('s') or [])]
         if word:
             ps = [p for p in ps if word in p['n'].lower()]
-        t = next((p['t'] for p in ps if p.get('t') and p['t'] not in used), '')
+        img = lambda p: p.get('t') or p.get('i') or ''
+        free = [p for p in ps if img(p) and img(p) not in used]
+        pick = next((p for p in free if p.get('a') and p.get('t')), None) or next((p for p in free if p.get('a')), None) or next((p for p in free if p.get('t')), None)
+        t = img(pick) if pick else ''
         used.add(t)
         q = '&'.join(x for x in ['sub=' + slugify(sub) if sub else '', 'q=' + word if word else ''] if x)
-        out[key] = {'n': len(ps), 't': t, 'u': cat + '/' + ('?' + q if q else '')}
+        out[key] = {'n': len(ps), 't': t, 'a': 1 if pick and pick.get('a') else 0, 'u': cat + '/' + ('?' + q if q else '')}
     return out
 
 
@@ -106,7 +104,7 @@ def deals():
                 continue
             pick.append(p); fams.add(fam); subs.add(sub)
     return {'max': max(off(p) for p in c['products'] if p.get('w')), 'n': c['count'],
-            'items': [{'n': p['n'], 'u': p['u'], 'p': p['p'], 'w': p['w'], 'b': p.get('b', ''), 't': p['t'], 'off': off(p)} for p in pick]}
+            'items': [{'n': p['n'], 'u': p['u'], 'p': p['p'], 'w': p['w'], 'b': p.get('b', ''), 't': p['t'], 'a': p.get('a', 0), 'off': off(p)} for p in pick]}
 
 
 js = js.replace('Tot 50% korting', 'Tot %d%% korting' % deals()['max'])  # menu, mega menu and search use the real highest outlet discount
@@ -132,16 +130,17 @@ for f in sorted(glob.glob(os.path.join(src, '0*.html'))):
 # scripts/fetch_products.py writes those files from the shop; here the catalogue adds what it knows better or fresher:
 # the price, the category and subcategory, the small local photo and eight related products.
 def products():
-    sys.path.insert(0, os.path.join(here, 'scripts'))
     from fetch_products import key_of, pid
     promo = {'outlet', 'new-arrivals', 'zomer-korting', 'hoofdklasse-holland-series-2026'}  # a product's home is its real category
     cats = sorted((json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(src, 'catalog', '*.json')))), key=lambda c: c['slug'] in promo)
-    home, thumb = {}, {}
+    home, thumb, cut = {}, {}, set()
     for c in cats:
         for k, p in enumerate(c['products']):
             home.setdefault(p['u'], (c, p, k))
             if p.get('t'):
                 thumb.setdefault(p['u'], p['t'])
+            if p.get('a'):
+                cut.add(key_of(p['u']))
     photo = lambda p: re.sub(r'^.*/|\.webp$', '', p['i']) if p.get('i') else ''
     out = os.path.join(here, 'product', 'd')
     os.makedirs(out, exist_ok=True)
@@ -158,7 +157,9 @@ def products():
         rank = lambda q: (0 if si is not None and si in (q[1].get('s') or []) else 1, 0 if q[1].get('b') == p.get('b') else 1, abs(q[0] - k))
         rel = [q for _, q in sorted(((j, q) for j, q in enumerate(c['products']) if q['u'] != u), key=rank)[:8]]
         d.update(p=p['p'], w=p.get('w', 0), cat=c['slug'], sub=sub, subslug=slugify(sub) if sub else '', t=thumb.get(u, ''),
-                 rel=[[key_of(q['u']), q['n'], q.get('b', ''), q['p'], q.get('w', 0), thumb.get(q['u'], ''), photo(q)] for q in rel])
+                 rel=[[key_of(q['u']), q['n'], q.get('b', ''), q['p'], q.get('w', 0), thumb.get(q['u'], ''), photo(q), q.get('a', 0)] for q in rel])
+        if d.get('vars'):  # the other colours: which of their photos are cut-outs
+            d['vars'] = [v[:3] + [1 if v[0] in cut else 0] for v in d['vars']]
         new = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
         if new != old:
             open(f, 'w', encoding='utf-8').write(new); changed += 1

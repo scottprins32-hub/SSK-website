@@ -108,7 +108,7 @@
     spots.forEach((b, j) => { b.setAttribute('aria-pressed', j === i); b.classList.toggle('mate', j !== i && SPOTS[j][5] === s[5]); });
     ball.style.transform = `translate(${s[3]}px,${s[4]}px)`;
     thr.setAttribute('x2', s[3]); thr.setAttribute('y2', s[4]);
-    pcard.innerHTML = `<div class="pos-ph">${d.t ? `<img ${document.readyState === 'complete' ? 'src' : 'data-src'}="${d.t}" alt="" width="400" height="400">` : ''}</div>
+    pcard.innerHTML = `<div class="pos-ph${d.a ? ' cut' : ''}">${d.t ? `<img ${document.readyState === 'complete' ? 'src' : 'data-src'}="${d.t}" alt="" width="400" height="400">` : ''}</div>
       <div class="pos-tx"><span class="pos-no">${s[0] === 'S' ? 'Aan slag' : 'Positie ' + s[0]}</span><h3>${s[1]}</h3><p>${g[0]}</p>
         <a class="btn btn-red" href="${d.u}">Bekijk ${d.n} ${g[1]} ${arrow}</a>
         ${g.length > 2 ? `<div class="pos-more">${g.slice(2).map(([t, u]) => `<a href="${u}">${t} ${arrow}</a>`).join('')}</div>` : ''}</div>`;
@@ -135,7 +135,7 @@
     $('#deal-title').innerHTML = `Tot <em><span data-n="${DL.max}">${DL.max}</span>%</em><br>korting.`;
     $('#deal-sub').textContent = `${DL.n} artikelen in de outlet, van handschoenen tot knuppels en catcheruitrusting.`;
     $('#deal-cta').href = U.nav('Outlet').url;
-    $('#deal-grid').innerHTML = DL.items.map((p, i) => U.card({ url: p.u, photo: p.t, brand: p.b, name: p.n, price: p.p, was: p.w, tag: '−' + p.off + '%' }).replace('class="card', `style="--i:${i}" class="rv card`)).join('');
+    $('#deal-grid').innerHTML = DL.items.map((p, i) => U.card({ url: p.u, photo: p.t, cut: p.a, brand: p.b, name: p.n, price: p.p, was: p.w, tag: '−' + p.off + '%' }).replace('class="card', `style="--i:${i}" class="rv card`)).join('');
   } else $('#deal').remove();
 
   /* ---------- brand band ---------- */

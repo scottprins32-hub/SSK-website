@@ -8,12 +8,30 @@ with "t" in src/catalog/<slug>.json and removes thumbnails no category uses any 
 """
 import glob, io, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
 
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(here, 'assets', 'thumbs')
 FIRST, SIZE, QUALITY = 32, 400, 72
 FORCE = '--force' in sys.argv  # make every thumbnail again, e.g. after changing SIZE or QUALITY
+
+
+def hero_pick(cat):
+    """The three products in the hero of a category page, and whether they stand free (cut-outs, no card behind them).
+    Same rule as src/cat.js: the biggest discounts on sale pages, otherwise catalogue order; three different
+    subcategories where possible; three cut-out photos when the category has them, else three photos on a card."""
+    ps = [dict(p, k=k) for k, p in enumerate(cat['products']) if p.get('i')]
+    if re.search('korting|outlet', cat['name'], re.I):
+        ps.sort(key=lambda p: (-(round((1 - p['p'] / p['w']) * 100) if p.get('w') else 0), p['k']))
+
+    def three(pool):
+        seen, out = set(), []
+        for p in pool:
+            key = p['s'][0] if p.get('s') else p.get('b', '') + str(p['k'])
+            if key not in seen and len(out) < 3:
+                seen.add(key); out.append(p)
+        return out + [p for p in pool if p not in out][:3 - len(out)]
+    cut = three([p for p in ps if p.get('a')])
+    return (cut, True) if len(cut) == 3 else (three(ps), False)
 
 
 DONE = set()
@@ -28,6 +46,7 @@ def thumb(url):
     if os.path.exists(dest) and not (FORCE and rel not in DONE):
         return rel
     try:
+        from PIL import Image
         raw = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (SSK thumbnails)'}), timeout=40).read()
         im = Image.open(io.BytesIO(raw)).convert('RGBA')
         im.thumbnail((SIZE, SIZE), Image.LANCZOS)
@@ -46,14 +65,7 @@ def main():
         cat = json.load(open(f, encoding='utf-8'))
         ps = cat['products']
         pick = ps[:FIRST] + sorted([p for p in ps if p.get('w')], key=lambda p: p['p'] / p['w'])[:3]
-        # The hero shows three products from different subcategories (same rule as src/cat.js).
-        seen = set()
-        for k, p in enumerate(ps):
-            key = p['s'][0] if p.get('s') else (p.get('b', ''), k)
-            if p.get('i') and key not in seen:
-                seen.add(key); pick.append(p)
-            if len(seen) == 3:
-                break
+        pick += [ps[p['k']] for p in hero_pick(cat)[0]]   # the three products in the hero
         jobs = [p for p in pick if p.get('i')]
         with ThreadPoolExecutor(8) as ex:
             for p, rel in zip(jobs, ex.map(lambda p: thumb(p['i']), jobs)):

@@ -86,7 +86,7 @@
   function card(p) {
     const sale = p.was > 0;
     const badge = p.tag ? `<span class="badge ${sale ? 'b-sale' : 'b-new'}">${p.tag}</span>` : '';
-    return `<a class="card lift pc" href="${S.plink(p.url)}">
+    return `<a class="card lift pc${p.cut ? ' cut' : ''}" href="${S.plink(p.url)}">
       <div class="ph">${badge}${photo(p.photo, 'Productfoto', p.icon, p.remote)}</div>
       <div class="info"><span class="brand">${p.brand}</span><span class="name">${esc(p.name)}</span>
       <span class="price${sale ? ' sale' : ''}"><b>${S.eur(p.price)}</b>${sale ? `<s>${S.eur(p.was)}</s>` : ''}</span></div></a>`;
@@ -197,7 +197,7 @@
   // Recently viewed: the product cards someone clicked, kept in this browser only (localStorage), newest first.
   const SEEN_KEY = 'ssk-seen';
   const seenGet = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-  // it: { u: link, b: brand, n: name, p: price as text, i: photo }
+  // it: { u: link, b: brand, n: name, p: price as text, i: photo, a: 1 when the photo is a cut-out }
   function seenPush(it) {
     if (!it || !it.n || !it.u) return;
     try { localStorage.setItem(SEEN_KEY, JSON.stringify([it].concat(seenGet().filter(x => x.u !== it.u)).slice(0, 10))); } catch (e) {}
@@ -205,7 +205,7 @@
   function seenAdd(a) {
     const img = a.querySelector('.ph img'), txt = s => ((a.querySelector(s) || {}).textContent || '').trim();
     const src = img ? (img.currentSrc || (img.getAttribute('src') ? img.src : img.dataset.src ? new URL(img.dataset.src, location.href).href : '')) : '';
-    seenPush({ u: a.href, b: txt('.brand'), n: txt('.name'), p: txt('.price b'), i: src });
+    seenPush({ u: a.href, b: txt('.brand'), n: txt('.name'), p: txt('.price b'), i: src, a: a.classList.contains('cut') ? 1 : 0 });
   }
   function seen(el) {
     if (!el) return;
@@ -213,7 +213,7 @@
     el.hidden = list.length < (el.dataset.skip ? 1 : 2);
     if (el.hidden) return;
     el.innerHTML = `<div class="wrap"><div class="seen-h"><b>Laatst bekeken</b><button type="button" class="seen-x">Wis</button></div>
-      <div class="seen-row">${list.map(x => `<a class="seen-i" href="${esc(x.u)}"><span class="seen-ph">${x.i ? `<img src="${esc(x.i)}" alt="" width="72" height="72" loading="lazy" onerror="this.remove()">` : ''}</span><span class="seen-tx"><small>${esc(x.b)}</small><span>${esc(x.n)}</span><b>${esc(x.p)}</b></span></a>`).join('')}</div></div>`;
+      <div class="seen-row">${list.map(x => `<a class="seen-i" href="${esc(x.u)}"><span class="seen-ph${x.a ? ' cut' : ''}">${x.i ? `<img src="${esc(x.i)}" alt="" width="72" height="72" loading="lazy" onerror="this.remove()">` : ''}</span><span class="seen-tx"><small>${esc(x.b)}</small><span>${esc(x.n)}</span><b>${esc(x.p)}</b></span></a>`).join('')}</div></div>`;
     el.querySelector('.seen-x').onclick = () => { try { localStorage.removeItem(SEEN_KEY); } catch (e) {} el.hidden = true; };
   }
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.pc'); if (a) seenAdd(a); }, true);

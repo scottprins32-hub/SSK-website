@@ -11,7 +11,7 @@ Run: python3 scripts/fetch_products.py              missing products, changed pr
      python3 scripts/fetch_products.py --all        everything again
      python3 scripts/fetch_products.py --limit 20   stop after 20 (for a quick test)
 """
-import glob, gzip, html, json, os, re, sys, time, urllib.parse, urllib.request
+import glob, gzip, html, io, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 
@@ -60,6 +60,33 @@ def get(url, tries=3):
             if k == tries - 1:
                 print('  FAILED', url, e); return ''
             time.sleep(2 * (k + 1))
+
+
+CUT = {}
+
+
+def cut_out(f):
+    """1 when the photo has a transparent background (a cut-out), 0 when it sits on its own white background.
+    The site lets cut-outs stand free and gives the others a light tile. Only PNG sources can be cut-outs."""
+    if not f.lower().endswith('.png'):
+        return 0
+    if f not in CUT:
+        CUT[f] = _cut_out(f)
+    return CUT[f]
+
+
+def _cut_out(f):
+    try:
+        from PIL import Image
+        b = urllib.request.urlopen(urllib.request.Request(BASE + '/Files/2/81000/81585/ProductPhotos/200x200/' + f + '.webp', headers={'User-Agent': UA['User-Agent']}), timeout=40).read()
+        im = Image.open(io.BytesIO(b))
+        if im.mode not in ('RGBA', 'LA'):
+            return 0
+        a = im.convert('RGBA').getchannel('A'); w, h = im.size
+        edge = [a.getpixel((x, y)) for x in range(0, w, max(1, w // 24)) for y in (0, h - 1)] + [a.getpixel((x, y)) for y in range(0, h, max(1, h // 24)) for x in (0, w - 1)]
+        return 1 if sum(1 for v in edge if v < 16) >= len(edge) * .6 else 0
+    except Exception:
+        return 0
 
 
 class Clean(HTMLParser):
@@ -129,6 +156,8 @@ def parse(page, url):
         if f not in imgs:
             imgs.append(f)
     d['imgs'] = imgs[:10]
+    d['ia'] = ''.join(str(cut_out(f)) for f in d['imgs'])   # per photo: 1 = cut-out, 0 = on its own white background
+    d['al'] = int(d['ia'][:1] or 0)                           # the main photo
     # description: the accordion block on the product page
     i = page.find('product-detail-content__description')
     if i >= 0:
@@ -208,11 +237,46 @@ def main():
             done += ok
             if k % 100 == 0:
                 print('  %d / %d' % (k, len(todo)), flush=True)
+    # products fetched before the cut-out check existed
+    def flag(i):
+        f = os.path.join(OUT, i + '.json')
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            return 0
+        if 'ia' in d or not d.get('imgs'):
+            return 0
+        d['ia'] = ''.join(str(cut_out(x)) for x in d['imgs']); d['al'] = int(d['ia'][0])
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        return 1
+    with ThreadPoolExecutor(8) as ex:
+        n = sum(ex.map(flag, [i for i in ids if i not in todo]))
+    if n:
+        print('checked the photos of %d products for a transparent background' % n)
     # products that left the catalogue
     gone = [f for f in glob.glob(os.path.join(OUT, '*.json')) if os.path.basename(f)[:-5] not in ids]
     for f in gone:
         os.remove(f)
     print('fetched %d of %d; removed %d that left the catalogue' % (done, len(todo), len(gone)))
+    # The category pages need to know which products are cut-outs: mark them "a":1 in the catalogue files.
+    cut = set()
+    for i, u in ids.items():
+        try:
+            if json.load(open(os.path.join(OUT, i + '.json'), encoding='utf-8')).get('al'):
+                cut.add(u)
+        except Exception:
+            pass
+    for f in sorted(glob.glob(os.path.join(here, 'src', 'catalog', '*.json'))):
+        c = json.load(open(f, encoding='utf-8'))
+        before = json.dumps(c, ensure_ascii=False, separators=(',', ':'))
+        for p in c['products']:
+            p.pop('a', None)
+            if p['u'] in cut:
+                p['a'] = 1
+        after = json.dumps(c, ensure_ascii=False, separators=(',', ':'))
+        if after != before:
+            open(f, 'w', encoding='utf-8').write(after)
+    print('%d products have a cut-out photo' % len(cut))
 
 
 if __name__ == '__main__':

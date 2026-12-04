@@ -26,6 +26,13 @@
   const shopUrl = key ? S.BASE + '/' + key.split('/').map(encodeURIComponent).join('/') : S.BASE;
   const self = new URL(S.plink(S.BASE + '/' + key), location.href).href;
 
+  // Back button: to the page the visitor came from when that was this site (the list, at the same place),
+  // otherwise to the product's category.
+  const back = $('#back');
+  let fromSite = false;
+  try { fromSite = history.length > 1 && !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  back.addEventListener('click', e => { if (fromSite && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); history.back(); } });
+
   function missing() {
     document.title = 'Product niet gevonden · SSK Europe';
     $('#gal').remove();
@@ -43,11 +50,13 @@
     document.title = d.n + ' · SSK Europe';
     const md = $('meta[name=description]'); if (md) md.content = `${d.n} bij SSK Europe${price ? ' voor ' + eur(price) : ''}. Bestel in de webshop of kom passen in de showroom in Kwintsheul.`;
 
-    /* ----- breadcrumb ----- */
+    /* ----- back button and breadcrumb ----- */
+    if (cat) { back.href = cat.url + (d.subslug ? '?sub=' + encodeURIComponent(d.subslug) : ''); if (!fromSite) $('span', back).textContent = d.sub || cat.name; }
     $('#crumbs').innerHTML = `<a href="../">Home</a>${cat ? `<span aria-hidden="true">/</span><a href="${cat.url}">${esc(cat.name)}</a>` : ''}${cat && d.sub ? `<span aria-hidden="true">/</span><a href="${cat.url}?sub=${esc(d.subslug || '')}">${esc(d.sub)}</a>` : ''}<span aria-hidden="true">/</span><span aria-current="page">${esc(name)}</span>`;
 
     /* ----- gallery: one sideways row of photos that snaps; thumbs, arrows and keys move it ----- */
     const imgs = (d.imgs || []).slice(0, 10);
+    const cut = i => (d.ia || String(d.al || 0)).charAt(i) === '1' ? ' cut' : '';   // a cut-out photo stands free; the others get a light tile
     const first = d.t ? HOME + d.t : imgs.length ? photo(imgs[0], '620x620') : d.pic || '';
     const slides = $('#slides'), thumbs = $('#thumbs'), stage = $('#stage');
     if (!imgs.length) {
@@ -56,10 +65,10 @@
       thumbs.remove();
     } else {
       // The first photo shows at once from the small copy the category page already loaded; the sharp one fades over it.
-      slides.innerHTML = imgs.map((f, i) => `<button type="button" class="pd-slide" data-i="${i}" aria-label="Foto ${i + 1} van ${imgs.length} groot bekijken"${i === 0 && first ? ` style="background-image:url('${esc(first)}')"` : ''}>
+      slides.innerHTML = imgs.map((f, i) => `<button type="button" class="pd-slide${cut(i)}" data-i="${i}" aria-label="Foto ${i + 1} van ${imgs.length} groot bekijken"${i === 0 && first ? ` style="background-image:url('${esc(first)}')"` : ''}>
         <img ${i === 0 ? 'fetchpriority="high" src' : 'loading="lazy" src'}="${photo(f, '620x620')}" alt="${i === 0 ? esc(d.n) : ''}" width="620" height="620" onload="this.classList.add('ok')" onerror="this.remove()"></button>`).join('');
       if (imgs.length > 1) {
-        thumbs.innerHTML = imgs.map((f, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}" aria-pressed="${i === 0}"><img src="${photo(f, '200x200')}" alt="" width="64" height="64" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('');
+        thumbs.innerHTML = imgs.map((f, i) => `<button type="button" class="${cut(i).trim()}" data-i="${i}" aria-label="Foto ${i + 1}" aria-pressed="${i === 0}"><img src="${photo(f, '200x200')}" alt="" width="64" height="64" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('');
         stage.insertAdjacentHTML('beforeend', `<button class="rbtn pd-nav prev" type="button" aria-label="Vorige foto" disabled>${arrow}</button><button class="rbtn pd-nav next" type="button" aria-label="Volgende foto">${arrow}</button><span class="pd-count mono" id="pd-count" aria-hidden="true">1 / ${imgs.length}</span>`);
       } else thumbs.remove();
       let cur = 0;
@@ -96,8 +105,8 @@
       <div class="pd-price${was ? ' sale' : ''}"><b>${eur(price)}</b>${was ? `<s>${eur(was)}</s><span class="badge b-sale">−${off}%</span>` : ''}<small>incl. btw</small></div>
       ${av[0] ? `<div class="pd-stock ${av[0]}"><i></i><b>${av[1]}</b><span>${av[2]}</span></div>` : ''}
       ${vars.length ? `<div class="pd-opt"><h2>Kleur${d.color ? `: <b>${esc(d.color)}</b>` : ''}</h2><div class="pd-vars">
-          ${imgs.length ? `<span class="on" aria-current="true"><img src="${photo(imgs[0], '200x200')}" alt="${esc(d.n)}" width="56" height="56"></span>` : ''}
-          ${vars.map(v => `<a href="${S.plink(S.BASE + '/' + v[0].split('/').map(encodeURIComponent).join('/'))}" title="${esc(v[1])}"><img src="${photo(v[2], '200x200')}" alt="${esc(v[1])}" width="56" height="56" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div></div>` : ''}
+          ${imgs.length ? `<span class="on${cut(0)}" aria-current="true"><img src="${photo(imgs[0], '200x200')}" alt="${esc(d.n)}" width="56" height="56"></span>` : ''}
+          ${vars.map(v => `<a href="${S.plink(S.BASE + '/' + v[0].split('/').map(encodeURIComponent).join('/'))}" title="${esc(v[1])}"${v[3] ? ' class="cut"' : ''}><img src="${photo(v[2], '200x200')}" alt="${esc(v[1])}" width="56" height="56" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div></div>` : ''}
       ${(d.opts || []).map(([t, vals]) => `<div class="pd-opt"><h2>${esc(t)}</h2><ul class="pd-sizes">${vals.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}
       ${(d.opts || []).length ? `<p class="pd-note">Je kiest ${esc(d.opts.map(x => x[0].toLowerCase()).join(' en '))} bij het bestellen in de webshop.</p>` : ''}
       <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(shop(shopUrl))}">Bestel in de webshop ${arrow}</a>${glove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen</a>` : ''}</div>
@@ -131,7 +140,8 @@
     if (rel.length) {
       $('#rel-sec').hidden = false;
       if (cat) { $('#rel-kick').textContent = cat.name; const a = $('#rel-all'); a.href = cat.url; a.innerHTML = `Alle ${esc(cat.name.toLowerCase())} ${arrow}`; }
-      $('#rel').innerHTML = '<div class="rail-pad"></div>' + rel.map(([k, n, b, p, w, t, i]) => U.card({
+      $('#rel').innerHTML = '<div class="rail-pad"></div>' + rel.map(([k, n, b, p, w, t, i, a]) => U.card({
+        cut: a,
         url: S.BASE + '/' + k.split('/').map(encodeURIComponent).join('/'), photo: t ? HOME + t : i ? photo(i, '620x620') : '', remote: i ? photo(i, '620x620') : '',
         brand: b || '', name: b && n.toLowerCase().startsWith(b.toLowerCase() + ' ') ? n.slice(b.length + 1) : n, price: p, was: w || 0, tag: w ? '−' + Math.round((1 - p / w) * 100) + '%' : '', icon: cat ? cat.icon : 'ball'
       })).join('') + '<div class="rail-pad"></div>';
@@ -140,7 +150,7 @@
     }
 
     /* ----- recently viewed: this product goes on the list, the row shows the others ----- */
-    U.seenPush({ u: self, b: brand, n: name, p: eur(price), i: first ? new URL(first, location.href).href : '' });
+    U.seenPush({ u: self, b: brand, n: name, p: eur(price), i: first ? new URL(first, location.href).href : '', a: cut(0) ? 1 : 0 });
     const seen = $('#seen'); seen.dataset.skip = self; U.seen(seen);
 
     /* ----- phone: the price and the order button stay in reach once the main button scrolls away ----- */

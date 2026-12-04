@@ -436,4 +436,5 @@ html[data-theme=donker] .seen{background:#0F0F0F;border-color:#1F1F1F}
 html[data-theme=donker] .seen-h b,html[data-theme=donker] .seen-tx span,html[data-theme=donker] .seen-tx b{color:#fff}
 html[data-theme=donker] .seen-i{background:#161616;border-color:#262626}
 html[data-theme=donker] .seen-i:hover{border-color:#fff}
-html[data-theme=donker] .seen-ph{background:#fff}
+html[data-theme=donker] .seen-ph{background:#F2F2F0;border-radius:3px}
+html[data-theme=donker] .seen-ph.cut{background:none}
