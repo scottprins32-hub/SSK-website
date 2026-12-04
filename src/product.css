@@ -1,6 +1,12 @@
 /* Product page. Tokens and shared parts (cards, rail, buttons) come from base.css, home.css and perf.css. */
 .pd{background:#fff;padding:22px 0 56px;border-bottom:1px solid var(--g200)}
-.pcrumbs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 12px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--g500);margin-bottom:22px}
+.pd-top{display:flex;align-items:center;gap:16px;margin-bottom:22px;min-width:0}
+.pback{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 12px;border:1px solid var(--g300);background:#fff;color:var(--navy-900);font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.pback .ui{width:16px;height:16px;transition:transform .25s var(--ease)}
+.pback:hover{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.pback:hover .ui{transform:translateX(-3px)}
+.pback span{max-width:34ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcrumbs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-width:0;font:600 12px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--g500)}
 .pcrumbs a:hover{color:var(--red-600)}
 .pcrumbs [aria-current]{color:var(--navy-900);max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4.4vw,64px);align-items:start}
@@ -11,17 +17,22 @@
 .pd-gal:has(.pd-stage:only-child){grid-template-columns:minmax(0,1fr)}
 .pd-thumbs{display:flex;flex-direction:column;gap:8px;max-height:620px;overflow:auto;scrollbar-width:none}
 .pd-thumbs::-webkit-scrollbar{display:none}
-.pd-thumbs button{flex:none;width:72px;height:72px;padding:6px;background:#fff;border:1px solid var(--g200);transition:border-color .2s var(--ease)}
+.pd-thumbs button{flex:none;width:72px;height:72px;padding:6px;background:var(--tile);border:1px solid transparent;transition:border-color .2s var(--ease)}
 .pd-thumbs button:hover{border-color:var(--g400)}
 .pd-thumbs button[aria-pressed=true]{border-color:var(--navy-900);box-shadow:inset 0 -3px 0 var(--red-600)}
 .pd-thumbs img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.pd-stage{position:relative;background:radial-gradient(circle at 50% 42%,#fff 0,#fff 46%,#EEEFF1 100%);border:1px solid var(--g200);overflow:hidden}
+.pd-thumbs .cut img,.pd-vars .cut img{mix-blend-mode:normal}
+/* The stage is a soft light tile, not a white box: a photo with its own white background melts into it (multiply),
+   a cut-out stands free on it with a real shadow. */
+.pd{--tile:#F2F2F0}
+.pd-stage{position:relative;background:radial-gradient(circle at 50% 44%,#FAFAF9 0,#ECECEA 100%);overflow:hidden}
 .pd-stage:after{content:'';position:absolute;left:0;top:0;width:54px;height:54px;background:var(--red-600);clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none}
 .pd-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-3px}
 .pd-slides::-webkit-scrollbar{display:none}
 .pd-slide{position:relative;flex:0 0 100%;aspect-ratio:1/1;scroll-snap-align:start;display:grid;place-items:center;background:no-repeat 50%/86% auto;cursor:zoom-in;padding:0;border:0}
 .pd-slide img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s var(--ease),transform .6s cubic-bezier(.2,.8,.2,1)}
 .pd-slide img.ok{opacity:1}
+.pd-slide.cut img{mix-blend-mode:normal;filter:drop-shadow(0 24px 22px rgba(0,0,0,.22))}
 .pd-slide:has(img.ok){background-image:none!important}
 .pd-slide:hover img{transform:scale(1.04)}
 .pd-slide.none{cursor:default;color:var(--g400);gap:10px;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;align-content:center}
@@ -55,7 +66,7 @@
 .pd-opt h2{font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--g600);margin-bottom:10px}
 .pd-opt h2 b{color:var(--navy-900);font-weight:700}
 .pd-vars{display:flex;flex-wrap:wrap;gap:8px}
-.pd-vars a,.pd-vars span{width:64px;height:64px;padding:4px;border:1px solid var(--g200);background:#fff;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.pd-vars a,.pd-vars span{width:64px;height:64px;padding:4px;border:1px solid transparent;background:var(--tile);transition:border-color .2s var(--ease),transform .2s var(--ease)}
 .pd-vars img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .pd-vars a:hover{border-color:var(--navy-900);transform:translateY(-2px)}
 .pd-vars .on{border-color:var(--navy-900);box-shadow:inset 0 -3px 0 var(--red-600)}
@@ -127,7 +138,10 @@
   .pd-gal{position:static;grid-template-columns:1fr}
   .pd-thumbs{order:2;flex-direction:row;max-height:none}
   .pd-thumbs button{width:60px;height:60px}
-  .pd-stage{margin-inline:-16px;border-inline:0}
+  .pd-stage{margin-inline:-16px}
+  .pd-top{gap:12px;margin-bottom:14px}
+  .pcrumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+  .pcrumbs [aria-current],.pcrumbs>span:last-of-type{display:none}
   .pd-nav{display:none}
   .pd-more{padding:40px 0 44px}
   .pd-more-in{grid-template-columns:1fr}
@@ -144,6 +158,16 @@
 
 /* dark theme */
 html[data-theme=donker] .pd{background:#0B0B0B;border-color:#1F1F1F}
+/* dark: cut-outs stand free on a dark stage with a soft spotlight; a photo with its own white background keeps a light tile */
+html[data-theme=donker] .pd-stage{background:radial-gradient(circle at 50% 47%,#2B2B2B 0,#161616 46%,#0F0F0F 100%)}
+html[data-theme=donker] .pd-slide:not(.cut):not(.none):not(.sk){background-color:var(--tile)}
+html[data-theme=donker] .pd-slide.cut img{filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 28px 26px rgba(0,0,0,.7))}
+html[data-theme=donker] .pd-slide.none{color:#666}
+html[data-theme=donker] .pd-thumbs .cut,html[data-theme=donker] .pd-vars .cut{background:#161616;border-color:#2A2A2A}
+html[data-theme=donker] .pd-thumbs button[aria-pressed=true],html[data-theme=donker] .pd-vars .on{border-color:#fff}
+html[data-theme=donker] .pd-vars a:hover{border-color:#fff}
+html[data-theme=donker] .pback{background:#161616;border-color:#333;color:#fff}
+html[data-theme=donker] .pback:hover{background:#fff;border-color:#fff;color:#000}
 html[data-theme=donker] .pd-name,html[data-theme=donker] .pd-price b,html[data-theme=donker] .pd-stock b,html[data-theme=donker] .pd-usp b,html[data-theme=donker] .pd-usp .ui,html[data-theme=donker] .pcrumbs [aria-current],html[data-theme=donker] .pd-opt h2 b,html[data-theme=donker] .pd-h,html[data-theme=donker] .prose h3,html[data-theme=donker] .prose h4,html[data-theme=donker] .prose b,html[data-theme=donker] .prose strong,html[data-theme=donker] .pd-specs dd{color:#fff}
 html[data-theme=donker] .pd-price.sale b{color:#FF4B5F}
 html[data-theme=donker] .pd-meta span{background:#161616;border-color:#2A2A2A;color:#bdbdbd}

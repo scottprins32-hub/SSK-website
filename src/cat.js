@@ -44,7 +44,7 @@
     if (st.q) u.set('q', st.q);
     if (st.sort) u.set('sort', st.sort);
     const q = u.toString();
-    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
   }
 
   /* ---------- filtering ---------- */
@@ -81,12 +81,18 @@
     $('#ch-subs').innerHTML = `<label class="ch-pick"><span>Kies je vereniging</span><select id="club-pick" aria-label="Kies je vereniging"><option value="-1">Alle ${subs.length} verenigingen</option>${subs.map(s => `<option value="${s.i}">${esc(s.name)} (${s.n})</option>`).join('')}</select></label>`;
     $('#club-pick').addEventListener('change', e => { st.sub = +e.target.value; render(); $('#tb').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
   } else $('#ch-subs').innerHTML = subs.length ? subs.map(s => `<button type="button" data-sub="${s.i}"><span>${esc(s.name)}</span><small class="mono">${s.n}</small></button>`).join('') : '';
-  // Three products float in the hero: the first three with a photo, or the biggest discounts on sale pages.
+  // Three products float in the hero: the biggest discounts on sale pages, otherwise the first in the catalogue,
+  // from three different subcategories where possible. When the category has three cut-out photos they stand
+  // free; otherwise the photos sit on a card. scripts/fetch_thumbs.py (hero_pick) follows the same rule.
   const pool = (/korting|outlet/i.test(C.name) ? [...P].sort(SORT.korting) : P).filter(p => p.i);
-  const seen = new Set(), showcase = [];
-  // Prefer three different subcategories, so the hero shows the range of the category.
-  for (const p of pool) { const k = p.s.length ? p.s[0] : p.b + p.k; if (!seen.has(k)) { seen.add(k); showcase.push(p); } if (showcase.length === 3) break; }
-  for (const p of pool) { if (showcase.length === 3) break; if (!showcase.includes(p)) showcase.push(p); }
+  const three = list => {
+    const seen = new Set(), out = [];
+    for (const p of list) { const k = p.s.length ? p.s[0] : p.b + p.k; if (!seen.has(k) && out.length < 3) { seen.add(k); out.push(p); } }
+    for (const p of list) { if (out.length === 3) break; if (!out.includes(p)) out.push(p); }
+    return out;
+  };
+  const cut3 = three(pool.filter(p => p.a)), free = cut3.length === 3, showcase = free ? cut3 : three(pool);
+  $('#ch-vis').classList.toggle('cut', free);
   $('#ch-vis').innerHTML = showcase.map((p, i) => `<img src="${src(p)}" alt="" class="f${i}" width="400" height="400" ${i ? '' : 'fetchpriority="high"'} onerror="this.remove()">`).join('');
   if (!showcase.length) $('.ch').classList.add('novis');
 
@@ -132,7 +138,7 @@
   const grid = $('#pgrid');
   function card(p, i) {
     const tag = p.d || (p.w ? 'Sale' : '');
-    return `<a class="card pc pk" href="${esc(S.plink(p.u))}" style="--i:${i % PAGE}">
+    return `<a class="card pc pk${p.a ? ' cut' : ''}" href="${esc(S.plink(p.u))}" style="--i:${i % PAGE}">
       <div class="ph">${tag ? `<span class="badge b-sale">${esc(tag)}</span>` : ''}
         ${p.i ? `<img class="a" ${i < EAGER ? `src="${src(p)}" fetchpriority="high"` : `data-src="${src(p)}"`} alt="${esc(p.n)}" width="400" height="400" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="if(this.dataset.fb!=='1'&&this.src!=='${p.i}'){this.dataset.fb='1';this.src='${p.i}'}else this.remove()">` : U.ic(NAV.icon)}
         ${p.j ? `<img class="b" data-src="${p.j}" alt="" aria-hidden="true">` : ''}</div>
@@ -233,7 +239,20 @@
   const fbot = $('.ftr .bot');
   if (fbot) fbot.insertAdjacentHTML('beforebegin', '<div class="ftr-mark rv" aria-hidden="true"><span>' + U.logo() + '</span><span>Europe</span></div>');
 
-  readURL(); render(true);
+  // Coming back from a product (Back button): show as many products as before and return to the same place.
+  // The count and the scroll position are kept in this history entry when the page is left.
+  readURL();
+  const was = history.state && history.state.cat === C.slug ? history.state : null;
+  if (was && was.n > PAGE) st.n = was.n;
+  render(true);
+  if (was && was.y) {
+    // The page grows while it loads (footer, photos), so go to the old place again until it is reached or the visitor scrolls.
+    let stop = false;
+    const go = () => { if (!stop && Math.abs(scrollY - was.y) > 4) scrollTo({ top: was.y, behavior: 'instant' }); };  // at once, not the page's smooth scroll
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { stop = true; }, { once: true, passive: true }));
+    go(); requestAnimationFrame(go); addEventListener('DOMContentLoaded', go); addEventListener('load', () => { go(); setTimeout(go, 120); });
+  }
+  addEventListener('pagehide', () => { try { history.replaceState({ cat: C.slug, n: st.n, y: Math.round(scrollY) }, '', location.href); } catch (e) {} });
 
   /* ---------- motion ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

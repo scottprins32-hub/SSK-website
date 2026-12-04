@@ -83,7 +83,16 @@ A picker in the header switches between **Licht** (the whole site light), **Stan
 
 ### Product photos
 
-Every product photo sits on a soft studio spotlight with a contact shadow underneath; white photo backgrounds melt into it, colours get a little more saturation, and on hover the product lifts. In the dark theme the photos keep their light stage, so they stand out against the dark page.
+Products stand in the foreground; a white box behind a photo is only there when the photo needs it.
+
+- **Cut-out photos** (a transparent background, about one product in six) stand free: no tile or card behind them, a real shadow, and on dark surfaces a hair of rim light so a black product stays readable. That holds for the category hero, the position card on the homepage, product cards, the product page and "Laatst bekeken".
+- **Photos with their own white background** (most of the shop's JPGs) sit on a soft light tile and melt into it, so there is no box inside a box. On a dark page that tile stays, because the photo cannot be shown without it.
+- **How the site knows:** `scripts/fetch_products.py` checks the border of every PNG photo. The result is `ia` in the product file (one digit per photo, 1 = cut-out), `al` for the main photo, and `"a":1` on the product in `src/catalog/<slug>.json`. Nothing is cut out automatically: a photo is only treated as a cut-out when the shop's own file is one.
+- **Category hero:** three cut-outs when the category has them, otherwise three photos on cards (`hero_pick` in `scripts/fetch_thumbs.py`, mirrored in `src/cat.js`).
+
+### Back button
+
+The product page has a back button next to the breadcrumb. Coming from this site it goes back one step ("Terug"); on a direct visit it names and opens the product's subcategory. A category page keeps how many products were shown and the scroll position in its history entry, so Back returns to the same product in the list, also when the browser has dropped the page from memory.
 
 ### Speed
 
