@@ -67,7 +67,7 @@ def parse_products(page):
         lab = re.search(r'discount__perc[^>]*>(.*?)<', blk, re.S)
         name = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', u.group(2)))).strip()
         price = money(new.group(1)) if new else (money(cur.group(1)) if cur else 0.0)
-        p = {'n': name, 'u': html.unescape(u.group(1)), 'p': price, 'b': brand_of(name)}  # the link as a browser reads it, not as the HTML spells it
+        p = {'n': name, 'u': u.group(1), 'p': price, 'b': brand_of(name)}  # the link exactly as the shop writes it: a few product paths really contain the text &amp;#039;
         if old:
             p['w'] = money(old.group(1))
         if lab:

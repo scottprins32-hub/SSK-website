@@ -118,7 +118,7 @@
   'Baseball-Nordics-Weighted-Plyo-Ball-Set': PH + '2120016678.jpg',
   'Champro-Contour-Fit-Body-Protector-14.5-Navy': PH + '274531413.jpg',
   'Champro-Pro-Plus-Catcher-Helmet-Silver-Adult-Navy': PH + '2123885808.jpg',
-  'A121899-Easton-Adult-an-Youth-Walk-Off-Army-Camo-Batting-Gloves': PH + '641473022.jpg',
+  'Easton-Walk-Off-Army-Camo-Batting-Gloves': PH + '641473022.jpg',
   'Rawlings-Pro-Preferred-Vladimir-Guerrero-Jr-13-First-Base-Glove-Navy/Scarlet-RHT': PH + '2410112359.png',
   'Rawlings-Heart-of-the-Hide-Fun-Burst-2.0-11.5-Infield-Glove-Navy/Mint-RHT': PH + '2410154631.png',
   'Wilson-A2000-M23SS-33.5%E2%80%9D-Catcher-Glove-Seafoam/Black/Pink': PH + '2382787655.png',
@@ -179,7 +179,7 @@
       P('Louisville Slugger', 'FP27 Air Gold Ultra Light Aluminium Softbal Knuppel (34/24)', 100.00, 200.00, 'bat', ['#d9b44a', '#1b1a19'], '−50%', 'FP27-Louisville-Slugger-Air-Gold-Ultra-Light-Aluminium-Softbal-Knuppel-%2834/24%29'),
       P('Champro', 'Contour Fit Body Protector 14.5" Navy', 37.50, 75.00, 'mask', ['#1d2947', '#80827f'], '−50%', 'Champro-Contour-Fit-Body-Protector-14.5-Navy'),
       P('Champro', 'Pro-Plus Catcher Helmet Silver Adult Navy', 70.00, 95.00, 'mask', ['#9aa3ad', '#1d2947'], '−26%', 'Champro-Pro-Plus-Catcher-Helmet-Silver-Adult-Navy'),
-      P('Easton', 'Walk-Off Army Camo Batting Gloves', 30.00, 40.00, 'bglove', ['#4f5a3a', '#8a8a6a'], '−25%', 'A121899-Easton-Adult-an-Youth-Walk-Off-Army-Camo-Batting-Gloves')
+      P('Easton', 'Walk-Off Army Camo Batting Gloves', 30.00, 40.00, 'bglove', ['#4f5a3a', '#8a8a6a'], '−25%', 'Easton-Walk-Off-Army-Camo-Batting-Gloves')
     ]
   };
 

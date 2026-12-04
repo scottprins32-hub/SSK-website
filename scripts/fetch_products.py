@@ -48,7 +48,7 @@ def pid(key):
 
 
 def get(url, tries=3):
-    url = urllib.parse.quote(url, safe=':/?&=%#+,;@')
+    url = urllib.parse.quote(url, safe=':/%+,@=')  # a product path is all path: & ; and # are encoded too (a few paths really contain the text &amp;#039;)
     for k in range(tries):
         try:
             r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60)
