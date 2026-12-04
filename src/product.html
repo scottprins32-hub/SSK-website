@@ -1,0 +1,87 @@
+Product · SSK Europe
+<meta name="description" content="Bekijk dit product bij SSK Europe: foto's, beschrijving, maten en prijs. Bestel in de webshop of kom passen in de showroom in Kwintsheul.">
+<meta property="og:title" content="SSK Europe">
+<meta property="og:image" content="../assets/customizer/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://sskeurope.ccvshop.nl">
+<script>
+/* Which product: ?p=<the product's path in the shop>. Its file is named after a hash of that path
+   (the same hash scripts/fetch_products.py uses), and loading starts here, before the page is drawn. */
+(function () {
+  var k = new URLSearchParams(location.search).get('p') || '';
+  function pid(s) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, c;
+    for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  window.PKEY = k;
+  window.PDATA = k ? fetch('d/' + pid(k) + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
+})();
+</script>
+<style>
+/*HOME_CSS*/
+/*PROD_CSS*/
+</style>
+</head>
+<body class="home prodpage">
+<a class="skip" href="#pd">Naar het product</a>
+<div class="sprog" aria-hidden="true"><i></i></div>
+<div data-ui="header"></div>
+<main id="main">
+
+  <section class="pd" id="pd" aria-labelledby="pd-name">
+    <div class="wrap">
+      <nav class="pcrumbs" id="crumbs" aria-label="Kruimelpad"><a href="../">Home</a></nav>
+      <div class="pd-grid">
+        <div class="pd-gal" id="gal">
+          <div class="pd-thumbs" id="thumbs" role="group" aria-label="Foto's"></div>
+          <div class="pd-stage" id="stage"><div class="pd-slides" id="slides" tabindex="0" aria-label="Productfoto's"><div class="pd-slide sk"></div></div></div>
+        </div>
+        <div class="pd-info" id="info">
+          <div class="sk-line w30"></div><div class="sk-line w90 big"></div><div class="sk-line w60 big"></div><div class="sk-line w40"></div><div class="sk-line w70 btn"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-more" id="more" hidden>
+    <div class="wrap pd-more-in">
+      <div class="pd-desc" id="desc-wrap"><h2 class="pd-h">Productomschrijving</h2><div class="prose" id="desc"></div><button class="link pd-toggle" id="desc-toggle" type="button" hidden>Lees meer</button></div>
+      <aside class="pd-aside" aria-label="Kenmerken en service"><h2 class="pd-h">Kenmerken</h2><dl class="pd-specs" id="specs"></dl><div class="pd-help" id="help"></div></aside>
+    </div>
+  </section>
+
+  <section class="sec tight rail-sec" id="rel-sec" aria-labelledby="rel-title" hidden><div class="wrap">
+    <div class="sec-h rv"><div><div class="kick" id="rel-kick">Ook interessant</div><h2 class="d-lg" id="rel-title">Past hierbij</h2></div>
+      <div class="rail-ctl"><a class="link" id="rel-all"></a>
+        <button class="rbtn" data-rel="-1" aria-label="Vorige producten"><svg class="ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="rbtn" data-rel="1" aria-label="Volgende producten"><svg class="ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  </div>
+  <div class="rail" id="rel" tabindex="0" aria-label="Vergelijkbare producten, scroll horizontaal"></div>
+  </section>
+
+  <section class="seen" id="seen" aria-label="Laatst bekeken" hidden></section>
+
+  <section class="sec tight others" aria-labelledby="oth-title"><div class="wrap">
+    <div class="sec-h rv"><div><div class="kick">Verder kijken</div><h2 class="d-lg" id="oth-title">Alle categorieën</h2></div></div>
+    <div id="others" class="rv"></div>
+  </div></section>
+  <section class="brandmq" aria-label="Merken"><div class="mq-in" id="brands"></div></section>
+</main>
+<div data-ui="footer"></div>
+<div class="buybar" id="buybar" hidden></div>
+<dialog class="pd-zoom" id="zoom" aria-label="Foto groot"><button class="pd-zoom-x" id="zoom-x" aria-label="Sluiten"><svg class="ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img id="zoom-img" alt=""></dialog>
+<button class="totop" id="totop" aria-label="Terug naar boven"><svg class="ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script>
+/*DATA*/
+</script>
+<script>
+/*PROD_JS*/
+</script>
+<script>
+/*MOTION_JS*/
+</script>
+</body>
+</html>

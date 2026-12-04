@@ -132,7 +132,7 @@
   const grid = $('#pgrid');
   function card(p, i) {
     const tag = p.d || (p.w ? 'Sale' : '');
-    return `<a class="card pc pk" href="${esc(p.u)}" style="--i:${i % PAGE}">
+    return `<a class="card pc pk" href="${esc(S.plink(p.u))}" style="--i:${i % PAGE}">
       <div class="ph">${tag ? `<span class="badge b-sale">${esc(tag)}</span>` : ''}
         ${p.i ? `<img class="a" ${i < EAGER ? `src="${src(p)}" fetchpriority="high"` : `data-src="${src(p)}"`} alt="${esc(p.n)}" width="400" height="400" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="if(this.dataset.fb!=='1'&&this.src!=='${p.i}'){this.dataset.fb='1';this.src='${p.i}'}else this.remove()">` : U.ic(NAV.icon)}
         ${p.j ? `<img class="b" data-src="${p.j}" alt="" aria-hidden="true">` : ''}</div>

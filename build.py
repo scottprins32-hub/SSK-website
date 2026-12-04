@@ -4,7 +4,7 @@ src/v2-homepage.html (+ home.css, home.js)          -> index.html (the chosen ve
 src/category.html (+ cat.css, cat.js, catalog/*.json) -> <slug>/index.html, one page per category
 src/0*.html                                         -> concepts/ (the five earlier versions)
 """
-import base64, glob, html as H, json, os, re, unicodedata
+import base64, glob, html as H, json, os, re, sys, unicodedata
 here = os.path.dirname(os.path.abspath(__file__))
 src = os.path.join(here, 'src')
 rd = lambda f: open(os.path.join(src, f), encoding='utf-8').read()
@@ -127,6 +127,46 @@ for f in sorted(glob.glob(os.path.join(src, 'catalog', '*.json'))):
 for f in sorted(glob.glob(os.path.join(src, '0*.html'))):
     write(os.path.join(here, 'concepts', os.path.basename(f)), page(open(f, encoding='utf-8').read(), '../'))
 
+
+# Product pages: one page (product/index.html) that shows the product named in ?p=, from its file in product/d/.
+# scripts/fetch_products.py writes those files from the shop; here the catalogue adds what it knows better or fresher:
+# the price, the category and subcategory, the small local photo and eight related products.
+def products():
+    sys.path.insert(0, os.path.join(here, 'scripts'))
+    from fetch_products import key_of, pid
+    promo = {'outlet', 'new-arrivals', 'zomer-korting', 'hoofdklasse-holland-series-2026'}  # a product's home is its real category
+    cats = sorted((json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(src, 'catalog', '*.json')))), key=lambda c: c['slug'] in promo)
+    home, thumb = {}, {}
+    for c in cats:
+        for k, p in enumerate(c['products']):
+            home.setdefault(p['u'], (c, p, k))
+            if p.get('t'):
+                thumb.setdefault(p['u'], p['t'])
+    photo = lambda p: re.sub(r'^.*/|\.webp$', '', p['i']) if p.get('i') else ''
+    out = os.path.join(here, 'product', 'd')
+    os.makedirs(out, exist_ok=True)
+    made = changed = 0
+    for u, (c, p, k) in home.items():
+        f = os.path.join(out, pid(key_of(u)) + '.json')
+        try:
+            old = open(f, encoding='utf-8').read(); d = json.loads(old)
+        except Exception:  # not fetched (yet): the page still shows what the catalogue knows
+            old, d = '', {'u': u, 'n': p['n'], 'b': p.get('b', ''), 'av': -1, 'imgs': [photo(p)] if p.get('i') else [], 'min': 1}
+            made += 1
+        si = p['s'][0] if p.get('s') and c.get('subs') and p['s'][0] < len(c['subs']) else None
+        sub = c['subs'][si]['name'] if si is not None else ''
+        rank = lambda q: (0 if si is not None and si in (q[1].get('s') or []) else 1, 0 if q[1].get('b') == p.get('b') else 1, abs(q[0] - k))
+        rel = [q for _, q in sorted(((j, q) for j, q in enumerate(c['products']) if q['u'] != u), key=rank)[:8]]
+        d.update(p=p['p'], w=p.get('w', 0), cat=c['slug'], sub=sub, subslug=slugify(sub) if sub else '', t=thumb.get(u, ''),
+                 rel=[[key_of(q['u']), q['n'], q.get('b', ''), q['p'], q.get('w', 0), thumb.get(q['u'], ''), photo(q)] for q in rel])
+        new = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+        if new != old:
+            open(f, 'w', encoding='utf-8').write(new); changed += 1
+    print('product files: %d products, %d updated, %d from the catalogue only' % (len(home), changed, made))
+
+
+products()
+write(os.path.join(here, 'product', 'index.html'), page(rd('product.html'), '../', {'/*PROD_CSS*/': rd('product.css'), '/*PROD_JS*/': rd('product.js')}, perf=True))
 
 # Logo reveal options for SSK Europe to choose from (not linked from the site): logo/index.html.
 # The parts come straight from the official file, so the shapes and colours can never drift from it.
