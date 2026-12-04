@@ -8,7 +8,9 @@
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const arrow = U.ui('arrow');
-  const IMG = S.BASE + '/Files/2/81000/81585/ProductPhotos/';
+  const IMG = ((window.SSK_LINKS && window.SSK_LINKS.mediaOrigin) || S.BASE) + '/Files/2/81000/81585/ProductPhotos/';
+  const HOME = window.SSK_PDATA || '../';             // where the small local photos live (this site, unless a copy elsewhere says otherwise)
+  const shop = u => S.shopUrl ? S.shopUrl(u) : u;  // a copy of the site may send shop links to another shop address
   const photo = (f, size) => IMG + size + '/' + f + '.webp';
 
   window.SSK_DEFER = true;
@@ -45,7 +47,7 @@
 
     /* ----- gallery: one sideways row of photos that snaps; thumbs, arrows and keys move it ----- */
     const imgs = (d.imgs || []).slice(0, 10);
-    const first = d.t ? '../' + d.t : imgs.length ? photo(imgs[0], '620x620') : d.pic || '';
+    const first = d.t ? HOME + d.t : imgs.length ? photo(imgs[0], '620x620') : d.pic || '';
     const slides = $('#slides'), thumbs = $('#thumbs'), stage = $('#stage');
     if (!imgs.length) {
       slides.innerHTML = d.pic ? `<div class="pd-slide still"><img class="ok" src="${esc(d.pic)}" alt="${esc(d.n)}" width="620" height="620" onerror="this.remove()"></div>`
@@ -97,7 +99,7 @@
           ${vars.map(v => `<a href="${S.plink(S.BASE + '/' + v[0].split('/').map(encodeURIComponent).join('/'))}" title="${esc(v[1])}"><img src="${photo(v[2], '200x200')}" alt="${esc(v[1])}" width="56" height="56" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div></div>` : ''}
       ${(d.opts || []).map(([t, vals]) => `<div class="pd-opt"><h2>${esc(t)}</h2><ul class="pd-sizes">${vals.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}
       ${(d.opts || []).length ? `<p class="pd-note">Je kiest ${esc(d.opts.map(x => x[0].toLowerCase()).join(' en '))} bij het bestellen in de webshop.</p>` : ''}
-      <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(d.u || shopUrl)}">Bestel in de webshop ${arrow}</a>${glove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen</a>` : ''}</div>
+      <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(shop(d.u || shopUrl))}">Bestel in de webshop ${arrow}</a>${glove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen</a>` : ''}</div>
       <ul class="pd-usp">
         <li>${U.ui('truck')}<span><b>Op voorraad binnen 3–5 werkdagen in huis</b><a href="${S.PAGE['Levertijden']}">Alle levertijden</a></span></li>
         <li>${U.ui('store')}<span><b>Passen in de showroom in Kwintsheul</b><span class="open-now${o.open ? ' yes' : ''}">${o.text}</span></span></li>
@@ -129,7 +131,7 @@
       $('#rel-sec').hidden = false;
       if (cat) { $('#rel-kick').textContent = cat.name; const a = $('#rel-all'); a.href = cat.url; a.innerHTML = `Alle ${esc(cat.name.toLowerCase())} ${arrow}`; }
       $('#rel').innerHTML = '<div class="rail-pad"></div>' + rel.map(([k, n, b, p, w, t, i]) => U.card({
-        url: S.BASE + '/' + k.split('/').map(encodeURIComponent).join('/'), photo: t ? '../' + t : i ? photo(i, '620x620') : '', remote: i ? photo(i, '620x620') : '',
+        url: S.BASE + '/' + k.split('/').map(encodeURIComponent).join('/'), photo: t ? HOME + t : i ? photo(i, '620x620') : '', remote: i ? photo(i, '620x620') : '',
         brand: b || '', name: b && n.toLowerCase().startsWith(b.toLowerCase() + ' ') ? n.slice(b.length + 1) : n, price: p, was: w || 0, tag: w ? '−' + Math.round((1 - p / w) * 100) + '%' : '', icon: cat ? cat.icon : 'ball'
       })).join('') + '<div class="rail-pad"></div>';
       const rail = $('#rel');
@@ -142,7 +144,7 @@
 
     /* ----- phone: the price and the order button stay in reach once the main button scrolls away ----- */
     const bar = $('#buybar');
-    bar.innerHTML = `<span><small>${esc(brand)}</small><b class="mono">${eur(price)}</b></span><a class="btn btn-red" href="${esc(d.u || shopUrl)}">Bestel ${arrow}</a>`;
+    bar.innerHTML = `<span><small>${esc(brand)}</small><b class="mono">${eur(price)}</b></span><a class="btn btn-red" href="${esc(shop(d.u || shopUrl))}">Bestel ${arrow}</a>`;
     bar.hidden = false;
     new IntersectionObserver(es => { const e = es[0]; bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe($('#buy'));
   }
