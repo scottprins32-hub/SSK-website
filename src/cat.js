@@ -246,11 +246,15 @@
   if (was && was.n > PAGE) st.n = was.n;
   render(true);
   if (was && was.y) {
-    // The page grows while it loads (footer, photos), so go to the old place again until it is reached or the visitor scrolls.
-    let stop = false;
-    const go = () => { if (!stop && Math.abs(scrollY - was.y) > 4) scrollTo({ top: was.y, behavior: 'instant' }); };  // at once, not the page's smooth scroll
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { stop = true; }, { once: true, passive: true }));
-    go(); requestAnimationFrame(go); addEventListener('DOMContentLoaded', go); addEventListener('load', () => { go(); setTimeout(go, 120); });
+    // The page still shifts while it loads (fonts, photos, footer), so return to the old place again whenever
+    // its height changes, for a few seconds or until the visitor scrolls.
+    let stop = false, ro = null;
+    const end = () => { stop = true; if (ro) ro.disconnect(); };
+    const go = () => { if (!stop && Math.abs(scrollY - was.y) > 2) scrollTo({ top: was.y, behavior: 'instant' }); };  // at once, not the page's smooth scroll
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, end, { once: true, passive: true }));
+    go(); requestAnimationFrame(go); addEventListener('load', go);
+    if (window.ResizeObserver) { ro = new ResizeObserver(go); ro.observe(document.body); }
+    setTimeout(end, 5000);
   }
   addEventListener('pagehide', () => { try { history.replaceState({ cat: C.slug, n: st.n, y: Math.round(scrollY) }, '', location.href); } catch (e) {} });
 
