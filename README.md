@@ -107,7 +107,15 @@ One look for every SSK screen (this site and the glove, bag and clothing configu
 
 Target: every page finishes loading within one second on a 4G connection (Chrome's "Fast 4G": 9 Mbit/s, 165 ms delay per request). What makes that work: the pages are minified by `build.py` (needs `pip install rjsmin rcssmin`; without them the build still works, only larger), fonts are cut down to the characters the site uses, everything the first screen needs is preloaded from the `<head>`, and every image below the first screen waits until the page has loaded. Measure with a throttled Chrome; on "Slow 4G" one second is not reachable for any page with photos.
 
-Fonts are hosted with the site (`assets/fonts/`, preloaded), so nothing waits on Google. The photos a category page shows first (its first 32 products and its hero) are copied small into `assets/thumbs/` by `scripts/fetch_thumbs.py` and load from the site itself; every other photo still comes from the shop when it is needed. The Catalogue workflow refreshes the thumbnails along with the products.
+Fonts are hosted with the site (`assets/fonts/`, preloaded), so nothing waits on Google.
+
+- **Photos from this site, not the shop:** the shop's server takes about half a second per photo. `scripts/fetch_thumbs.py` copies the first photo of every product, 400 px, into `assets/thumbs/`; category pages, the homepage and the first screen of a product page show that copy. Only the large photos on a product page still come from the shop, over the small one that is already there, and the small photos under it show together once the first row is in. The Catalogue workflow refreshes the copies along with the products.
+- **The next page before the click:** a touch or a hover on a link fetches that page, and for a product also its product file (`src/ui.js`). A click on a product card leaves a note in `sessionStorage` with the photo the card shows, and the product page puts it on the stage before its product file is in (`src/product.html`).
+- **No photos nobody sees:** the second photo of a card (shown on hover) loads only for a mouse, never on a touch screen.
+
+### Phone
+
+On a touch screen (`@media (pointer:coarse)` at the end of `src/perf.css`) every link and button is at least about 44 px high: the box grows, the look stays. Fields have 16 px type there, because iOS zooms the whole page in on a field with smaller type. A product page keeps price and order button in a bar at the bottom of the screen.
 
 ### Customiser
 

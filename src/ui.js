@@ -389,6 +389,44 @@
     // "/" focuses the search, like most shops.
     document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); } });
   }
+  // A touch or a hover says where the visitor is going: fetch that page (and a product's file) now, so it is there on arrival.
+  // A click on a product also leaves the product page a note with the photo this page already shows, so it can show that at once.
+  (function () {
+    const done = {};
+    const pid = s => {   // the name of a product's file: the same hash as in src/product.html and scripts/fetch_products.py
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    };
+    const link = e => e.target.closest && e.target.closest('a[href]');
+    const dest = a => {
+      if (a.hasAttribute('download') || (a.target && a.target !== '_self')) return null;
+      try { const u = new URL(a.href, location.href); return u.origin === location.origin && /^https?:$/.test(u.protocol) && !(u.pathname === location.pathname && u.search === location.search) ? u : null; } catch (err) { return null; }
+    };
+    const pkey = u => /\/product\/$/.test(u.pathname) ? u.searchParams.get('p') : '';
+    function warm(a) {
+      const u = dest(a); if (!u || done[u.href]) return;
+      done[u.href] = 1;
+      if (navigator.connection && navigator.connection.saveData) return;
+      // The page itself: Chrome does this from the speculation rules in the head; this is for a browser without them.
+      const l = document.createElement('link');
+      if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) && l.relList && l.relList.supports && l.relList.supports('prefetch')) { l.rel = 'prefetch'; l.href = u.href; document.head.appendChild(l); }
+      const k = pkey(u);   // window.SSK_PDATA: a copy of the site on another host reads the product files from this site (see src/product.html)
+      if (k) fetch((window.SSK_PDATA ? window.SSK_PDATA + 'product/' : u.href.split('?')[0]) + 'd/' + pid(k) + '.json').catch(() => {});
+      if (window.SSK_PAGES && window.SSK_PAGES[u.pathname]) fetch(window.SSK_PAGES[u.pathname], { credentials: 'omit' }).catch(() => {});   // that copy keeps each page in a file of its own
+    }
+    let t = 0;
+    addEventListener('touchstart', e => { const a = link(e); if (a) warm(a); }, { passive: true, capture: true });
+    addEventListener('mouseover', e => { const a = link(e); clearTimeout(t); if (a) t = setTimeout(() => warm(a), 100); }, { passive: true });
+    addEventListener('click', e => {
+      const a = link(e), u = a && dest(a), k = u && pkey(u); if (!k) return;
+      const im = a.querySelector('img');
+      try { sessionStorage.setItem('ssk-pd', JSON.stringify({ k, i: im && im.complete && im.naturalWidth ? im.currentSrc : '' })); } catch (err) {}
+    }, true);
+  })();
+
   // A slow connection: after a click on a link, a thin red line runs along the top until the next page is there.
   // It waits a quarter of a second first, so a page that comes at once shows nothing.
   (function () {

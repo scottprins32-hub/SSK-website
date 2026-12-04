@@ -438,3 +438,23 @@ html[data-theme=donker] .seen-i{background:#161616;border-color:#262626}
 html[data-theme=donker] .seen-i:hover{border-color:#fff}
 html[data-theme=donker] .seen-ph{background:#F2F2F0;border-radius:3px}
 html[data-theme=donker] .seen-ph.cut{background:none}
+
+/* touch screens: nothing you tap is smaller than about 44 px (the box grows, the look stays), and a field has 16 px type,
+   because iOS zooms the whole page in on a field with smaller type */
+@media (pointer:coarse){
+input,select,textarea{font-size:16px!important}
+.hdr .burger,.acts a{min-width:44px;height:44px;min-height:44px;justify-content:center}
+.hdr .logo{padding-block:11px}
+.ftr .logo{padding-block:11px;margin-block:-11px 1px}
+.search{height:44px}
+.search input{align-self:stretch}
+.soc a,.ftr .soc a{width:44px;height:44px}
+.ftr ul{gap:0}
+.ftr li>a{display:inline-block;padding-block:9px}
+.crumbs a,.pcrumbs a{padding:16px 7px;margin:-16px -7px}
+.link,.pd-brand,.pd-toggle,.seen-x{padding-block:15px;margin-block:-15px}
+.seen-x{padding-inline:12px;margin-inline:-12px}
+.pd-help a,.pd-info span>a{padding-block:11px;margin-block:-11px}
+.ch-subs button,.tb-filter,.tb-sort select,.pback{min-height:44px}
+.skip{min-height:44px;display:flex;align-items:center}
+}

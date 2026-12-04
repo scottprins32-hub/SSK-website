@@ -73,7 +73,12 @@
       slides.innerHTML = imgs.map((f, i) => `<button type="button" class="pd-slide${cut(i)}" data-i="${i}" aria-label="Foto ${i + 1} van ${imgs.length} groot bekijken"${i === 0 && first ? ` style="background-image:url('${esc(first)}')"` : ''}>
         <img ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} ${src(i)} alt="${i === 0 ? esc(d.n) : ''}" width="620" height="620" onload="this.classList.add('ok')" onerror="this.remove()"></button>`).join('');
       if (imgs.length > 1) {
-        thumbs.innerHTML = imgs.map((f, i) => `<button type="button" class="${cut(i).trim()}" data-i="${i}" aria-label="Foto ${i + 1}" aria-pressed="${i === 0}"><img src="${photo(f, '200x200')}" alt="" width="64" height="64" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('');
+        thumbs.innerHTML = imgs.map((f, i) => `<button type="button" class="${cut(i).trim()}" data-i="${i}" aria-label="Foto ${i + 1}" aria-pressed="${i === 0}"><img src="${photo(f, '200x200')}" alt="" width="64" height="64"${i < 6 ? '' : ' loading="lazy"'} onerror="this.parentNode.remove()"></button>`).join('');
+        // The small photos come from the shop one by one; show them together once the first row is in (or after a second).
+        const row = Array.from(thumbs.querySelectorAll('img')).slice(0, 6); let left = row.length;
+        const all = () => thumbs.classList.add('in'), one = () => { if (--left <= 0) all(); };
+        row.forEach(im => { if (im.complete) one(); else { im.addEventListener('load', one); im.addEventListener('error', one); } });
+        setTimeout(all, 1000);
         stage.insertAdjacentHTML('beforeend', `<button class="rbtn pd-nav prev" type="button" aria-label="Vorige foto" disabled>${arrow}</button><button class="rbtn pd-nav next" type="button" aria-label="Volgende foto">${arrow}</button><span class="pd-count mono" id="pd-count" aria-hidden="true">1 / ${imgs.length}</span>`);
       } else thumbs.remove();
       let cur = 0;
