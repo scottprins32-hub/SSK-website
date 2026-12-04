@@ -128,7 +128,7 @@ for f in sorted(glob.glob(os.path.join(src, '0*.html'))):
 
 # Product pages: one page (product/index.html) that shows the product named in ?p=, from its file in product/d/.
 # scripts/fetch_products.py writes those files from the shop; here the catalogue adds what it knows better or fresher:
-# the price, the category and subcategory, the small local photo and eight related products.
+# the price, the category and subcategory, the small local photo, which photos have a sharp copy, and eight related products.
 def products():
     from fetch_products import key_of, pid
     promo = {'outlet', 'new-arrivals', 'zomer-korting', 'hoofdklasse-holland-series-2026'}  # a product's home is its real category
@@ -158,6 +158,10 @@ def products():
         rel = [q for _, q in sorted(((j, q) for j, q in enumerate(c['products']) if q['u'] != u), key=rank)[:8]]
         d.update(p=p['p'], w=p.get('w', 0), cat=c['slug'], sub=sub, subslug=slugify(sub) if sub else '', t=thumb.get(u, ''),
                  rel=[[key_of(q['u']), q['n'], q.get('b', ''), q['p'], q.get('w', 0), thumb.get(q['u'], ''), photo(q), q.get('a', 0)] for q in rel])
+        hq = ''.join('1' if os.path.exists(os.path.join(here, 'assets', 'sharp', os.path.splitext(x)[0] + '.webp')) else '0' for x in d.get('imgs', []))
+        d.pop('hq', None)
+        if '1' in hq:  # photos that are too small in the shop and have a sharp copy here (scripts/upscale.py)
+            d['hq'] = hq
         if d.get('vars'):  # the other colours: which of their photos are cut-outs
             d['vars'] = [v[:3] + [1 if v[0] in cut else 0] for v in d['vars']]
         new = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
