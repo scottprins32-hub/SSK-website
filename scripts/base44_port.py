@@ -6,6 +6,7 @@ OUT back into the app's public/ folder (base44 sandbox write), save a checkpoint
 
 Reads the app's current page snapshots (W), writes patched snapshots, manifest and shell to OUT.
 - every page: the new icon set, and product links that open the product page on this site;
+- photos that are too small in the shop: the sharp copies and their card photos are read from the GitHub site;
 - a new /product/ page: the product template from the GitHub site, on top of this app's own shared code
   (its links, menu and footer), reading the product files from the GitHub site.
 """
@@ -43,6 +44,7 @@ CUT = set()                # shop paths of the products whose main photo is a cu
 for f in glob.glob(REPO + '/src/catalog/*.json'):
     CUT.update(urllib.parse.unquote(q['u'].split('://', 1)[-1].split('/', 1)[-1]) for q in json.load(open(f, encoding='utf-8'))['products'] if q.get('a'))
 is_cut = lambda u: urllib.parse.unquote(u.split('://', 1)[-1].split('/', 1)[-1]) in CUT
+SHARP = {os.path.basename(f)[:-5] for f in glob.glob(REPO + '/assets/sharp/*.webp')}   # photos with a sharp copy (scripts/upscale.py)
 POS = json.loads(re.search(r'window\.SSK_POS=(\{.*?\});\n', rd(REPO + '/index.html')).group(1))   # the homepage's position photos
 
 LINK_SHIM = r'''
@@ -107,8 +109,13 @@ def patch(h, route):
             q.pop('a', None)
             if is_cut(q['u']):
                 q['a'] = 1
+            pm = re.search(r'/(\d+)\.(?:png|jpe?g)(?:\.webp)?$', q.get('i', ''))
+            if pm and pm.group(1) in SHARP:              # too small in the shop: the card photo made from the sharp copy
+                q.pop('t', None)
+                q['t'] = PDATA + 'assets/thumbs/' + pm.group(1) + '.webp'
         h = h[:m.start(1)] + json.dumps(cat, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + h[m.end(1):]
         sub(r"  // Three products float in the hero:.*?(?=  if \(!showcase\.length\) \$\('\.ch'\))", HERO_JS, 1, re.S)
+        once(r"const src = p => p\.t \? '\.\./' \+ p\.t : p\.i;", "const src = p => p.t ? (p.t.indexOf('://') > 0 ? p.t : '../' + p.t) : p.i;")
         once(r'<a class="card pc pk" href=', '<a class="card pc pk${p.a ? \' cut\' : \'\'}" href=')
         sub(r"history\.replaceState\(null, '', location\.pathname", "history.replaceState(history.state, '', location.pathname")
         sub(r"  (// Coming back from a product \(Back button\).*?|readURL\(\); render\(true\);\n\n)(?=  /\* ---------- motion ---------- \*/)", BACK_JS, 1, re.S)
