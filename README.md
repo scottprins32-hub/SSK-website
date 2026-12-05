@@ -111,6 +111,7 @@ Fonts are hosted with the site (`assets/fonts/`, preloaded), so nothing waits on
 
 - **Photos from this site, not the shop:** the shop's server takes about half a second per photo. `scripts/fetch_thumbs.py` copies the first photo of every product, 400 px, into `assets/thumbs/`; category pages, the homepage and the first screen of a product page show that copy. Only the large photos on a product page still come from the shop, over the small one that is already there, and the small photos under it show together once the first row is in. The Catalogue workflow refreshes the copies along with the products.
 - **The next page before the click:** a touch or a hover on a link fetches that page, and for a product also its product file (`src/ui.js`). The small photo is named after the product (`assets/thumbs/<product id>.webp`), so the product page asks for it at once, next to its product file, and it is on the stage before that file is in (`src/product.html`).
+- **First things first:** what a page marks `<!--EARLY-->` (its first photos, the product page's loader) goes to the top of `<head>`, before the fonts (`page()` in `build.py`). Requests leave in that order, so the photo and the product file do not wait behind seven font files.
 - **No photos nobody sees:** the second photo of a card (shown on hover) loads only for a mouse, never on a touch screen.
 
 ### Phone
