@@ -7,6 +7,10 @@ photos on a product page still come from the shop, over the small one that is al
 Run after scripts/fetch_catalog.py; it marks each copied product with "t" in src/catalog/<slug>.json
 and removes thumbnails no product uses any more. A thumbnail that exists is not fetched again.
 
+The copy is named after the product, not the photo: assets/thumbs/<product id>.webp, the same id as its
+product file (pid in scripts/fetch_products.py). The product page works that name out from its own
+address and asks for the photo at once, without waiting for the product file (src/product.html).
+
 A photo that is too small in the shop can have a sharp copy in assets/sharp/ (scripts/upscale.py).
 Its thumbnail is made from that copy.
 """
@@ -14,6 +18,8 @@ import glob, io, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fetch_products import key_of, pid
 OUT = os.path.join(here, 'assets', 'thumbs')
 SHARP = os.path.join(here, 'assets', 'sharp')
 SIZE, QUALITY = 400, 72
@@ -47,11 +53,12 @@ def has_sharp(url):
     return bool(m) and os.path.exists(os.path.join(SHARP, m.group(1) + '.webp'))
 
 
-def thumb(url):
+def thumb(url, name):
+    """Photo `url` of the product with id `name`, small, as assets/thumbs/<name>.webp."""
     m = re.search(r'/(\d+)\.(?:png|jpe?g)(?:\.webp)?$', url)
     if not m:
         return None
-    rel = 'assets/thumbs/%s.webp' % m.group(1)
+    rel = 'assets/thumbs/%s.webp' % name
     dest = os.path.join(here, rel)
     sharp = os.path.join(SHARP, m.group(1) + '.webp')
     try:
@@ -82,7 +89,7 @@ def main():
         ps = cat['products']
         jobs = [p for p in ps if p.get('i')]
         with ThreadPoolExecutor(12) as ex:
-            for p, rel in zip(jobs, ex.map(lambda p: thumb(p['i']), jobs)):
+            for p, rel in zip(jobs, ex.map(lambda p: thumb(p['i'], pid(key_of(p['u']))), jobs)):
                 if rel:
                     p['t'] = rel; used.add(rel)
         for p in ps:

@@ -9,7 +9,7 @@
   const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const slug = t => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const eur = S.eur, PAGE = 24;
-  // First-screen photos are copied next to the site (assets/thumbs, see scripts/fetch_thumbs.py); the rest come from the shop.
+  // Each product's first photo is copied next to the site (assets/thumbs, see scripts/fetch_thumbs.py); the shop's own is the fallback.
   const src = p => p.t ? '../' + p.t : p.i;
   const NAV = S.NAV.find(n => n.slug === C.slug) || { name: C.name, icon: 'ball', sub: '' };
 

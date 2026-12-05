@@ -18,11 +18,13 @@ Product · SSK Europe
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
   }
   window.PKEY = k;
-  // Coming from a product card on this site: that card's photo is in the browser already, so the stage shows it before the product file is in.
-  try {
-    var h = JSON.parse(sessionStorage.getItem('ssk-pd') || 'null');
-    if (h && h.k === k && /^https?:\/\/[^\s"'()\\<>]+$/.test(h.i || '')) { var st = document.createElement('style'); st.textContent = '.pd-slide.sk{background-image:url("' + h.i + '")}'; document.head.appendChild(st); }
-  } catch (e) {}
+  // The product's small photo is named after the product (scripts/fetch_thumbs.py), so it can be asked for now, next to the
+  // product file, and it is on the stage before that file is in. Coming from a card on this site it is in the browser already.
+  if (k) {
+    var t = (window.SSK_PDATA || '../') + 'assets/thumbs/' + pid(k) + '.webp';
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = t; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
+    var st = document.createElement('style'); st.textContent = '.pd-slide.sk{background-image:url("' + t + '")}'; document.head.appendChild(st);
+  }
   window.PDATA = k ? fetch((window.SSK_PDATA ? window.SSK_PDATA + 'product/' : '') + 'd/' + pid(k) + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
 })();
 </script>

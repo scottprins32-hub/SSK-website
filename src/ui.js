@@ -390,7 +390,6 @@
     document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); } });
   }
   // A touch or a hover says where the visitor is going: fetch that page (and a product's file) now, so it is there on arrival.
-  // A click on a product also leaves the product page a note with the photo this page already shows, so it can show that at once.
   (function () {
     const done = {};
     const pid = s => {   // the name of a product's file: the same hash as in src/product.html and scripts/fetch_products.py
@@ -420,11 +419,6 @@
     let t = 0;
     addEventListener('touchstart', e => { const a = link(e); if (a) warm(a); }, { passive: true, capture: true });
     addEventListener('mouseover', e => { const a = link(e); clearTimeout(t); if (a) t = setTimeout(() => warm(a), 100); }, { passive: true });
-    addEventListener('click', e => {
-      const a = link(e), u = a && dest(a), k = u && pkey(u); if (!k) return;
-      const im = a.querySelector('img');
-      try { sessionStorage.setItem('ssk-pd', JSON.stringify({ k, i: im && im.complete && im.naturalWidth ? im.currentSrc : '' })); } catch (err) {}
-    }, true);
   })();
 
   // A slow connection: after a click on a link, a thin red line runs along the top until the next page is there.
