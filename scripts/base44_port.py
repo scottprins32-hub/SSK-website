@@ -9,6 +9,12 @@ Reads the app's current page snapshots (W), writes patched snapshots, manifest a
 - photos that are too small in the shop: the sharp copies and their card photos are read from the GitHub site;
 - a new /product/ page: the product template from the GitHub site, on top of this app's own shared code
   (its links, menu and footer), reading the product files from the GitHub site.
+
+The app is also changed on Base44 itself (its own editor, other tools). So read W fresh from the sandbox every time,
+never from an older copy on disk. Whatever was made there inside a part this port writes (the icons, the product page,
+the shell's screens) is lost unless this script carries it; "Made on Base44 itself" below marks what it carries now.
+The port stops when the app's pages are not the ones the last port wrote. Look at what changed (git log in the
+sandbox), carry it here, then run again with --accept.
 """
 import glob, hashlib, json, os, re, shutil, sys, urllib.parse
 W, OUT = sys.argv[1], sys.argv[2]
@@ -32,6 +38,33 @@ assert len(bscripts) == 5, len(bscripts)          # theme, product loader, data+
 P_LOADER, P_JS = bscripts[1], bscripts[3]
 assert 'window.PDATA' in P_LOADER and 'window.PDATA.then' in P_JS
 P_BODY = re.search(r'<body class="home prodpage">(.*?)<script>', built, re.S).group(1)
+
+# ---- made on Base44 itself ----
+# Back from a product page, the previous page fades in instead of wiping in (made in the Base44 editor, 4 Dec 2026; the
+# styles are the app's own public/back-transition.css). One line in the product page, three places in the shell.
+SOFT_BACK = "try{sessionStorage.setItem('ssk-soft-back','1')}catch(_){}"
+assert P_JS.count('e.preventDefault();history.back();') == 1
+P_JS = P_JS.replace('e.preventDefault();history.back();', 'e.preventDefault();' + SOFT_BACK + 'history.back();')
+SOFT_HEAD = r"""/* Coming back from a product page: the previous page fades in quietly instead of wiping in. */
+try {
+  var cameFromProduct = false;
+  if (sessionStorage.getItem('ssk-soft-back') === '1') { sessionStorage.removeItem('ssk-soft-back'); cameFromProduct = true; }
+  if (!cameFromProduct && document.referrer) {
+    var navEntry = performance.getEntriesByType('navigation')[0];
+    cameFromProduct = !!navEntry && navEntry.type === 'back_forward' && /^\/product\/?$/.test(new URL(document.referrer).pathname);
+  }
+  if (cameFromProduct) document.documentElement.classList.add('soft-back');
+} catch (e) {}
+"""
+SOFT_LINK = '<link rel="stylesheet" href="back-transition.css">\n'
+SOFT_SWAP = """    // Kept across the swap so a running back-transition is not cancelled mid-fade.
+    const softBackCss = document.createElement('link'); softBackCss.rel = 'stylesheet'; softBackCss.href = 'back-transition.css';
+    document.head.replaceChildren(base, ...page.head.childNodes, softBackCss);
+"""
+# The twelve categories have their own pictograms (PNG masks in the app's public/assets/category-icons, added with
+# another tool, 4 Dec 2026). They sit inside icon(), which this port replaces, so patch() takes them along.
+PICT_MAP = r'  const CATEGORY_PICTOGRAMS = \{\n.*?\n  \};\n'
+PICT_IF = r'    if \(Object\.hasOwn\(CATEGORY_PICTOGRAMS, name\)\) \{\n.*?\n    \}\n'
 
 # Cut-out photos stand free; the category page returns to the same place after Back (see README, "Product photos").
 cat_js = rd(REPO + '/src/cat.js')
@@ -145,7 +178,10 @@ def patch(h, route):
         if rep not in h:
             sub(pat, rep, 1, flags)
     sub(r'(?:  // Category and service icons[^\n]*\n(?:  //[^\n]*\n)*)+(?=  const I = \{)', '')   # the comment an earlier port put above the icons
+    pict, pict_if = re.search(PICT_MAP, h, re.S), re.search(PICT_IF, h, re.S)
     sub(r'  const I = \{\n.*?\n  \};\n  function icon\(name, cls\) \{\n.*?\n  \}\n', ICONS, 1, re.S)
+    if pict and pict_if:                                     # the app's own pictograms: back into the new icon()
+        sub(r'  function icon\(name, cls\) \{\n', pict.group(0) + '  function icon(name, cls) {\n' + pict_if.group(0), 1)
     sub(r"\['Kleding', 'shirt'", "['Kleding', 'hoodie'")
     sub(r'\n;\(function \(\) \{\n  // Product links open the product page on this site\..*?\n\}\)\(\);\n', '', flags=re.S)
     sub(r'/\*ssk-nav\*/.*?/\*end ssk-nav\*/\n', '', flags=re.S)
@@ -228,6 +264,16 @@ if os.path.exists(OUT):
 os.makedirs(OUT + '/pages')
 man = json.load(open(W + '/ssk-site-manifest.json', encoding='utf-8'))
 new, cat_html = {}, None
+shell = rd(W + '/index.html')
+# Did the app change on Base44 since the last port? A page's file name carries the hash of its content, and the shell
+# carries a stamp of the pages the last port wrote.
+stamp = lambda routes: hashlib.sha256(json.dumps(sorted(routes.items())).encode()).hexdigest()[:16]
+changed = [rel for rel in man['routes'].values() if hashlib.sha256(open(W + rel, 'rb').read()).hexdigest()[:16] != os.path.basename(rel).split('.')[1]]
+m = re.search(r'<!-- ssk-port:(\w+) -->', shell)
+if m and m.group(1) != stamp(man['routes']):
+    changed.append('the set of pages (ssk-site-manifest.json)')
+if changed and '--accept' not in sys.argv:
+    raise SystemExit('Changed on Base44 since the last port: ' + ', '.join(changed) + '.\nLook at what changed there, carry it into this script, then run again with --accept.')
 
 
 def put(route, stem, html):
@@ -248,7 +294,6 @@ for route, rel in man['routes'].items():
 put('/product/', 'product', product_page(cat_html))
 man['routes'] = dict(sorted(new.items()))
 open(OUT + '/ssk-site-manifest.json', 'w', encoding='utf-8').write(json.dumps(man, indent=2, ensure_ascii=False) + '\n')
-shell = rd(W + '/index.html')
 shell, k = re.subn(r'const pages = \{.*?\};(?: window\.SSK_PAGES = pages;)?', lambda m: 'const pages = ' + json.dumps(man['routes'], separators=(',', ':'), ensure_ascii=False) + '; window.SSK_PAGES = pages;', shell, count=1, flags=re.S)
 assert k == 1
 
@@ -266,6 +311,17 @@ shell = re.sub(r'  const BOOT_LOGO = .*?;\n', '', shell, count=1, flags=re.S)
 shell_patch(r'  function message\(.*?\n  \}\n  (?=let path = )', '  const BOOT_LOGO = ' + json.dumps(BOOT_LOGO) + ';\n  ' + SHELL_MESSAGE)
 shell_patch(r"message\('(?:Pagina niet gevonden|Foutslag|Foutbal)'.*?\);", "message('Foutbal', 'Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.', '404 · Pagina niet gevonden');")
 shell_patch(r"message\('Pagina kon niet laden'.*?\);", "message('Pagina kon niet laden', 'Probeer deze pagina opnieuw te laden, of ga terug naar de homepage.');")
+# made on Base44 itself: the quiet fade on the way back from a product page (see SOFT_BACK above)
+if "classList.add('soft-back')" not in shell:
+    a = shell.index('\n', shell.index("try { var t = localStorage.getItem('ssk-theme');")) + 1
+    shell = shell[:a] + SOFT_HEAD + shell[a:]
+if SOFT_LINK not in shell:
+    shell_patch(r'(?=<link rel="preload" href="assets/fonts/barlow-condensed-700\.woff2")', SOFT_LINK)
+if 'softBackCss' not in shell:
+    shell_patch(r'    document\.head\.replaceChildren\(base, \.\.\.page\.head\.childNodes\);\n', SOFT_SWAP)
+if not os.path.exists(W + '/back-transition.css'):
+    print('note: W has no back-transition.css; the fade on the way back needs that file in the app')
+shell = re.sub(r'\n?<!-- ssk-port:\w+ -->\n?$', '', shell).rstrip('\n') + '\n<!-- ssk-port:' + stamp(man['routes']) + ' -->\n'
 open(OUT + '/index.html', 'w', encoding='utf-8').write(shell)
 print('pages:', len(new), '| product page bytes:', os.path.getsize(OUT + new['/product/']))
 for r, f in new.items():

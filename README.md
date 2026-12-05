@@ -55,7 +55,7 @@ Every product has a page on this site: `product/?p=<the product's path in the sh
 - **Fallbacks:** a product whose shop page gives an error still gets a page from what the catalogue knows; an unknown `?p=` shows a short "niet gevonden" page with a link to the shop. Shop links are kept exactly as the shop writes them and fully encoded when used: a few product paths really contain the text `&amp;#039;`.
 - **Refresh:** the weekly Catalogue workflow fetches new products, products whose price changed and the 400 least recently fetched ones. `python3 scripts/fetch_products.py --all` fetches everything again (about ten minutes).
 
-- **The copy on Base44:** the "SSK Europe website" app on Base44 is a separate copy with its own menu and links. `scripts/base44_port.py` puts the product page and the icon set into that copy; its product page reads the product files from this site (`window.SSK_PDATA`), so the weekly refresh here reaches it too.
+- **The copy on Base44:** the "SSK Europe website" app on Base44 is a separate copy with its own menu and links. `scripts/base44_port.py` puts the product page and the icon set into that copy; its product page reads the product files from this site (`window.SSK_PDATA`), so the weekly refresh here reaches it too. That app is also changed on Base44 itself (its editor, other tools), so the port reads the app's current files fresh every time, stops when its pages are not the ones the last port wrote, and carries what was made there inside the parts it writes: the quiet fade on the way back from a product page and the category pictograms.
 
 ### Icons
 
