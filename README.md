@@ -118,6 +118,8 @@ Fonts are hosted with the site (`assets/fonts/`, preloaded), so nothing waits on
 
 On a touch screen (`@media (pointer:coarse)` at the end of `src/perf.css`) every link and button is at least about 44 px high: the box grows, the look stays. Fields have 16 px type there, because iOS zooms the whole page in on a field with smaller type. A product page keeps price and order button in a bar at the bottom of the screen.
 
+On the Base44 copy every page is data the shell reads, so the first photos used to wait for two files. `scripts/base44_port.py` puts a small script at the top of the shell that asks for the page's data and its first photos at once (the three in the hero and the first row, the same choice as `preloads` in `build.py`), and opens the connection to this site. A category page there is complete in view in about 0.7 s on a phone at Fast 4G (it was 1.3 s).
+
 ### Customiser
 
 The customiser is `scottprins32-hub/ssk-glove-demo`, live at https://scottprins32-hub.github.io/ssk-glove-demo/ (`CUSTOMIZER_URL` in `src/data.js`). `assets/customizer/` holds what was captured from it: `glove-*.webp` (a transparent render of each starter glove), `step-1.webp` … `step-7.webp` (a screenshot of each step, in Dutch) and `og.jpg` (the share image). The share link for each starter (`CZ_LINKS` in `src/data.js`) was made with the customiser's own Share button.

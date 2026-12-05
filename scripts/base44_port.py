@@ -16,7 +16,7 @@ the shell's screens) is lost unless this script carries it; "Made on Base44 itse
 The port stops when the app's pages are not the ones the last port wrote. Look at what changed (git log in the
 sandbox), carry it here, then run again with --accept.
 """
-import glob, hashlib, json, os, re, shutil, sys, urllib.parse
+import glob, hashlib, html as H, json, os, re, shutil, sys, urllib.parse
 W, OUT = sys.argv[1], sys.argv[2]
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDATA = 'https://scottprins32-hub.github.io/SSK-website/'
@@ -91,6 +91,7 @@ TOUCH_CSS = perf_css[perf_css.index('/* touch screens: nothing you tap is smalle
 assert TOUCH_CSS.count('@media (pointer:coarse)') == 1
 sys.path.insert(0, REPO + '/scripts')
 from fetch_products import key_of, pid
+from fetch_thumbs import hero_pick
 THUMBS = {os.path.basename(f)[:-5] for f in glob.glob(REPO + '/assets/thumbs/*.webp')}   # small photos on the GitHub site, named after the product
 svg = lambda f: re.sub(r'^<svg ', '<svg class="ssk-boot-logo %s" role="img" aria-label="SSK" ' % f, rd(REPO + '/assets/brand/ssk-full-%s.svg' % f).strip())
 BOOT_LOGO = svg('light') + svg('dark')   # the official file twice: all white on dark, the original pair on light; CSS shows one
@@ -215,6 +216,14 @@ def patch(h, route):
                 q.pop('t', None)
                 q['t'] = PDATA + 'assets/thumbs/' + name + '.webp'
         h = h[:m.start(1)] + json.dumps(cat, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + h[m.end(1):]
+        # The photos the page shows first, asked for in its head: the three in the hero and the first row (build.py, preloads).
+        # The head still named the photos of an older hero.
+        hero, urls = hero_pick(cat)[0], []
+        for k, q in enumerate(hero[:1] + cat['products'][:2] + hero[1:] + cat['products'][2:4]):
+            u = (q['t'] if '://' in q['t'] else '../' + q['t']) if q.get('t') else q.get('i')
+            if u and u not in [x[0] for x in urls]:
+                urls.append((u, k >= 5))                     # the last two: only where four products fit in a row
+        sub(r'(?:<link rel="preload" as="image"[^>]*>\n)+', ''.join('<link rel="preload" as="image" href="%s" fetchpriority="high"%s>\n' % (H.escape(u), ' media="(min-width:700px)"' if w else '') for u, w in urls), 1)
         sub(r"  // Three products float in the hero:.*?(?=  if \(!showcase\.length\) \$\('\.ch'\))", HERO_JS, 1, re.S)
         once(r"const src = p => p\.t \? '\.\./' \+ p\.t : p\.i;", "const src = p => p.t ? (p.t.indexOf('://') > 0 ? p.t : '../' + p.t) : p.i;")
         once(r'<a class="card pc pk" href=', '<a class="card pc pk${p.a ? \' cut\' : \'\'}" href=')
@@ -263,7 +272,7 @@ if os.path.exists(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT + '/pages')
 man = json.load(open(W + '/ssk-site-manifest.json', encoding='utf-8'))
-new, cat_html = {}, None
+new, cat_html, first = {}, None, {}
 shell = rd(W + '/index.html')
 # Did the app change on Base44 since the last port? A page's file name carries the hash of its content, and the shell
 # carries a stamp of the pages the last port wrote.
@@ -291,6 +300,9 @@ for route, rel in man['routes'].items():
     if route == '/kleding/':
         cat_html = h
     put(route, os.path.basename(rel).split('.')[0], h)
+    # the photos this page asks for in its head: the shell asks for them at once (see EARLY_JS)
+    first[route] = [[re.sub(r'^(\.\./)+', '', H.unescape(x.group(1))), (re.search(r' media="([^"]*)"', x.group(0)) or [0, ''])[1]]
+                    for x in re.finditer(r'<link rel="preload" as="image" href="([^"]*)"[^>]*>', h[:h.index('</head>')])]
 put('/product/', 'product', product_page(cat_html))
 man['routes'] = dict(sorted(new.items()))
 open(OUT + '/ssk-site-manifest.json', 'w', encoding='utf-8').write(json.dumps(man, indent=2, ensure_ascii=False) + '\n')
@@ -311,6 +323,32 @@ shell = re.sub(r'  const BOOT_LOGO = .*?;\n', '', shell, count=1, flags=re.S)
 shell_patch(r'  function message\(.*?\n  \}\n  (?=let path = )', '  const BOOT_LOGO = ' + json.dumps(BOOT_LOGO) + ';\n  ' + SHELL_MESSAGE)
 shell_patch(r"message\('(?:Pagina niet gevonden|Foutslag|Foutbal)'.*?\);", "message('Foutbal', 'Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.', '404 · Pagina niet gevonden');")
 shell_patch(r"message\('Pagina kon niet laden'.*?\);", "message('Pagina kon niet laden', 'Probeer deze pagina opnieuw te laden, of ga terug naar de homepage.');")
+# First things first (see README, "Phone"): this app reads every page as data, after the shell. The shell now asks for that
+# data and the page's first photos at the top of the file, not at the end, and opens the connection to the GitHub site.
+# The loader below takes the early answer only when it is for the page file it wants itself, so an old list does no harm.
+EARLY_JS = """<script id="ssk-early">
+/* Ask for this page's data and its first photos now, before the rest of this file is read. */
+(function () {
+  var P = %s, F = %s;
+  var path = location.pathname.replace(/\\/index\\.html$/, '/'); if (path.slice(-1) !== '/') path += '/';
+  if (!P[path]) return;
+  window.SSK_EARLY = { url: P[path], data: fetch(P[path], { credentials: 'omit' }) };
+  window.SSK_EARLY.data.catch(function () {});
+  (F[path] || []).forEach(function (f) {
+    if (f[1] && !matchMedia(f[1]).matches) return;
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = f[0]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
+  });
+})();
+</script>
+<link rel="preconnect" href="%s" id="ssk-pre0">
+""" % (json.dumps(man['routes'], separators=(',', ':'), ensure_ascii=False), json.dumps({r: f for r, f in sorted(first.items()) if f}, separators=(',', ':'), ensure_ascii=False), PDATA.split('/SSK-website')[0])
+for f in first.get('/', []):   # the homepage's own first photo: the shell asked for it on every page, now on the homepage only
+    shell = shell.replace('<link rel="preload" as="image" href="%s" fetchpriority="high">\n' % f[0], '')
+shell = re.sub(r'<script id="ssk-early">.*?</script>\n<link rel="preconnect" href="[^"]*" id="ssk-pre0">\n', '', shell, flags=re.S)
+shell_patch(r'(?<=<meta name="viewport" content="width=device-width, initial-scale=1">\n)', EARLY_JS)
+if 'early.data' not in shell:
+    shell_patch(r"const response = await fetch\(pages\[path\], \{ credentials: 'omit' \}\);",
+                "const early = window.SSK_EARLY;\n    const response = await (early && early.url === pages[path] ? early.data : fetch(pages[path], { credentials: 'omit' }));")
 # made on Base44 itself: the quiet fade on the way back from a product page (see SOFT_BACK above)
 if "classList.add('soft-back')" not in shell:
     a = shell.index('\n', shell.index("try { var t = localStorage.getItem('ssk-theme');")) + 1
