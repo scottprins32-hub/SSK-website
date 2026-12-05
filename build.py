@@ -35,7 +35,13 @@ def page(text, assets, extra=None, perf=False):
     for k, v in (extra or {}).items():
         body = body.replace(k, v)
     body = body.replace('/*MOTION_JS*/', motion_js)
-    out = head.replace('{{TITLE}}', H.escape(title.strip(), quote=False)).replace('{{HEADFONT}}', 'archivo-wide-900' if perf else 'barlow-condensed-800').replace('{{ASSETS}}', assets).replace('/*CSS*/', css) + body
+    # What a page marks <!--EARLY--> ... <!--/EARLY--> (its first photos, the product file) goes to the top of <head>, before the
+    # fonts: requests leave in that order, so the photo and the data are not kept waiting behind seven font files.
+    early = ''
+    if '<!--EARLY-->' in body:
+        a, b = body.index('<!--EARLY-->'), body.index('<!--/EARLY-->')
+        early, body = body[a + 12:b].strip() + '\n', body[:a] + body[b + 13:].lstrip('\n')
+    out = head.replace('{{EARLY}}', early).replace('{{TITLE}}', H.escape(title.strip(), quote=False)).replace('{{HEADFONT}}', 'archivo-wide-900' if perf else 'barlow-condensed-800').replace('{{ASSETS}}', assets).replace('/*CSS*/', css) + body
     # Theme styles go last in <head>, after the page's own styles, so they win and apply before the first paint.
     return out.replace('</head>', '<style>\n' + (perf_css + '\n' if perf else '') + theme_css + '\n</style>\n</head>', 1)
 
@@ -52,7 +58,7 @@ def preloads(cat):
             urls.append(u)
             if k >= 5:
                 wide.add(u)
-    return '\n'.join('<link rel="preload" as="image" href="%s"%s%s>' % (H.escape(u), ' fetchpriority="high"' if i < 2 else '', ' media="(min-width:700px)"' if u in wide else '') for i, u in enumerate(urls))
+    return '\n'.join('<link rel="preload" as="image" href="%s"%s%s>' % (H.escape(u), ' fetchpriority="high"', ' media="(min-width:700px)"' if u in wide else '') for i, u in enumerate(urls))
 
 
 def write(dest, text):
@@ -112,7 +118,7 @@ hero_ids = re.findall(r"'(\d{8,12})', '#", _rd('home.js'))  # the hero products,
 hero_pre = '<link rel="preload" as="image" href="assets/hero/%s.webp" fetchpriority="high">\n' % hero_ids[0]
 # The small photos of the hero picker go into the page as data, so the first screen needs six requests fewer.
 hero_th = {i: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'assets', 'hero', i + '-s.webp'), 'rb').read()).decode() for i in hero_ids}
-home = rd('v2-homepage.html').replace('<meta name="theme-color"', hero_pre + '<meta name="theme-color"', 1).replace('/*HOME_JS*/', 'window.SSK_HEROTH=' + json.dumps(hero_th, separators=(',', ':')) + ';\nwindow.SSK_POS=' + json.dumps(positions(), separators=(',', ':')) + ';\nwindow.SSK_DEALS=' + json.dumps(deals(), ensure_ascii=False, separators=(',', ':')) + ';\n/*HOME_JS*/', 1).replace('{{N_GLOVES}}', str(count('handschoenen')['count'])).replace('{{N_BATS}}', str(count('knuppels')['count'])).replace('{{N_CLUBS}}', str(len(count('clubkleding')['subs'])))
+home = rd('v2-homepage.html').replace('<meta name="theme-color"', '<!--EARLY-->' + hero_pre + '<!--/EARLY-->\n<meta name="theme-color"', 1).replace('/*HOME_JS*/', 'window.SSK_HEROTH=' + json.dumps(hero_th, separators=(',', ':')) + ';\nwindow.SSK_POS=' + json.dumps(positions(), separators=(',', ':')) + ';\nwindow.SSK_DEALS=' + json.dumps(deals(), ensure_ascii=False, separators=(',', ':')) + ';\n/*HOME_JS*/', 1).replace('{{N_GLOVES}}', str(count('handschoenen')['count'])).replace('{{N_BATS}}', str(count('knuppels')['count'])).replace('{{N_CLUBS}}', str(len(count('clubkleding')['subs'])))
 write(os.path.join(here, 'index.html'), page(home, '', perf=True))
 
 for f in sorted(glob.glob(os.path.join(src, 'catalog', '*.json'))):

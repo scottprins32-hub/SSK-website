@@ -3,6 +3,7 @@ Product · SSK Europe
 <meta property="og:title" content="SSK Europe">
 <meta property="og:image" content="../assets/customizer/og.jpg">
 <meta name="theme-color" content="#000000">
+<!--EARLY-->
 <link rel="preconnect" href="https://sskeurope.ccvshop.nl">
 <script>
 /* Which product: ?p=<the product's path in the shop>. Its file is named after a hash of that path
@@ -28,6 +29,7 @@ Product · SSK Europe
   window.PDATA = k ? fetch((window.SSK_PDATA ? window.SSK_PDATA + 'product/' : '') + 'd/' + pid(k) + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
 })();
 </script>
+<!--/EARLY-->
 <style>
 /*HOME_CSS*/
 /*PROD_CSS*/
