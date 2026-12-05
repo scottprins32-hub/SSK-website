@@ -50,6 +50,15 @@ base_css = rd(REPO + '/src/base.css')
 LOAD_CSS = base_css[base_css.index('/* ---------- loading: one look for every SSK screen'):]
 NAV_JS = ui_js[ui_js.index('  // A slow connection: after a click on a link'):ui_js.index('  function mount(map) {')]
 assert NAV_JS.count('(function () {') == 1 and NAV_JS.rstrip().endswith('})();')
+# Phone (see README, "Speed" and "Phone"): a touch fetches the next page's file and the product's file; every small photo
+# this site has comes from here; nothing you tap is small; the hover photo is for a mouse only.
+WARM_JS = ui_js[ui_js.index('  // A touch or a hover says where the visitor is going'):ui_js.index('  // A slow connection: after a click on a link')]
+assert WARM_JS.count('(function () {') == 1 and WARM_JS.rstrip().endswith('})();') and 'SSK_PAGES' in WARM_JS and 'SSK_PDATA' in WARM_JS
+TOUCH_CSS = perf_css[perf_css.index('/* touch screens: nothing you tap is smaller'):]
+assert TOUCH_CSS.count('@media (pointer:coarse)') == 1
+sys.path.insert(0, REPO + '/scripts')
+from fetch_products import key_of, pid
+THUMBS = {os.path.basename(f)[:-5] for f in glob.glob(REPO + '/assets/thumbs/*.webp')}   # small photos on the GitHub site, named after the product
 svg = lambda f: re.sub(r'^<svg ', '<svg class="ssk-boot-logo %s" role="img" aria-label="SSK" ' % f, rd(REPO + '/assets/brand/ssk-full-%s.svg' % f).strip())
 BOOT_LOGO = svg('light') + svg('dark')   # the official file twice: all white on dark, the original pair on light; CSS shows one
 SHELL_CSS = LOAD_CSS + r"""
@@ -140,9 +149,11 @@ def patch(h, route):
     sub(r"\['Kleding', 'shirt'", "['Kleding', 'hoodie'")
     sub(r'\n;\(function \(\) \{\n  // Product links open the product page on this site\..*?\n\}\)\(\);\n', '', flags=re.S)
     sub(r'/\*ssk-nav\*/.*?/\*end ssk-nav\*/\n', '', flags=re.S)
-    sub(r'icon, eur, img \};\n\}\)\(\);\n', 'icon, eur, img };\n})();\n' + LINK_SHIM + '/*ssk-nav*/;' + NAV_JS.strip() + '/*end ssk-nav*/\n', 1)
+    sub(r'icon, eur, img \};\n\}\)\(\);\n', 'icon, eur, img };\n})();\n' + LINK_SHIM + '/*ssk-nav*/;window.SSK_PDATA = window.SSK_PDATA || ' + json.dumps(PDATA) + ';\n' + WARM_JS.strip() + '\n' + NAV_JS.strip() + '/*end ssk-nav*/\n', 1)
     sub(r'<style id="ssk-load">.*?</style>\n', '', flags=re.S)
     sub(r'</head>', '<style id="ssk-load">\n' + LOAD_CSS + '\n</style>\n</head>', 1)
+    sub(r'<link rel="preconnect" href="[^"]*" id="ssk-pre">\n<style id="ssk-touch">.*?</style>\n', '', flags=re.S)
+    sub(r'</head>', '<link rel="preconnect" href="' + PDATA.split('/SSK-website')[0] + '" id="ssk-pre">\n<style id="ssk-touch">\n' + TOUCH_CSS + '\n</style>\n</head>', 1)
     once(r'href="\$\{esc\(S\.shopUrl\(p\.url\)\)\}"', 'href="${esc(S.plink(S.shopUrl(p.url)))}"')
     once(r'class="sg-p" href="\$\{esc\(S\.shopUrl\(product\.url\)\)\}"', 'class="sg-p" href="${esc(S.plink(S.shopUrl(product.url)))}"')
     sub(r'href="\$\{esc\(p\.u\)\}"', 'href="${esc(S.plink(p.u))}"')
@@ -161,13 +172,18 @@ def patch(h, route):
             if is_cut(q['u']):
                 q['a'] = 1
             pm = re.search(r'/(\d+)\.(?:png|jpe?g)(?:\.webp)?$', q.get('i', ''))
-            if pm and pm.group(1) in SHARP:              # too small in the shop: the card photo made from the sharp copy
+            name = pid(key_of(q['u']))
+            # The small photo from the GitHub site: for a product this app has no copy of (all but the first rows), for one
+            # an earlier port already pointed there, and for a photo that is too small in the shop (made from the sharp copy).
+            if name in THUMBS and (not q.get('t') or '://' in q['t'] or (pm and pm.group(1) in SHARP)):
                 q.pop('t', None)
-                q['t'] = PDATA + 'assets/thumbs/' + pm.group(1) + '.webp'
+                q['t'] = PDATA + 'assets/thumbs/' + name + '.webp'
         h = h[:m.start(1)] + json.dumps(cat, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + h[m.end(1):]
         sub(r"  // Three products float in the hero:.*?(?=  if \(!showcase\.length\) \$\('\.ch'\))", HERO_JS, 1, re.S)
         once(r"const src = p => p\.t \? '\.\./' \+ p\.t : p\.i;", "const src = p => p.t ? (p.t.indexOf('://') > 0 ? p.t : '../' + p.t) : p.i;")
         once(r'<a class="card pc pk" href=', '<a class="card pc pk${p.a ? \' cut\' : \'\'}" href=')
+        once(r'<img class="b" data-src="\$\{p\.j\}"', '<img class="b" data-wait data-src="${p.j}"')            # the hover photo: a mouse only
+        once(r"grid\.addEventListener\('pointerover', e => \{ const b = ", "grid.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = ")
         sub(r"history\.replaceState\(null, '', location\.pathname", "history.replaceState(history.state, '', location.pathname")
         sub(r"  (// Coming back from a product \(Back button\).*?|readURL\(\); render\(true\);\n\n)(?=  /\* ---------- motion ---------- \*/)", BACK_JS, 1, re.S)
     m = re.search(r'window\.SSK_POS=(\{.*?\});\n', h)
@@ -233,7 +249,7 @@ put('/product/', 'product', product_page(cat_html))
 man['routes'] = dict(sorted(new.items()))
 open(OUT + '/ssk-site-manifest.json', 'w', encoding='utf-8').write(json.dumps(man, indent=2, ensure_ascii=False) + '\n')
 shell = rd(W + '/index.html')
-shell, k = re.subn(r'const pages = \{.*?\};', lambda m: 'const pages = ' + json.dumps(man['routes'], separators=(',', ':'), ensure_ascii=False) + ';', shell, count=1, flags=re.S)
+shell, k = re.subn(r'const pages = \{.*?\};(?: window\.SSK_PAGES = pages;)?', lambda m: 'const pages = ' + json.dumps(man['routes'], separators=(',', ':'), ensure_ascii=False) + '; window.SSK_PAGES = pages;', shell, count=1, flags=re.S)
 assert k == 1
 
 
