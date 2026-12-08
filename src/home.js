@@ -212,8 +212,9 @@
     if (embed) {
       tour.innerHTML = `<button type="button" class="store-face">${face}</button>`;
       $('.store-face', tour).addEventListener('click', () => {
-        tour.innerHTML = `<iframe src="${U.esc(S.STORE_TOUR)}" title="360°-rondleiding door de winkel van SSK Europe" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+        tour.innerHTML = `<iframe src="${U.esc(S.STORE_TOUR)}" title="360°-rondleiding door de winkel van SSK Europe" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
         tour.classList.add('live');
+        $('iframe', tour).focus();
       });
     } else tour.innerHTML = `<a class="store-face" href="${S.SHOP.maps}" target="_blank" rel="noopener">${face}</a>`;
   }
