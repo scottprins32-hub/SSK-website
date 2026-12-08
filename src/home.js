@@ -201,7 +201,6 @@
       const c = S.NAV.find(x => x.slug === slug);
       return c ? `<li><a href="${c.url}"><b class="mono">${nl(n)}</b><span>${U.esc(c.name)}</span></a></li>` : '';
     }).join('');
-    $('#store-route').href = S.SHOP.directions;
     const open = $('#store-open'); open.textContent = o.text; open.classList.toggle('yes', o.open);
     // A wall of real products stands in for the walk until someone asks for it: Google Maps only loads on that click.
     const wall = ['kleding', 'clubkleding', 'knuppels', 'slaghandschoenen', 'helmen', 'ballen'].map(k => (F[k] || [])[0]).filter(p => p && p.photo)
