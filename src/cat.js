@@ -29,7 +29,8 @@
   };
   const seriesByBrand = Object.fromEntries(Object.entries(seriesNames).map(([brand, names]) =>
     [brand, names.map(name => [({ 'Pro Edge': 'ProEdge', 'Liberty Advance': 'Liberty Advanced' }[name] || name), new RegExp('\\b' + name + '\\b', 'i')])]));
-  const facetOrder = (a, b) => a.localeCompare(b, 'nl', { numeric: true });
+  // Glove sizes by number (9″, 9.5″, 10″), everything else alphabetically.
+  const facetOrder = (a, b) => (parseFloat(a) - parseFloat(b)) || a.localeCompare(b, 'nl', { numeric: true });
   const P = C.products.map((p, k) => {
     const length = gloves ? p.n.match(/\b(\d{1,2}(?:[.,]\d+)?)\s*(?:["”″]|['’]{2}|inch\b)/i)?.[1] : '';
     const series = gloves ? seriesByBrand[p.b]?.find(([, pattern]) => pattern.test(p.n))?.[0] : '';

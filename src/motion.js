@@ -9,12 +9,13 @@
   /* ---------- counters in the stats bar ---------- */
   const nums = $$('[data-n]');
   if (nums.length) {
+    const nl = n => n.toLocaleString('nl-NL');  // 3.898, not 3898
     const run = el => {
       const to = +el.dataset.n, cell = el.parentNode;
       cell.classList.add('done');
-      if (RM) { el.textContent = to; return; }
+      if (RM) { el.textContent = nl(to); return; }
       let t0 = 0;
-      const step = t => { t0 = t0 || t; const f = Math.min(1, (t - t0) / 1500); el.textContent = Math.round(to * (1 - Math.pow(2, -10 * f)) / (1 - Math.pow(2, -10))); if (f < 1) requestAnimationFrame(step); };
+      const step = t => { t0 = t0 || t; const f = Math.min(1, (t - t0) / 1500); el.textContent = nl(Math.round(to * (1 - Math.pow(2, -10 * f)) / (1 - Math.pow(2, -10)))); if (f < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: .6 });

@@ -3,6 +3,10 @@
   const BASE = 'https://sskeurope.ccvshop.nl';
   // The SSK Pro Custom glove customiser (repo scottprins32-hub/ssk-glove-demo).
   const CUSTOMIZER_URL = 'https://scottprins32-hub.github.io/ssk-glove-demo/';
+  // The 360° walk through the showroom on Google Maps. Paste the src of Google's embed code here
+  // (Google Maps, open the shop's 360° photo, Delen, Kaart insluiten); the homepage then shows the walk itself.
+  // Left empty, the homepage links to the shop on Google Maps instead.
+  const STORE_TOUR = '';
   // Screenshot of the customiser for the hero and walkthrough (assets/customizer/, captured from the live customiser).
   const CUSTOMIZER_IMG = '/*ASSETS*/assets/customizer/step-4.webp';
   const CZ_DIR = '/*ASSETS*/assets/customizer/';
@@ -222,5 +226,5 @@
   // Image with graceful fallback: if the shop image fails, the tile keeps its icon.
   const img = (src, alt) => src ? `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.remove()">` : '';
 
-  window.SSK = { ROOT: '/*ASSETS*/' || './', pkey, plink, brandUrl, LOGO, BASE, CUSTOMIZER_URL, CUSTOMIZER_IMG, COLOURWAYS, CZ_STEPS, PAGE, SHOP, NAV, PRODUCTS, BRANDS, HOURS, PAGES, CONTACT, LEAD, icon, eur, img };
+  window.SSK = { ROOT: '/*ASSETS*/' || './', pkey, plink, brandUrl, LOGO, BASE, CUSTOMIZER_URL, CUSTOMIZER_IMG, STORE_TOUR, COLOURWAYS, CZ_STEPS, PAGE, SHOP, NAV, PRODUCTS, BRANDS, HOURS, PAGES, CONTACT, LEAD, icon, eur, img };
 })();
