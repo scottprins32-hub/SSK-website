@@ -233,7 +233,7 @@
     const col = (t, items) => `<div><h3>${t}</h3><ul>${items.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul></div>`;
     const pg = n => [n, S.PAGE[n]];
     return `<footer class="ftr ft2">
-      <div class="room"><div class="wrap">
+      <div class="room" id="bezoek"><div class="wrap">
         <div class="room-tx rv"><div class="kick">Showroom</div><h2 class="d-lg">Bezoek onze honkbalwinkel.</h2>
           <p>Bekijk en vergelijk kleding, handschoenen, knuppels en ander materiaal in onze winkel in Kwintsheul.</p>
           <span class="open-now${o.open ? ' yes' : ''}">${o.text}</span>

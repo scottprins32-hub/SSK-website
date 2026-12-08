@@ -456,3 +456,9 @@ input,select,textarea{font-size:16px!important}
 .ch-subs button,.tb-filter,.tb-sort select,.pback{min-height:44px}
 .skip{min-height:44px;display:flex;align-items:center}
 }
+
+/* typographic finish */
+p,li,dd{text-wrap:pretty}
+.price,.pc b,.room-h td,.store-n b,[data-n],.open-now{font-variant-numeric:tabular-nums}
+::selection{background:var(--red-600);color:#fff}
+@media print{.js .rv,.js .rv *{opacity:1!important;transform:none!important}}
