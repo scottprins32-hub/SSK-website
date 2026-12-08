@@ -106,7 +106,10 @@
     /* ----- what it is, what it costs, how to get it ----- */
     const av = d.av === 1 ? ['in', 'Op voorraad', 'Binnen 3–5 werkdagen in huis'] : d.av === 0 ? ['out', 'Nu niet op voorraad', 'Bekijk de levertijd in de webshop'] : ['', '', ''];
     const vars = (d.vars || []).filter(v => v[0] && v[2]);
-    const glove = cat && cat.name === 'Handschoenen';
+    const customGlove = brand.toLowerCase() === 'ssk' && /^SSK Custom Gloves?$/i.test(d.n.trim());
+    const options = d.opts || [];
+    const sizeOption = options.find(([label, values]) => /^(?:maat|maten|sizes?|japanse maat)\b/i.test(label) && values.length);
+    const savedSizeKey = 'ssk-product-size:' + key;
     const o = U.openNow();
     $('#info').innerHTML = `
       ${brand ? `<a class="pd-brand" href="${S.brandUrl(brand)}">${esc(brand)}</a>` : ''}
@@ -117,9 +120,10 @@
       ${vars.length ? `<div class="pd-opt"><h2>Kleur${d.color ? `: <b>${esc(d.color)}</b>` : ''}</h2><div class="pd-vars">
           ${imgs.length ? `<span class="on${cut(0)}" aria-current="true"><img src="${photo(imgs[0], '200x200')}" alt="${esc(d.n)}" width="56" height="56"></span>` : ''}
           ${vars.map(v => `<a href="${S.plink(S.BASE + '/' + v[0].split('/').map(encodeURIComponent).join('/'))}" title="${esc(v[1])}"${v[3] ? ' class="cut"' : ''}><img src="${photo(v[2], '200x200')}" alt="${esc(v[1])}" width="56" height="56" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div></div>` : ''}
-      ${(d.opts || []).map(([t, vals]) => `<div class="pd-opt"><h2>${esc(t)}</h2><ul class="pd-sizes">${vals.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}
-      ${(d.opts || []).length ? `<p class="pd-note">Je kiest ${esc(d.opts.map(x => x[0].toLowerCase()).join(' en '))} bij het bestellen in de webshop.</p>` : ''}
-      <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(shop(shopUrl))}">Bestel in de webshop ${arrow}</a>${glove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen</a>` : ''}</div>
+      ${options.map(([label, values]) => sizeOption?.[0] === label
+        ? `<div class="pd-opt"><h2><label for="pd-size">${esc(label)}</label></h2><select class="pd-size" id="pd-size" aria-describedby="pd-size-note"><option value="">Kies je maat</option>${values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select><p class="pd-size-note" id="pd-size-note" aria-live="polite">Je bevestigt de maat in de webshop.</p></div>`
+        : `<div class="pd-opt"><h2>${esc(label)}</h2><ul class="pd-sizes">${values.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}
+      <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(shop(shopUrl))}"><span>Bestel in de webshop</span> ${arrow}</a>${customGlove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen handschoen</a>` : ''}</div>
       <ul class="pd-usp">
         <li>${U.ui('truck')}<span><b>Op voorraad binnen 3–5 werkdagen in huis</b><a href="${S.PAGE['Levertijden']}">Alle levertijden</a></span></li>
         <li>${U.ui('store')}<span><b>Passen in de showroom in Kwintsheul</b><span class="open-now${o.open ? ' yes' : ''}">${o.text}</span></span></li>
@@ -165,7 +169,27 @@
 
     /* ----- phone: the price and the order button stay in reach once the main button scrolls away ----- */
     const bar = $('#buybar');
-    bar.innerHTML = `<span><small>${esc(brand)}</small><b class="mono">${eur(price)}</b></span><a class="btn btn-red" href="${esc(shop(shopUrl))}">Bestel ${arrow}</a>`;
+    bar.innerHTML = `<span><small>${esc(brand)}</small><b class="mono">${eur(price)}</b></span><a class="btn btn-red" href="${esc(shop(shopUrl))}"><span>Bestel</span> ${arrow}</a>`;
+    if (sizeOption) {
+      const input = $('#pd-size');
+      const note = $('#pd-size-note');
+      const restore = () => {
+        try {
+          const value = sessionStorage.getItem(savedSizeKey);
+          if (sizeOption[1].includes(value)) input.value = value;
+        } catch { /* The choice still works with storage disabled. */ }
+      };
+      const update = () => {
+        const size = input.value;
+        note.textContent = size ? `Gekozen: ${size}. Selecteer deze maat ook in de webshop.` : 'Je bevestigt de maat in de webshop.';
+        $('#buy span').textContent = size ? `Naar webshop · ${size}` : 'Bestel in de webshop';
+        $('a span', bar).textContent = size ? `Bestel · ${size}` : 'Bestel';
+        try { sessionStorage.setItem(savedSizeKey, size); } catch { /* The note and button still reflect the selection. */ }
+      };
+      restore();
+      update();
+      input.addEventListener('change', update);
+    }
     bar.hidden = false;
     new IntersectionObserver(es => { const e = es[0]; bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe($('#buy'));
   }

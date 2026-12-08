@@ -83,7 +83,7 @@ def parse_products(page):
 def list_all(url):
     """All products of a category or subcategory, following ?page=N until nothing new comes back."""
     seen, items, n, first = set(), [], 1, ''
-    while n < 40:
+    while True:
         page = get(url + ('&' if '?' in url else '?') + 'page=%d' % n) if n > 1 else get(url)
         if n == 1:
             first = page
@@ -163,6 +163,17 @@ def fetch(name, url):
             p['s'] = sorted({keep[id(old[k])] for k in p['s'] if id(old[k]) in keep})
             if not p['s']:
                 del p['s']
+    # Reuse already-generated photo references when the product's first photo stays the same.
+    pathname = os.path.join(OUT, slug(name) + '.json')
+    try:
+        with open(pathname, encoding='utf-8') as file:
+            previous = {p['u']: p for p in json.load(file)['products']}
+    except FileNotFoundError:
+        previous = {}
+    for p in products:
+        before = previous.get(p['u'], {})
+        if before.get('i') == p.get('i'):
+            p.update({k: before[k] for k in ('t', 'a') if k in before})
     out = {'name': name, 'slug': slug(name), 'shop': url, 'count': len(products), 'fetched': time.strftime('%Y-%m-%d'),
            'subs': [{'name': s['name'], 'url': s['url'], 'n': s['n']} for s in subs], 'products': products}
     os.makedirs(OUT, exist_ok=True)

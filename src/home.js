@@ -8,24 +8,24 @@
   const arrow = U.ui('arrow');
 
   window.SSK_DEFER = true;  // photos below the first screen wait for the load event (see UI.lazy)
-  U.mount({ header: U.header(), club: U.club(), footer: U.footer2() });
+  U.mount({ header: U.header({ omit: ['hoofdklasse-holland-series-2026'] }), club: U.club(), footer: U.footer2() });
 
   /* ---------- links ---------- */
   $('#cz-end').href = S.CUSTOMIZER_URL;
   $('#hx-new').href = U.nav('New Arrivals').url;
-  $('#all-gloves').href = U.nav('Handschoenen').url;
+  $('#all-arrivals').href = U.nav('New Arrivals').url;
 
-  /* ---------- hero: new products from the shop ---------- */
+  /* ---------- hero: products from the shop ---------- */
   // Transparent cut-outs of the shop's own product photos live in assets/hero/<photo id>.webp.
   const HERO = [
-    [P.gloves[0], '2410112359', '#C8102E'], [P.gloves[2], '2382787655', '#22B5A0'],
-    [P.gloves[3], '2410122391', '#E0559A'], [P.bats[0], '2363268062', '#C8102E'],
-    [P.helmets[1], '2382805112', '#C8102E'], [P.balls[0], '2417010101', '#2F4A9A']
+    [P.homeHero[0], '2358417824', '#C8102E'], [P.homeHero[2], '2401960889', '#3567A6'],
+    [P.homeHero[1], '2351710658', '#53617A'], [P.homeHero[3], '2381560799', '#A8391C'],
+    [P.homeHero[4], '2411429825', '#1B2944'], [P.balls[0], '2417010101', '#2F4A9A']
   ].map(([p, id, accent]) => ({ p, accent, img: 'assets/hero/' + id + '.webp', th: (window.SSK_HEROTH || {})[id] || 'assets/hero/' + id + '-s.webp' }));
   const hi = $('#heroimgs'), th = $('#thumbs'), hx = $('.hx');
   // Only the first product photo loads with the page; the other five follow after the load event. The picker uses 96px copies that build.py puts in the page itself.
-  hi.innerHTML = HERO.map((h, i) => `<img ${i ? 'data-wait data-src' : 'fetchpriority="high" src'}="${h.img}" alt="${h.p.brand} ${h.p.name}" width="600" height="600" class="${i ? '' : 'on'}">`).join('');
-  th.innerHTML = HERO.map((h, i) => `<button type="button" aria-label="${h.p.brand} ${h.p.name}" aria-pressed="${i === 0}" data-i="${i}"><img src="${h.th}" alt="" width="96" height="96"><i></i></button>`).join('');
+  hi.innerHTML = HERO.map((h, i) => `<img ${i ? 'data-wait data-src' : 'fetchpriority="high" src'}="${h.img}" alt="${U.esc(h.p.brand + ' ' + h.p.name)}" width="600" height="600" class="${i ? '' : 'on'}">`).join('');
+  th.innerHTML = HERO.map((h, i) => `<button type="button" aria-label="${U.esc(h.p.brand + ' ' + h.p.name)}" aria-pressed="${i === 0}" data-i="${i}"><img src="${h.th}" alt="" width="96" height="96"><i></i></button>`).join('');
   const need = im => { if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
   addEventListener('load', () => setTimeout(() => $$('img[data-src]', hi).forEach((im, k) => setTimeout(() => need(im), k * 250)), 400));
   let cur = -1, timer = null;
@@ -38,7 +38,7 @@
     imgs.forEach((im, k) => { im.classList.toggle('on', k === cur); im.classList.toggle('out', k === prev); });
     btns.forEach((b, k) => b.setAttribute('aria-pressed', k === cur));
     const p = HERO[cur].p;
-    $('#hp-brand').textContent = (p.tag === 'Sale' ? 'Sale · ' : 'Nieuw binnen · ') + p.brand;
+    $('#hp-brand').textContent = (p.tag === 'Kleding' ? 'Kleding' : 'Collectie') + ' · ' + p.brand;
     $('#hp-name').textContent = p.name;
     $('#hp-price').innerHTML = S.eur(p.price) + (p.was ? ` <s>${S.eur(p.was)}</s>` : '');
     $('#hp-open').href = p.url;
@@ -59,12 +59,12 @@
   });
   const stage = $('#stage');
   stage.addEventListener('click', () => { location.href = HERO[cur].p.url; });
-  stage.title = 'Bekijk dit product in de webshop';
+  stage.title = 'Bekijk dit product';
   // Pause the carousel while the visitor is looking at it.
   $('.hx-vis').addEventListener('pointerenter', () => { clearInterval(timer); th.classList.remove('run'); });
   $('.hx-vis').addEventListener('pointerleave', restart);
   restart();
-  // Tilt the glove towards the pointer.
+  // Tilt the product towards the pointer.
   if (fine && !RM) {
     const tilt = $('#tilt');
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
@@ -145,23 +145,24 @@
 
   /* ---------- categories: real product photos ---------- */
   const find = (list, w) => list.find(p => p.name.includes(w));
+  const pickCards = window.SSK_FEATURED;
   const tiles = [
-    ['Handschoenen', find(P.gloves, 'Fun Burst 2.0 11.5" Infield Glove Navy'), 'big', 'Veld, catcher, eerste honk'],
-    ['Knuppels', P.bats[0], 'wide', 'BBCOR, USA, fastpitch, hout'],
-    ['Ballen', P.balls[0], '', 'SSK GDN100 en meer'],
-    ['Helmen', P.helmets[1], '', 'Rawlings RX2'],
-    ['Catcher', find(P.more, 'Catcher'), '', 'Handschoenen en gear'],
-    ['Slaghandschoenen', P.outlet[3], '', 'Grip aan de knuppel'],
-    ['New Arrivals', find(P.gloves, 'REV1X 12.75'), '', 'Net binnen'],
-    ['Outlet', P.outlet[1], 'sale', `Tot ${(window.SSK_DEALS || { max: 50 }).max}% korting`]
+    ['Kleding', pickCards.kleding[0], 'big', 'Jerseys, jassen en broeken'],
+    ['Knuppels', pickCards.knuppels[0], 'wide', 'BBCOR, USA, fastpitch, hout'],
+    ['Clubkleding', pickCards.clubkleding[0], '', 'Wedstrijd- en trainingskleding'],
+    ['Ballen', pickCards.ballen[0], '', 'Honkbal, softbal en training'],
+    ['Handschoenen', find(P.more, 'Mike Trout'), '', 'Veld, catcher en eerste honk'],
+    ['Slaghandschoenen', pickCards.slaghandschoenen[0], '', 'Grip aan de knuppel'],
+    ['Helmen', pickCards.helmen[0], '', 'Slaghelmen en faceguards'],
+    ['Catcher', find(P.more, 'Catcher'), '', 'Handschoenen en bescherming']
   ];
   $('#bento').innerHTML = tiles.map(([n, p, cls, sub], i) => {
     const c = U.nav(n);
     return `<a class="bt ${cls} rv" style="--i:${i % 4}" href="${c.url}">
-      <span class="bt-img">${U.photo(p.photo, n, c.icon, p.remote)}</span>
+      <span class="bt-img">${U.photo(p?.photo, n, c.icon, p?.remote)}</span>
       <span class="bt-tx"><small>${sub}</small><b>${n}</b></span><span class="bt-go">${arrow}</span></a>`;
   }).join('');
-  $('#rounds').innerHTML = U.rounds();
+  $('#rounds').innerHTML = U.rounds(['hoofdklasse-holland-series-2026', 'outlet', 'new-arrivals']);
   U.seen($('#seen'));
   // Custom gloves from the customiser: each one lifts when the pointer is over it (from the Clean concept).
   $('#czw-row').innerHTML = ['navy-columbia', 'cardinal', 'zalm-mint', 'zwart-goud', 'nederland', 'roze-wit', 'curacao'].map((k, i) => {
@@ -169,9 +170,9 @@
     return `<a href="${c.url}" style="--i:${i}" aria-label="Open de customizer met het ontwerp ${c.name}"><img data-src="${c.img.replace('.webp', '-s.webp')}" alt="" width="321" height="380"><span>${c.name}</span></a>`;
   }).join('');
 
-  /* ---------- glove rail ---------- */
+  /* ---------- new arrivals ---------- */
   const rail = $('#rail');
-  rail.innerHTML = '<div class="rail-pad"></div>' + P.gloves.concat(P.more).map(U.card).join('') + `<a class="card cz-card" href="${S.CUSTOMIZER_URL}"><img data-src="${S.COLOURWAYS[1].img.replace('.webp', '-s.webp')}" alt=""><b>Of ontwerp<br>je eigen</b><span class="btn btn-red sm">Start de customizer</span></a><div class="rail-pad"></div>`;
+  rail.innerHTML = '<div class="rail-pad"></div>' + pickCards.nieuw.map(U.card).join('') + '<div class="rail-pad"></div>';
   const step = () => Math.min(rail.clientWidth * .8, 900);
   $$('[data-rail]').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: step() * b.dataset.rail, behavior: RM ? 'auto' : 'smooth' })));
   function railState() {
@@ -221,11 +222,11 @@
 
   /* ---------- tabs ---------- */
   const TABS = [
-    ['Knuppels 2026', P.bats, 'Knuppels'], ['Helmen', P.helmets, 'Helmen'],
-    ['Ballen', P.balls, 'Ballen'], ['Outlet', P.outlet, 'Outlet']
+    ['Kleding', pickCards.kleding], ['Clubkleding', pickCards.clubkleding],
+    ['Knuppels', pickCards.knuppels], ['Ballen', pickCards.ballen]
   ];
   const tl = $('#tabs'), tp = $('#tabpanel');
-  tl.innerHTML = TABS.map(([t], i) => `<button role="tab" id="tab-${i}" aria-controls="tabpanel" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${t}${t === 'Outlet' ? `<sup>−${(window.SSK_DEALS || { max: 50 }).max}%</sup>` : ''}</button>`).join('') + '<span class="tab-ink" aria-hidden="true"></span>';
+  tl.innerHTML = TABS.map(([t], i) => `<button role="tab" id="tab-${i}" aria-controls="tabpanel" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${t}</button>`).join('') + '<span class="tab-ink" aria-hidden="true"></span>';
   const tbs = $$('[role=tab]', tl);
   function tab(i, focus) {
     tbs.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
@@ -233,8 +234,8 @@
     tp.setAttribute('aria-labelledby', 'tab-' + i);
     tp.innerHTML = U.grid(TABS[i][1]);
     $$('.pc', tp).forEach((c, k) => { c.style.setProperty('--i', k); c.classList.add('pop'); });
-    $('#tab-all').href = U.nav(TABS[i][2]).url;
-    $('#tab-all').firstChild.textContent = 'Alle ' + TABS[i][2].toLowerCase() + ' ';
+    $('#tab-all').href = U.nav(TABS[i][0]).url;
+    $('#tab-all').firstChild.textContent = 'Alle ' + TABS[i][0].toLowerCase() + ' ';
     const ink = $('.tab-ink', tl), b = tbs[i];
     ink.style.width = b.offsetWidth + 'px'; ink.style.transform = `translateX(${b.offsetLeft}px)`;
   }

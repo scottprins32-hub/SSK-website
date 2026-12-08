@@ -59,13 +59,22 @@
     needle: '<path d="M189.66,66.34a8,8,0,0,1,0,11.32l-16,16a8,8,0,0,1-11.32-11.32l16-16A8,8,0,0,1,189.66,66.34ZM224,72a39.71,39.71,0,0,1-11.72,28.28l-24,24a8,8,0,0,1-4.3,2.23c-51.49,8.84-137.46,94.28-138.32,95.15h0a8,8,0,0,1-11.31-11.32h0C36,208.73,120.69,123.28,129.49,72a8,8,0,0,1,2.23-4.3l24-24A40,40,0,0,1,224,72Zm-16,0a24,24,0,0,0-41-17L144.77,77.29c-4.41,21.15-18.9,46.19-35.49,69.43,23.24-16.59,48.28-31.08,69.43-35.49L201,89A23.85,23.85,0,0,0,208,72Z"/>',
     ruler: '<path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/>'
   };
+  const CATEGORY_PICTOGRAMS = {
+    bat: 'knuppels', bag: 'tassen', glove: 'handschoenen', ball: 'ballen',
+    helmet: 'helmen', bglove: 'slaghandschoenen', shirt: 'clubkleding', apparel: 'kleding', shoe: 'schoenen',
+    mask: 'catcher', base: 'veld', whistle: 'scheidsrechter', cap: 'accessoires'
+  };
   function icon(name, cls) {
+    if (Object.hasOwn(CATEGORY_PICTOGRAMS, name)) {
+      const path = `/*ASSETS*/assets/category-icons/${CATEGORY_PICTOGRAMS[name]}.png`;
+      return `<svg class="${cls || 'ico'}" viewBox="0 0 64 64" aria-hidden="true" style="background:currentColor;mask:url('${path}') center / contain no-repeat"></svg>`;
+    }
     return `<svg class="${cls || 'ico'}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${I[name] || I.ball}</svg>`;
   }
 
   const NAV = [
     ['Clubkleding', 'shirt', '/Webwinkel-Category-5743459/Clubkleding.html', 'Teamkleding voor jouw vereniging'],
-    ['Kleding', 'hoodie', '/Webwinkel-Category-5784653/Kleding.html', 'Jerseys, broeken, jassen, petten'],
+    ['Kleding', 'apparel', '/Webwinkel-Category-5784653/Kleding.html', 'Jerseys, broeken, jassen, petten'],
     ['Ballen', 'ball', '/Webwinkel-Category-5758263/Ballen.html', 'Honkballen en softballen'],
     ['Knuppels', 'bat', '/Webwinkel-Category-5784631/Knuppels.html', 'BB-COR, composite, hout, fastpitch'],
     ['Handschoenen', 'glove', '/Webwinkel-Category-5784651/Handschoenen.html', 'Veld, catcher, eerste honk, training'],
@@ -142,6 +151,13 @@
   const plink = u => u.indexOf(BASE + '/') === 0 ? '/*ASSETS*/product/?p=' + encodeURIComponent(pkey(u)).replace(/%2F/g, '/') : u;
   const P = (brand, name, price, was, icon, c, tag, url) => ({ brand, name, price, was, icon, c, tag, shop: BASE + '/' + url, url: plink(BASE + '/' + url), photo: PHOTO[url] ? LOCAL + PHOTO[url].replace(/\.\w+$/, '.jpg') : '', remote: PHOTO[url] ? REMOTE + PHOTO[url] : '' });
   const PRODUCTS = {
+    homeHero: [
+      P('Champro', 'Wildcard Two Button Jersey Scarlet', 24, 0, 'shirt', ['#c8102e'], 'Kleding', 'Champro-Wildcard-Two-Button-Jersey-Scarlet'),
+      P('SSK', 'PA JAP Open Bottom Baseball Pants Grey', 65, 0, 'shirt', ['#8c8f95'], 'Kleding', 'SSK-PA-JAP-Open-Bottom-Baseball-Pants-Grey'),
+      P('Rawlings', 'REV1X 12" Infield Glove Blue RHT', 474.95, 0, 'glove', ['#3567a6'], '', 'REVFL12-'),
+      P('Easton', 'Havoc 2026 USA -10', 84.95, 0, 'bat', ['#a8391c'], '', 'Easton-Havoc-2026-USA-10'),
+      P('Champro', 'Junior Rookie Batting Helmet Navy', 49.95, 0, 'helmet', ['#1b2944'], '', 'Champro-Junior-Rookie-Batting-Helmet-Navy')
+    ],
     gloves: [
       P('Rawlings', 'Pro Preferred Vladimir Guerrero Jr 13" First Base Glove Navy/Scarlet RHT', 499.95, 0, 'glove', ['#1d2947', '#b3222b'], 'Nieuw', 'Rawlings-Pro-Preferred-Vladimir-Guerrero-Jr-13-First-Base-Glove-Navy/Scarlet-RHT'),
       P('Rawlings', 'Heart of the Hide Fun Burst 2.0 11.5" Infield Glove Navy/Mint RHT', 449.95, 0, 'glove', ['#1d2947', '#8fd9c0'], 'Nieuw', 'Rawlings-Heart-of-the-Hide-Fun-Burst-2.0-11.5-Infield-Glove-Navy/Mint-RHT'),
@@ -198,7 +214,7 @@
   const PAGE = Object.fromEntries(PAGES.map(([n, u]) => [n, BASE + u]));
   // The shop has no brand pages; each brand links to the shop's search for it.
   const brandUrl = b => BASE + '/website/index.php?Show=Search&KeyWord=' + encodeURIComponent(b);
-  const SHOP = { search: BASE + '/website/index.php?Show=Search&KeyWord=', cart: BASE + '/website/index.php?Show=WebShopBasket', account: BASE + '/website/index.php?Show=WebShopUserLogin', maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Heulweg 128B, 2295 KK Kwintsheul') };
+  const SHOP = { search: BASE + '/website/index.php?Show=Search&KeyWord=', cart: BASE + '/website/index.php?Show=WebShopBasket', account: BASE + '/website/index.php?Show=WebShopUserLogin', maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('SSK Europe, Heulweg 128B, Kwintsheul'), directions: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Heulweg 128B, 2295 KK Kwintsheul') };
   const CONTACT = { name: 'SSK European Baseball Center', street: 'Heulweg 128B', city: '2295 KK Kwintsheul', phone: '+31 174 501 888', email: 'info@sskeurope.com', instagram: 'https://www.instagram.com/ssk_europe', facebook: 'https://www.facebook.com/SSK-Europe-1806900749536624/' };
   const LEAD = [['Op voorraad (webshop)', '3 – 5 werkdagen'], ['Bedrukken op voorraad', '+ 3 – 5 werkdagen'], ['Standaard wedstrijdkleding', '30 – 35 werkdagen'], ['Speciale broeken', '36 – 45 werkdagen'], ['Club- en studentenjassen', '36 – 45 werkdagen']];
 

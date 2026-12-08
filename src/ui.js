@@ -47,7 +47,8 @@
   function header(o) {
     o = o || {};
     const links = MAIN.map((n, i) => `<a href="${nav(n).url}"${i > 5 ? ' class="hide-md"' : ''}>${n}</a>`).join('');
-    const mega = S.NAV.map(n => `<a href="${n.url}">${ic(n.icon)}<span><b>${n.name}</b><small>${n.sub}</small></span></a>`).join('');
+    const categories = o.omit ? S.NAV.filter(n => !o.omit.includes(n.slug)) : S.NAV;
+    const mega = categories.map(n => `<a href="${n.url}">${ic(n.icon)}<span><b>${n.name}</b><small>${n.sub}</small></span></a>`).join('');
     return `
     ${o.topbar === false ? '' : `<div class="topbar"><div class="wrap">
       <span>${ui('truck')} Op voorraad binnen 3–5 werkdagen in huis</span>
@@ -76,7 +77,7 @@
     <div class="drawer"><div class="scrim" data-close></div><div class="dpanel">
       <header><a class="logo" href="./" style="color:var(--navy-900)">${logo()}<i>Europe</i></a><button data-close aria-label="Sluiten">${ui('x')}</button></header>
       <a class="btn btn-red" href="${CZ}" style="width:100%;margin:4px 0 12px">Ontwerp je handschoen</a>
-      ${S.NAV.map(n => `<a class="c" href="${n.url}">${ic(n.icon)}${n.name}</a>`).join('')}
+      ${categories.map(n => `<a class="c" href="${n.url}">${ic(n.icon)}${n.name}</a>`).join('')}
       <div class="d-theme" role="group" aria-label="Weergave"><span>Weergave</span>
         <button type="button" data-theme-set="licht">${ui('sun')}Licht</button><button type="button" data-theme-set="std">${ui('half')}Standaard</button><button type="button" data-theme-set="donker">${ui('moon')}Donker</button></div>
       <div class="d-acts"><a href="${S.SHOP.account}">${ui('user')}Account</a><a href="${S.SHOP.cart}">${ui('cart')}Winkelwagen</a></div>
@@ -136,9 +137,9 @@
         <p>Wedstrijdjerseys, 3D-geborduurde caps, sublimatie en club- en studentenjassen. Met jullie logo, nummers en namen.</p>
         <ul>${L2}</ul>
         <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy sm" href="${nav('Clubkleding').url}">Clubkleding bekijken</a><a class="btn btn-line sm" href="mailto:${S.CONTACT.email}?subject=${encodeURIComponent('Offerte clubkleding')}">Offerte aanvragen</a></div></div>
-      <div class="card panel navy"><div class="kick">Hoofdklasse</div><h2 class="d-md">Holland Series 2026</h2>
-        <p>Bekijk de collectie van de Hoofdklasse Holland Series 2026 in de webshop.</p>
-        <a class="btn btn-red sm" href="${nav('Hoofdklasse Holland Series 2026').url}">Naar de collectie</a>
+      <div class="card panel navy"><div class="kick">Training en wedstrijd</div><h2 class="d-md">Honkbal- en softbalkleding</h2>
+        <p>Jerseys, honkbalbroeken en windbreakers. Van de training tot de eerste pitch.</p>
+        <a class="btn btn-red sm" href="${nav('Kleding').url}">Bekijk kleding</a>
         <div style="margin-top:auto;padding-top:24px;border-top:1px solid var(--navy-700);width:100%"><div class="kick">Voorverkoop</div><p style="color:#fff;margin-top:6px">Voorverkoop aanbieding ballen 2027. Bestel nu voor het nieuwe seizoen.</p><a class="link" style="color:#fff;margin-top:12px" href="${S.PAGE['Voorverkoop Aanbieding Ballen 2027']}">Bekijk de aanbieding ${ui('arrow')}</a></div></div>
     </div>`;
   }
@@ -170,7 +171,7 @@
         <p style="margin-top:8px">Handschoenen moet je passen. In de showroom van het ${c.name} vind je de complete collectie.</p>
         <span class="open-now${o.open ? ' yes' : ''}">${o.text}</span>
         <div class="addr"><a href="${S.SHOP.maps}" target="_blank" rel="noopener">${ui('pin')}${c.street}, ${c.city}</a><a href="tel:${c.phone.replace(/\s/g, '')}">${ui('phone')}${c.phone}</a><a href="mailto:${c.email}">${ui('mail')}${c.email}</a></div>
-        <div class="btns"><a class="btn btn-navy sm" href="${S.SHOP.maps}" target="_blank" rel="noopener">Route plannen</a><a class="btn btn-line sm" href="tel:${c.phone.replace(/\s/g, '')}">Bel ons</a></div></div>
+        <div class="btns"><a class="btn btn-navy sm" href="${S.SHOP.directions}" target="_blank" rel="noopener">Route plannen</a><a class="btn btn-line sm" href="tel:${c.phone.replace(/\s/g, '')}">Bel ons</a></div></div>
       <div class="card"><div class="kick">${ui('clock', 'ui')} Openingstijden</div><ul class="hours">${h}</ul></div>
       <div class="card"><div class="kick">Klantenservice</div><ul class="hours">${['Maten', 'Retour Zenden', 'Garantie', 'Welke Bal Koopt U?', 'Was Voorschrift', 'Levertijden'].map(t => `<li><a href="${S.PAGE[t]}">${t}</a><span class="ui" style="color:var(--g400)">${ui('arrow')}</span></li>`).join('')}</ul></div>
     </div>`;
@@ -193,7 +194,7 @@
     </div></footer>`;
   }
 
-  const ROUND_FIRST = ['Handschoenen', 'Knuppels', 'Ballen', 'Helmen', 'Catcher', 'Slaghandschoenen', 'Schoenen', 'Clubkleding'];
+  const ROUND_FIRST = ['Kleding', 'Clubkleding', 'Handschoenen', 'Knuppels', 'Ballen', 'Helmen', 'Catcher', 'Slaghandschoenen', 'Schoenen'];
   // Recently viewed: the product cards someone clicked, kept in this browser only (localStorage), newest first.
   const SEEN_KEY = 'ssk-seen';
   const seenGet = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
@@ -222,7 +223,7 @@
 
   // Round category photos in one row that scrolls sideways (from the Heritage concept).
   const rounds = skip => `<div class="rounds-w"><button class="rbtn" type="button" data-slide="-1" aria-label="Vorige categorieën" disabled>${ui('arrow')}</button>
-    <div class="rounds">${S.NAV.filter(n => n.slug !== skip).map((n, i) => [n, (ROUND_FIRST.indexOf(n.name) + 1 || 99) * 100 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]).map((n, i) => `<a class="round" href="${n.url}" style="--i:${i}"><i>${n.img ? `<img ${window.SSK_DEFER ? 'data-src' : 'loading="lazy" src'}="${n.img}" alt="" width="120" height="120">` : ic(n.icon)}</i><span>${n.name.replace('Hoofdklasse ', '').replace(' 2026', '')}</span></a>`).join('')}</div>
+    <div class="rounds">${S.NAV.filter(n => ![].concat(skip || []).includes(n.slug)).map((n, i) => [n, (ROUND_FIRST.indexOf(n.name) + 1 || 99) * 100 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]).map((n, i) => `<a class="round" href="${n.url}" style="--i:${i}"><i>${n.img ? `<img ${window.SSK_DEFER ? 'data-src' : 'loading="lazy" src'}="${n.img}" alt="" width="120" height="120">` : ic(n.icon)}</i><span>${n.name.replace('Hoofdklasse ', '').replace(' 2026', '')}</span></a>`).join('')}</div>
     <button class="rbtn" type="button" data-slide="1" aria-label="Volgende categorieën">${ui('arrow')}</button></div>`;
 
   // Footer after the Heritage concept: the showroom with its opening hours first, then the links.
@@ -233,11 +234,11 @@
     const pg = n => [n, S.PAGE[n]];
     return `<footer class="ftr ft2">
       <div class="room"><div class="wrap">
-        <div class="room-tx rv"><div class="kick">Showroom</div><h2 class="d-lg">Handschoenen moet je passen.</h2>
-          <p>In de showroom van het ${c.name} vind je de complete collectie. Kom langs, pas en vergelijk.</p>
+        <div class="room-tx rv"><div class="kick">Showroom</div><h2 class="d-lg">Bezoek onze honkbalwinkel.</h2>
+          <p>Bekijk en vergelijk kleding, handschoenen, knuppels en ander materiaal in onze winkel in Kwintsheul.</p>
           <span class="open-now${o.open ? ' yes' : ''}">${o.text}</span>
           <address><a href="${S.SHOP.maps}" target="_blank" rel="noopener">${ui('pin')}${c.street}, ${c.city}</a><a href="tel:${tel}">${ui('phone')}${c.phone}</a><a href="mailto:${c.email}">${ui('mail')}${c.email}</a></address>
-          <div class="btns"><a class="btn btn-navy" href="${S.SHOP.maps}" target="_blank" rel="noopener">Route plannen</a><a class="btn btn-line" href="tel:${tel}">Bel ons</a></div></div>
+          <div class="btns"><a class="btn btn-navy" href="${S.SHOP.directions}" target="_blank" rel="noopener">Route plannen</a><a class="btn btn-line" href="${S.SHOP.maps}" target="_blank" rel="noopener">Winkel op Google Maps</a></div></div>
         <table class="room-h rv" style="--i:1"><caption>Openingstijden</caption>${hrs}</table>
       </div></div>
       <div class="wrap">

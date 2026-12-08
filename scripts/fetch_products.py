@@ -9,6 +9,7 @@ A product's id is a hash of its shop path, the same one src/ui.js computes, so a
 
 Run: python3 scripts/fetch_products.py              missing products, changed prices, and the 400 oldest
      python3 scripts/fetch_products.py --all        everything again
+     python3 scripts/fetch_products.py --missing-sizes  refresh variant details where size options are absent
      python3 scripts/fetch_products.py --limit 20   stop after 20 (for a quick test)
 """
 import glob, gzip, html, io, json, os, re, sys, time, urllib.parse, urllib.request
@@ -166,18 +167,23 @@ def parse(page, url):
         d['desc'] = clean(blk[:end.start() if end else 20000])
     if not d.get('desc') and ld.get('description'):
         d['desc'] = '<p>' + html.escape(text(ld['description'])[:4000], quote=False) + '</p>'
-    # options the customer chooses in the shop (size, hand): radio buttons or a select
+    # CCV has a radio-based product layout and an earlier select-based layout.
+    blocks = re.split(r'<div class="(?:product__attribute product__attribute--|attribute__item attribute__item--)[^"]*"[^>]*>', page)[1:]
     opts = []
-    for blk in re.split(r'class="product__attribute product__attribute--', page)[1:]:
-        blk = blk[:blk.find('class="product__attribute product__attribute--') if 'class="product__attribute product__attribute--' in blk else 12000][:12000]
-        t = re.search(r'class="attribute__title">(.*?)</label>', blk, re.S)
-        vals = [text(v) for v in re.findall(r'<label class="button[^"]*" for="radio_\d+_\d+">(.*?)</label>', blk, re.S)]
-        vals += [text(v) for v in re.findall(r'<option value="\d+"[^>]*>(.*?)</option>', blk, re.S)]
-        vals = [v for v in dict.fromkeys(vals) if v and len(v) < 60]
-        if t and vals:
-            opts.append([text(t.group(1)).rstrip(' *:'), vals[:40]])
+    for block in blocks:
+        block = block[:12000]
+        label = re.search(r'<label(?: class="attribute__title")?[^>]*>(.*?)</label>', block, re.S)
+        if not label:
+            continue
+        values = re.findall(r'<label class="button[^"]*" for="radio_\d+_\d+">(.*?)</label>', block, re.S)
+        menus = re.findall(r'<select\b[^>]*name="product_attribute\[\d+\]"[^>]*>(.*?)</select>', block, re.S)
+        for menu in menus:
+            values += re.findall(r'<option value="\d+"[^>]*>(.*?)</option>', menu, re.S)
+        values = [v for v in dict.fromkeys(map(text, values)) if v and len(v) < 60]
+        if values:
+            opts.append([text(label.group(1)).rstrip(' *:'), values[:40]])
     if opts:
-        d['opts'] = opts[:4]
+        d['opts'] = opts[:6]
     # sibling products (other colours) the shop links from this page
     i = page.find('class="page__product__variation"')
     if i >= 0:
@@ -213,13 +219,18 @@ def main():
                 have[i] = json.load(open(f, encoding='utf-8'))
             except Exception:
                 pass
-    if '--all' in sys.argv:
+    if '--missing-sizes' in sys.argv:
+        categories = {'kleding', 'clubkleding', 'schoenen', 'helmen', 'slaghandschoenen', 'handschoenen', 'catcher'}
+        todo = [i for i in have if have[i].get('cat') in categories and not any(
+            re.match(r'^(?:maat|maten|sizes?|japanse maat)\b', label, re.I) for label, _ in have[i].get('opts', []))]
+    elif '--all' in sys.argv:
         todo = list(ids)
     else:
-        todo = [i for i in ids if i not in have]
-        todo += [i for i in ids if i in have and abs(have[i].get('lp', 0) - cat[ids[i]]['p']) > .005 and i not in todo]
-        old = sorted((i for i in ids if i in have and i not in todo), key=lambda i: have[i].get('ts', 0))
-        todo += old[:400]
+        todo = [i for i in ids if i not in have or not have[i].get('ts')]
+        if '--missing-only' not in sys.argv:
+            todo += [i for i in ids if i in have and abs(have[i].get('lp', 0) - cat[ids[i]]['p']) > .005 and i not in todo]
+            old = sorted((i for i in ids if i in have and i not in todo), key=lambda i: have[i].get('ts', 0))
+            todo += old[:400]
     if '--limit' in sys.argv:
         todo = todo[:int(sys.argv[sys.argv.index('--limit') + 1])]
     print('%d products in the catalogue, %d on file, fetching %d' % (len(ids), len(have), len(todo)))
