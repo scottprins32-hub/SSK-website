@@ -55,7 +55,8 @@ def preloads(cat):
     if not free and len(made) == 3:  # free-standing copies from scripts/hero_cutouts.py
         hero = [dict(p, t=p['c']) for p in made]
     urls, wide = [], set()  # wide: only needed where four products fit in a row, so a phone skips them
-    for k, p in enumerate(hero[:1] + ps[:2] + hero[1:] + ps[2:4]):
+    first = [dict(p, t=p['x']) if p.get('x') else p for p in ps[:4]]  # the cards show the free-standing photo
+    for k, p in enumerate(hero[:1] + first[:2] + hero[1:] + first[2:4]):
         u = '../' + p['t'] if p.get('t') else p.get('i')
         if u and u not in urls:
             urls.append(u)
@@ -113,7 +114,7 @@ def deals():
                 continue
             pick.append(p); fams.add(fam); subs.add(sub)
     return {'max': max(off(p) for p in c['products'] if p.get('w')), 'n': c['count'],
-            'items': [{'n': p['n'], 'u': p['u'], 'p': p['p'], 'w': p['w'], 'b': p.get('b', ''), 't': p['t'], 'a': p.get('a', 0), 'off': off(p)} for p in pick]}
+            'items': [{'n': p['n'], 'u': p['u'], 'p': p['p'], 'w': p['w'], 'b': p.get('b', ''), 't': p.get('x') or p['t'], 'a': 1 if p.get('x') else p.get('a', 0), 'off': off(p)} for p in pick]}
 
 
 def homepage_products():
@@ -130,7 +131,7 @@ def homepage_products():
 
     def card(p, icon):
         return dict(url=p['u'], name=p['n'], brand=p.get('b', ''), price=p['p'], was=p.get('w', 0),
-                    photo=p.get('t', ''), remote=p.get('i', ''), cut=p.get('a', 0), icon=icon)
+                    photo=p.get('x') or p.get('t', ''), remote=p.get('i', ''), cut=1 if p.get('x') else p.get('a', 0), icon=icon)
 
     out = {}
     for slug, (icon, picks) in groups.items():
