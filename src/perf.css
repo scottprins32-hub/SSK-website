@@ -12,7 +12,7 @@
 .logo i{font-family:var(--wide);font-weight:900;font-size:12px;letter-spacing:.02em;padding-left:9px;border-left:1px solid color-mix(in srgb,currentColor 35%,transparent);line-height:20px}
 
 /* ---------- hard edges ---------- */
-.btn,.rbtn,.totop,.open-now,.czw-frame,.ch-vis img,.tb-subs button,.pills button,.tb-n,.f-check .box,.hx-thumbs button,.bt,.hx-pick{border-radius:0}
+.btn,.rbtn,.totop,.open-now,.czw-frame,.ch-vis img,.pills button,.tb-n,.f-check .box,.hx-thumbs button,.bt,.hx-pick{border-radius:0}
 .hdr .theme,.hdr .theme button{border-radius:0}
 .btn-ghost:hover{background:#fff;color:#0A0A0A;border-color:#fff}
 /* primary button: a slanted panel sweeps in on hover */

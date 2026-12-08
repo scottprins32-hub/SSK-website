@@ -218,10 +218,7 @@ html[data-theme=donker] .ftr{background:#000;border-top:1px solid #1A1A1A}
 /* category pages */
 html[data-theme=donker] .tb{background:rgba(11,11,11,.86);border-bottom-color:#1F1F1F}
 html[data-theme=donker] .tb.stuck{background:rgba(11,11,11,.94);box-shadow:0 10px 30px -12px rgba(0,0,0,.9)}
-html[data-theme=donker] .tb-subs button,html[data-theme=donker] .tb-filter{background:#131313;border-color:#2E2E2E;color:#D6D6D6}
-html[data-theme=donker] .tb-subs button:hover{border-color:#fff;color:#fff}
-html[data-theme=donker] .tb-subs button[aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
-html[data-theme=donker] .tb-subs button[aria-pressed=true] small{color:#555}
+html[data-theme=donker] .tb-filter{background:#131313;border-color:#2E2E2E;color:#D6D6D6}
 html[data-theme=donker] .tb-count{color:#9A9A9A}
 html[data-theme=donker] .tb-sort select,html[data-theme=donker] #f-subs select{background-color:#131313;border-color:#2E2E2E;color:#EDEDED;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
 html[data-theme=donker] .tb-cols{background:#131313;border-color:#2E2E2E}
