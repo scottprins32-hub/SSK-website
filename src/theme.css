@@ -174,19 +174,19 @@ html[data-theme=donker] .drawer .dpanel{background:#111}
 html[data-theme=donker] .drawer .dpanel a.c{color:#fff;border-bottom-color:#222}
 html[data-theme=donker] .drawer .dpanel .logo{color:#fff!important}
 html[data-theme=donker] .drawer .dpanel header button{color:#fff}
-/* product cards: dark card, product on its own lit stage */
-html[data-theme=donker] .pc{background:radial-gradient(520px circle at var(--mx) var(--my),rgba(200,16,46,var(--sp,0)),transparent 55%),#131313;border-color:#242424}
-html[data-theme=donker] .pc:hover{border-color:#3A3A3A}
-html[data-theme=donker] .pc .ph{margin:6px 6px 0;border-radius:4px;border-bottom:0}
-html[data-theme=donker] .pc.cut .ph{margin:0;border-radius:0;background:radial-gradient(60% 54% at 50% 47%,rgba(255,255,255,.14),rgba(255,255,255,0) 74%)}
-html[data-theme=donker] .pc.cut .ph img:not(.b){filter:drop-shadow(0 0 .7px rgba(255,255,255,.55)) drop-shadow(0 16px 14px rgba(0,0,0,.65)) saturate(1.12) contrast(1.03)}
-html[data-theme=donker] .pc.cut .ph img.b{mix-blend-mode:normal;background:#F2F2F0!important;inset:6px 6px 0;width:calc(100% - 12px);height:calc(100% - 6px);border-radius:4px}
-html[data-theme=donker] .pc .name{color:#EDEDED}
-html[data-theme=donker] .pc .brand{color:#8E8E8E}
-html[data-theme=donker] .pc .price b{color:#fff}
-html[data-theme=donker] .pc .price.sale b{color:#FF4B5F}
-html[data-theme=donker] .pc .price s{color:#7A7A7A}
-html[data-theme=donker] .pc .ph:after{background:#fff;color:#000}
+/* product cards: dark card, product on its own lit stage, in every theme (cut-outs: scripts/card_cutouts.py) */
+html .pc{background:radial-gradient(520px circle at var(--mx) var(--my),rgba(200,16,46,var(--sp,0)),transparent 55%),#131313;border-color:#242424}
+html .pc:hover{border-color:#3A3A3A}
+html .pc .ph{margin:6px 6px 0;border-radius:4px;border-bottom:0}
+html .pc.cut .ph{margin:0;border-radius:0;background:radial-gradient(60% 54% at 50% 47%,rgba(255,255,255,.14),rgba(255,255,255,0) 74%)}
+html .pc.cut .ph img:not(.b){filter:drop-shadow(0 0 .7px rgba(255,255,255,.55)) drop-shadow(0 16px 14px rgba(0,0,0,.65)) saturate(1.12) contrast(1.03)}
+html .pc.cut .ph img.b{mix-blend-mode:normal;background:#F2F2F0!important;inset:6px 6px 0;width:calc(100% - 12px);height:calc(100% - 6px);border-radius:4px}
+html .pc .name{color:#EDEDED}
+html .pc .brand{color:#8E8E8E}
+html .pc .price b{color:#fff}
+html .pc .price.sale b{color:#FF4B5F}
+html .pc .price s{color:#7A7A7A}
+html .pc .ph:after{background:#fff;color:#000}
 html[data-theme=donker] .bt{border-color:#242424}
 html[data-theme=donker] .bt-go{background:#000}
 /* home sections */

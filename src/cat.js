@@ -11,6 +11,7 @@
   const eur = S.eur, PAGE = 24;
   // Each product's first photo is copied next to the site (assets/thumbs, see scripts/fetch_thumbs.py); the shop's own is the fallback.
   const src = p => p.t ? '../' + p.t : p.i;
+  const cardSrc = p => p.x ? '../' + p.x : src(p);  // free-standing card photo (scripts/card_cutouts.py)
   const NAV = S.NAV.find(n => n.slug === C.slug) || { name: C.name, icon: 'ball', sub: '' };
 
   window.SSK_DEFER = true;
@@ -229,9 +230,9 @@
   const grid = $('#pgrid');
   function card(p, i) {
     const tag = p.d || (p.w ? 'Sale' : '');
-    return `<a class="card pc pk${p.a ? ' cut' : ''}" href="${esc(S.plink(p.u))}" style="--i:${i % PAGE}">
+    return `<a class="card pc pk${p.a || p.x ? ' cut' : ''}" href="${esc(S.plink(p.u))}" style="--i:${i % PAGE}">
       <div class="ph">${tag ? `<span class="badge b-sale">${esc(tag)}</span>` : ''}
-        ${p.i ? `<img class="a" ${i < EAGER ? `src="${src(p)}" fetchpriority="high"` : `data-src="${src(p)}"`} alt="${esc(p.n)}" width="400" height="400" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="if(this.dataset.fb!=='1'&&this.src!=='${p.i}'){this.dataset.fb='1';this.src='${p.i}'}else this.remove()">` : U.ic(NAV.icon)}
+        ${p.i ? `<img class="a" ${i < EAGER ? `src="${cardSrc(p)}" fetchpriority="high"` : `data-src="${cardSrc(p)}"`} alt="${esc(p.n)}" width="400" height="400" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="if(this.dataset.fb!=='1'&&this.src!=='${p.i}'){this.dataset.fb='1';this.src='${p.i}'}else this.remove()">` : U.ic(NAV.icon)}
         ${p.j ? `<img class="b" data-wait data-src="${p.j}" alt="" aria-hidden="true">` : ''}</div>
       <div class="info"><span class="brand">${esc(p.b || ' ')}</span><span class="name">${esc(p.b && p.n.toLowerCase().startsWith(p.b.toLowerCase() + " ") ? p.n.slice(p.b.length + 1) : p.n)}</span>
       <span class="price${p.w ? ' sale' : ''}"><b>${eur(p.p)}</b>${p.w ? `<s>${eur(p.w)}</s>` : ''}</span></div></a>`;
