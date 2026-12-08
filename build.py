@@ -50,7 +50,10 @@ def preloads(cat):
     """Preload the hero photos and the first row of products, so the browser fetches them while it reads
     the page instead of after the script has drawn it."""
     ps = cat['products']
-    hero = hero_pick(cat)[0]
+    hero, free = hero_pick(cat)
+    made = [p for p in ps if p.get('c')]
+    if not free and len(made) == 3:  # free-standing copies from scripts/hero_cutouts.py
+        hero = [dict(p, t=p['c']) for p in made]
     urls, wide = [], set()  # wide: only needed where four products fit in a row, so a phone skips them
     for k, p in enumerate(hero[:1] + ps[:2] + hero[1:] + ps[2:4]):
         u = '../' + p['t'] if p.get('t') else p.get('i')
