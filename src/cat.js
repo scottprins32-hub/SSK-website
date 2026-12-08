@@ -161,21 +161,19 @@
   }
 
   /* ---------- toolbar + filter panel ---------- */
-  const subChips = $('#tb-subs'), fSubs = $('#f-subs'), fBrands = $('#f-brands');
+  // Subcategories are chosen in the hero and in the filter panel; the toolbar keeps count, sort and view.
+  const fSubs = $('#f-subs'), fBrands = $('#f-brands');
   if (clubCategory) {
     $('#f-subs-grp legend').textContent = 'Zoek je clubkleding';
-    subChips.setAttribute('aria-label', 'Club');
   }
   if (subs.length) {
-    subChips.innerHTML = `<button type="button" data-sub="-1">Alles <small class="mono">${C.count}</small></button>` + subs.map(s => `<button type="button" data-sub="${s.i}">${esc(s.name)} <small class="mono">${s.n}</small></button>`).join('');
     if (subs.length > 12) {
       const label = clubCategory ? 'Zoek je clubkleding' : 'Subcategorie';
       const all = clubCategory ? 'Alle clubs' : `Alle ${subs.length} subcategorieën`;
       const searchHint = clubCategory ? ' data-search-placeholder="Typ je clubnaam…"' : '';
       fSubs.innerHTML = `<select id="sub-select" aria-label="${label}"${searchHint}><option value="-1">${all}</option>${subs.map(s => `<option value="${s.i}">${esc(s.name)} (${s.n})</option>`).join('')}</select>`;
-      subChips.hidden = true;
     }
-  } else { subChips.hidden = true; $('#f-subs-grp').hidden = true; }
+  } else $('#f-subs-grp').hidden = true;
   if (brandsAll.length < 2) $('#f-brands-grp').hidden = true;
   if (!P.some(p => p.w)) $('.f-toggle').hidden = true;
   const pmin = $('#pmin'), pmax = $('#pmax');
