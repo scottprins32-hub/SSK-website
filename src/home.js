@@ -194,6 +194,30 @@
   rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 300, behavior: RM ? 'auto' : 'smooth' }); } });
   rail.addEventListener('dragstart', e => e.preventDefault());
 
+  /* ---------- showroom: what lies in the store, and the 360° walk on Google Maps ---------- */
+  {
+    const ST = window.SSK_STOCK || { cats: [] }, F = window.SSK_FEATURED || {}, o = U.openNow(), nl = n => n.toLocaleString('nl-NL');
+    $('#store-n').innerHTML = ST.cats.map(([slug, n]) => {
+      const c = S.NAV.find(x => x.slug === slug);
+      return c ? `<li><a href="${c.url}"><b class="mono">${nl(n)}</b><span>${U.esc(c.name)}</span></a></li>` : '';
+    }).join('');
+    $('#store-route').href = S.SHOP.directions;
+    const open = $('#store-open'); open.textContent = o.text; open.classList.toggle('yes', o.open);
+    // A wall of real products stands in for the walk until someone asks for it: Google Maps only loads on that click.
+    const wall = ['kleding', 'clubkleding', 'knuppels', 'slaghandschoenen', 'helmen', 'ballen'].map(k => (F[k] || [])[0]).filter(p => p && p.photo)
+      .map(p => `<i><img data-src="${U.esc(p.photo)}" alt="" width="200" height="200"></i>`).join('');
+    const embed = /^https:\/\/www\.google\.com\/maps\/embed\?/.test(S.STORE_TOUR || '');
+    const tour = $('#store-tour');
+    const face = `<span class="store-wall" aria-hidden="true">${wall}</span><span class="store-play"><b>360°</b><span>${embed ? 'Start de rondleiding' : 'Kijk rond op Google Maps'}</span><small>${embed ? 'Laadt Google Maps' : 'Opent in een nieuw venster'}</small></span>`;
+    if (embed) {
+      tour.innerHTML = `<button type="button" class="store-face">${face}</button>`;
+      $('.store-face', tour).addEventListener('click', () => {
+        tour.innerHTML = `<iframe src="${U.esc(S.STORE_TOUR)}" title="360°-rondleiding door de winkel van SSK Europe" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+        tour.classList.add('live');
+      });
+    } else tour.innerHTML = `<a class="store-face" href="${S.SHOP.maps}" target="_blank" rel="noopener">${face}</a>`;
+  }
+
   /* ---------- customiser: compact czStep viewer ---------- */
   const ST = S.CZ_STEPS;
   $('#czw-shots').innerHTML = ST.map((s, i) => `<img ${i ? 'data-wait ' : ''}data-src="${s.img}" alt="Customizer, stap ${i + 1}: ${s.t}" width="1600" height="1000" class="${i ? '' : 'on'}">`).join('') + `<span class="czw-try">Probeer het zelf ${arrow}</span>`;
