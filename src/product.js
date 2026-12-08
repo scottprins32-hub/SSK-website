@@ -104,9 +104,19 @@
     }
 
     /* ----- what it is, what it costs, how to get it ----- */
-    const av = d.av === 1 ? ['in', 'Op voorraad', 'Binnen 3–5 werkdagen in huis'] : d.av === 0 ? ['out', 'Nu niet op voorraad', 'Bekijk de levertijd in de webshop'] : ['', '', ''];
     const vars = (d.vars || []).filter(v => v[0] && v[2]);
     const customGlove = brand.toLowerCase() === 'ssk' && /^SSK Custom Gloves?$/i.test(d.n.trim());
+    // The made-to-order configurator SKU is not the same as ready-made SSK Pro Custom models.
+    const glove = customGlove || d.cat === 'handschoenen' || d.cat === 'slaghandschoenen';
+    const av = customGlove ? ['made', 'Op bestelling gemaakt', 'Ongeveer 2 maanden']
+      : d.av === 1 ? ['in', 'Op voorraad', 'Binnen 3–5 werkdagen in huis']
+        : d.av === 0 ? ['out', 'Nu niet op voorraad', 'Bekijk de levertijd in de webshop'] : ['', '', ''];
+    const delivery = customGlove ? `Levertijd: ${av[2].toLowerCase()}`
+      : glove && d.av !== 1 ? 'Bekijk de levertijd in de webshop' : 'Op voorraad binnen 3–5 werkdagen in huis';
+    if (glove) {
+      const banner = $('.topbar .wrap > span:first-child');
+      if (banner) banner.innerHTML = `${U.ui('truck')} ${esc(delivery)}`;
+    }
     const options = d.opts || [];
     const sizeOption = options.find(([label, values]) => /^(?:maat|maten|sizes?|japanse maat)\b/i.test(label) && values.length);
     const savedSizeKey = 'ssk-product-size:' + key;
@@ -125,7 +135,7 @@
         : `<div class="pd-opt"><h2>${esc(label)}</h2><ul class="pd-sizes">${values.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}
       <div class="pd-cta"><a class="btn btn-red" id="buy" href="${esc(shop(shopUrl))}"><span>Bestel in de webshop</span> ${arrow}</a>${customGlove ? `<a class="btn btn-line" href="${S.CUSTOMIZER_URL}">${U.ui('pen')}Ontwerp je eigen handschoen</a>` : ''}</div>
       <ul class="pd-usp">
-        <li>${U.ui('truck')}<span><b>Op voorraad binnen 3–5 werkdagen in huis</b><a href="${S.PAGE['Levertijden']}">Alle levertijden</a></span></li>
+        <li>${U.ui('truck')}<span><b>${esc(delivery)}</b><a href="${S.PAGE['Levertijden']}">Alle levertijden</a></span></li>
         <li>${U.ui('store')}<span><b>Passen in de showroom in Kwintsheul</b><span class="open-now${o.open ? ' yes' : ''}">${o.text}</span></span></li>
         <li>${U.ui('shield')}<span><b>Retourneren kan</b><a href="${S.PAGE['Retour Zenden']}">Zo werkt retour zenden</a></span></li>
       </ul>`;
