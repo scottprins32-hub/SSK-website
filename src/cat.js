@@ -121,7 +121,9 @@
     for (const p of list) { if (out.length === 3) break; if (!out.includes(p)) out.push(p); }
     return out;
   };
-  const cut3 = three(pool.filter(p => p.a)), free = cut3.length === 3, showcase = free ? cut3 : three(pool);
+  // Otherwise scripts/hero_cutouts.py has made three of them free-standing ("c"), so no white card shows.
+  const cut3 = three(pool.filter(p => p.a)), made = pool.filter(p => p.c), free = cut3.length === 3 || made.length === 3,
+    showcase = cut3.length === 3 ? cut3 : made.length === 3 ? made : three(pool);
   const hero = $('#ch-vis');
   const clubAliases = {
     blokes: ['the-blokes'], cheetahs: ['cheatahs'], 'domstad-dodgers': ['dodgers'],
@@ -156,7 +158,7 @@
     hero.setAttribute('aria-hidden', club ? 'false' : 'true');
     hero.innerHTML = club
       ? `<h2>Kleding van ${esc(club.name)}</h2>${items.length ? `<div class="club-picks">${items.map(([label, p]) => `<a href="${esc(S.plink(p.u))}"><img src="${esc(src(p))}" alt="" width="140" height="140"><small>${label}</small><b>${esc(p.n)}</b></a>`).join('')}</div>` : '<p>Bekijk de beschikbare artikelen hieronder.</p>'}`
-      : showcase.map((p, i) => `<img src="${esc(src(p))}" alt="" class="f${i}" width="400" height="400" ${i ? '' : 'fetchpriority="high"'} onerror="this.remove()">`).join('');
+      : showcase.map((p, i) => `<img src="${esc(p.c && cut3.length < 3 ? '../' + p.c : src(p))}" alt="" class="f${i}" width="400" height="400" ${i ? '' : 'fetchpriority="high"'} onerror="this.remove()">`).join('');
     $('.ch').classList.toggle('novis', !club && !showcase.length);
   }
 
