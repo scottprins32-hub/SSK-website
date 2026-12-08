@@ -1,9 +1,9 @@
 name: Catalogue
 # Refreshes the products, prices, photos and product pages from the live shop,
-# rebuilds the pages and commits the result. Runs every Monday morning and on demand.
+# rebuilds the pages and commits the result. Runs every night and on demand.
 on:
   schedule:
-    - cron: '17 4 * * 1'
+    - cron: '17 2 * * *'
   workflow_dispatch:
 permissions:
   contents: write
