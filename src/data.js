@@ -6,7 +6,7 @@
   // The 360° walk through the showroom on Google Maps. Paste the src of Google's embed code here
   // (Google Maps, open the shop's 360° photo, Delen, Kaart insluiten); the homepage then shows the walk itself.
   // Left empty, the homepage links to the shop on Google Maps instead.
-  const STORE_TOUR = '';
+  const STORE_TOUR = 'https://www.google.com/maps/embed?pb=!4v1796763198707!6m8!1m7!1sCAoSHENJQUJJaEFGbmhmMFIwcHVLYmNocHlPVjJsUHg.!2m2!1d52.01632650354554!2d4.256607270830883!3f60!4f0!5f0.4000000000000002';  // OMNI VR, July 2026, facing the shoe wall
   // Screenshot of the customiser for the hero and walkthrough (assets/customizer/, captured from the live customiser).
   const CUSTOMIZER_IMG = '/*ASSETS*/assets/customizer/step-4.webp';
   const CZ_DIR = '/*ASSETS*/assets/customizer/';
