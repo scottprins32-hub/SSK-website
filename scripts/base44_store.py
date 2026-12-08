@@ -5,7 +5,7 @@ The Base44 copy has its own homepage (its own menu, configurators and webshop li
 replace that page: it adds the block to it, from the same sources as the GitHub site (src/home.css, src/home.js,
 src/v2-homepage.html, src/data.js) and the counts of the last build (index.html, so run  python3 build.py  first).
 
-Usage: download the app's current public/ssk-site-manifest.json and the page files it names into a folder W
+Usage: download the app's current public/index.html, public/ssk-site-manifest.json and the page files it names into W
 (base44 sandbox read), run  python3 scripts/base44_store.py W OUT,  write OUT's files back into public/
 (base44 sandbox write), save a checkpoint and publish from Base44. Pages that already have the change are left alone.
 """
@@ -26,6 +26,7 @@ STOCK = re.search(r'window\.SSK_STOCK=(\{.*?\});', built).group(1)
 STAT = re.search(r'<div><b data-n="\d+">[\d.]+</b><span>Artikelen in winkel en webshop</span></div>', built).group(0)
 
 man = json.load(open(os.path.join(W, 'ssk-site-manifest.json'), encoding='utf-8'))
+old_routes = dict(man['routes'])
 os.makedirs(os.path.join(OUT, 'pages'), exist_ok=True)
 
 
@@ -93,5 +94,12 @@ for route in man['routes']:
     sub(DARK_AFTER, DARK_AFTER + '\n' + FACET_DARK)
     save(route, d)
 
+# The shell (index.html) carries two copies of the routes (early loader, page loader); point them at the new files.
+shell = open(os.path.join(W, 'index.html'), encoding='utf-8').read()
+for route, rel in old_routes.items():
+    if man['routes'][route] != rel:
+        assert shell.count('"%s"' % rel) == 2, (route, shell.count('"%s"' % rel))  # the early loader and the page loader
+        shell = shell.replace('"%s"' % rel, '"%s"' % man['routes'][route])
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(shell)
 with open(os.path.join(OUT, 'ssk-site-manifest.json'), 'w', encoding='utf-8') as f:
     f.write(json.dumps(man, indent=2, ensure_ascii=False) + '\n')
