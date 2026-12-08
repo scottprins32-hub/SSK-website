@@ -19,17 +19,39 @@
   document.documentElement.classList.add('js');
 
   /* ---------- data ---------- */
-  const P = C.products.map((p, k) => ({ ...p, k, s: p.s || [], key: norm(p.b + ' ' + p.n), off: p.w ? Math.round((1 - p.p / p.w) * 100) : 0 }));
+  const gloves = C.slug === 'handschoenen';
+  const seriesNames = {
+    SSK: ['ProEdge', 'Pro Edge', 'Pro Custom', 'Advanced', 'Z9', 'Z7', 'Z5', 'Win-Dream', "Hero's Story", 'EBC20', 'EBC10'],
+    Rawlings: ['Heart of the Hide', 'Pro Preferred', 'Pro Elite', 'Player Preferred', 'Gold Glove Elite', 'Liberty Advanced', 'Liberty Advance', 'NXT', 'REV1X', 'Encore', 'Sandlot', 'R9', 'Shut Out', 'Sure Catch', 'Players Series', 'RSB'],
+    Wilson: ['A2K', 'A2000', 'A1000', 'A950', 'A900', 'A700', 'A550', 'A500', 'A450', 'A440', 'A360', 'A200'],
+    Easton: ['Professional Collection', 'Tournament Elite', 'Flagship', 'Future Elite', 'Ghost', 'Z-Flex', 'Blackstone', 'Fundamental'],
+    'Louisville Slugger': ['LXT', 'Xeno'],
+  };
+  const seriesByBrand = Object.fromEntries(Object.entries(seriesNames).map(([brand, names]) =>
+    [brand, names.map(name => [({ 'Pro Edge': 'ProEdge', 'Liberty Advance': 'Liberty Advanced' }[name] || name), new RegExp('\\b' + name + '\\b', 'i')])]));
+  const facetOrder = (a, b) => a.localeCompare(b, 'nl', { numeric: true });
+  const P = C.products.map((p, k) => {
+    const length = gloves ? p.n.match(/\b(\d{1,2}(?:[.,]\d+)?)\s*(?:["”″]|['’]{2}|inch\b)/i)?.[1] : '';
+    const series = gloves ? seriesByBrand[p.b]?.find(([, pattern]) => pattern.test(p.n))?.[0] : '';
+    return { ...p, k, s: p.s || [], series: series || '',
+      sizes: length ? [String(Number(length.replace(',', '.'))) + '″'] : p.sizes || [],
+      key: norm((p.b || '') + ' ' + p.n), off: p.w ? Math.round((1 - p.p / p.w) * 100) : 0 };
+  });
+  const options = {
+    maat: [...new Set(P.flatMap(p => p.sizes))].sort(facetOrder),
+    serie: [...new Set(P.map(p => p.series).filter(Boolean))].sort(facetOrder)
+  };
   const subs = C.subs.map((s, i) => ({ ...s, i, slug: slug(s.name) }));
   const prices = P.map(p => p.p).filter(Boolean);
   const PMIN = Math.floor(Math.min(...prices, 0)), PMAX = Math.ceil(Math.max(...prices, 1));
   const brandsAll = [...new Set(P.map(p => p.b).filter(Boolean))];
 
   /* ---------- state, kept in the address so a filtered view can be shared ---------- */
-  const st = { sub: -1, brands: new Set(), min: PMIN, max: PMAX, sale: false, q: '', sort: '', n: PAGE };
+  const st = { sub: -1, maat: '', serie: '', brands: new Set(), min: PMIN, max: PMAX, sale: false, q: '', sort: '', n: PAGE };
   function readURL() {
     const u = new URLSearchParams(location.search);
     const s = subs.find(x => x.slug === u.get('sub')); st.sub = s ? s.i : -1;
+    for (const [k, values] of Object.entries(options)) st[k] = values.includes(u.get(k)) ? u.get(k) : '';
     st.brands = new Set((u.get('merk') || '').split(',').filter(b => brandsAll.includes(b)));
     st.min = Math.max(PMIN, +u.get('min') || PMIN); st.max = Math.min(PMAX, +u.get('max') || PMAX);
     st.sale = u.get('sale') === '1'; st.q = u.get('q') || ''; st.sort = u.get('sort') || ''; st.n = PAGE;
@@ -37,6 +59,7 @@
   function writeURL() {
     const u = new URLSearchParams();
     if (st.sub >= 0) u.set('sub', subs[st.sub].slug);
+    for (const k of Object.keys(options)) if (st[k]) u.set(k, st[k]);
     if (st.brands.size) u.set('merk', [...st.brands].join(','));
     if (st.min > PMIN) u.set('min', st.min);
     if (st.max < PMAX) u.set('max', st.max);
@@ -49,6 +72,8 @@
 
   /* ---------- filtering ---------- */
   const match = (p, skip) => (skip === 'sub' || st.sub < 0 || p.s.includes(st.sub))
+    && (skip === 'maat' || !st.maat || p.sizes.includes(st.maat))
+    && (skip === 'serie' || !st.serie || p.series === st.serie)
     && (skip === 'brand' || !st.brands.size || st.brands.has(p.b))
     && (skip === 'price' || (p.p >= st.min && p.p <= st.max))
     && (skip === 'sale' || !st.sale || p.w)
@@ -79,7 +104,7 @@
   $('#ch-brands').textContent = topBrands.length ? topBrands.join(' · ') : '';
   if (subs.length > 10) {
     $('#ch-subs').innerHTML = `<label class="ch-pick"><span>Kies je vereniging</span><select id="club-pick" aria-label="Kies je vereniging"><option value="-1">Alle ${subs.length} verenigingen</option>${subs.map(s => `<option value="${s.i}">${esc(s.name)} (${s.n})</option>`).join('')}</select></label>`;
-    $('#club-pick').addEventListener('change', e => { st.sub = +e.target.value; render(); $('#tb').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+    $('#club-pick').addEventListener('change', e => { st.sub = +e.target.value; render(); });
   } else $('#ch-subs').innerHTML = subs.length ? subs.map(s => `<button type="button" data-sub="${s.i}"><span>${esc(s.name)}</span><small class="mono">${s.n}</small></button>`).join('') : '';
   // Three products float in the hero: the biggest discounts on sale pages, otherwise the first in the catalogue,
   // from three different subcategories where possible. When the category has three cut-out photos they stand
@@ -92,9 +117,43 @@
     return out;
   };
   const cut3 = three(pool.filter(p => p.a)), free = cut3.length === 3, showcase = free ? cut3 : three(pool);
-  $('#ch-vis').classList.toggle('cut', free);
-  $('#ch-vis').innerHTML = showcase.map((p, i) => `<img src="${src(p)}" alt="" class="f${i}" width="400" height="400" ${i ? '' : 'fetchpriority="high"'} onerror="this.remove()">`).join('');
-  if (!showcase.length) $('.ch').classList.add('novis');
+  const hero = $('#ch-vis'), clubCategory = C.slug === 'clubkleding';
+  const clubAliases = {
+    blokes: ['the-blokes'], cheetahs: ['cheatahs'], 'domstad-dodgers': ['dodgers'],
+    'flying-petrels': ['petrels'], 'h-c-a-w': ['hcaw'], 'hellevoet-athletics': ['athletics', 'hellevoetsluis-athletics'],
+    'the-islanders': ['islanders'], 'red-stars-vitesse': ['red-stars'], 'ridderkerk-rowdies': ['rowdies'], 'sittard-condors': ['condors'],
+    'uden-red-sox': ['red-sox'], 'terrasvogels-hb': ['terrasvogels'], 'wizards-of-boz': ['wizzards-of-boz'],
+  };
+  const sharedPrefixes = new Set(subs.map(s => s.slug.split('-')[0])
+    .filter((name, i, all) => all.indexOf(name) !== i));
+  function brandedForClub(p, club) {
+    const prefix = club.slug.split('-')[0];
+    const aliases = [club.slug, ...(clubAliases[club.slug] || [])];
+    if (prefix.length > 2 && !sharedPrefixes.has(prefix)) aliases.push(prefix);
+    const title = slug(p.n);
+    return aliases.some(name => title.startsWith(name + '-'));
+  }
+  const clubKeyItems = [
+    ['Jersey', p => /\bjersey\b/i.test(p.n) && !/\b(?:practice|training|bp)\b/i.test(p.n)],
+    ['Jas', p => /\b(?:jas|jack|jacket|windbreaker|softshell)\b/i.test(p.n)],
+    ['Trainingsshirt', p => /\b(?:dry gear|trainings(?:shirt|jersey)|practice jersey|t-shirt|tee)\b/i.test(p.n), p => /\bbp jersey\b/i.test(p.n)]
+  ];
+  let drawnClub;
+  function showHero() {
+    const club = clubCategory && subs[st.sub];
+    const current = club?.slug || '';
+    if (current === drawnClub) return;
+    drawnClub = current;
+    const pool = club ? P.filter(p => p.s.includes(club.i) && (p.i || p.t) && brandedForClub(p, club)) : [];
+    const items = club ? clubKeyItems.map(([label, matches, alternate]) => [label, pool.find(matches) || (alternate && pool.find(alternate))]).filter(([, p]) => p) : [];
+    hero.classList.toggle('cut', !club && free);
+    hero.classList.toggle('club-items', !!club);
+    hero.setAttribute('aria-hidden', club ? 'false' : 'true');
+    hero.innerHTML = club
+      ? `<h2>Kleding van ${esc(club.name)}</h2>${items.length ? `<div class="club-picks">${items.map(([label, p]) => `<a href="${esc(S.plink(p.u))}"><img src="${esc(src(p))}" alt="" width="140" height="140"><small>${label}</small><b>${esc(p.n)}</b></a>`).join('')}</div>` : '<p>Bekijk de beschikbare artikelen hieronder.</p>'}`
+      : showcase.map((p, i) => `<img src="${esc(src(p))}" alt="" class="f${i}" width="400" height="400" ${i ? '' : 'fetchpriority="high"'} onerror="this.remove()">`).join('');
+    $('.ch').classList.toggle('novis', !club && !showcase.length);
+  }
 
   /* ---------- toolbar + filter panel ---------- */
   const subChips = $('#tb-subs'), fSubs = $('#f-subs'), fBrands = $('#f-brands');
@@ -112,7 +171,27 @@
   if (PMAX - PMIN < 2) $('#range').closest('.f-grp').hidden = true;
   if (NAV.name === 'Handschoenen' || NAV.name === 'Catcher') $('#f-extra').innerHTML = `<a class="f-cz" href="${S.CUSTOMIZER_URL}"><img data-src="${S.COLOURWAYS[0].img.replace('.webp', '-s.webp')}" alt="" width="52" height="52"><span><small>Glove Customizer</small><b>Liever je eigen handschoen?</b></span>${U.ui('arrow')}</a>`;
 
+  const extraFacets = $('#product-facets');
+  extraFacets.innerHTML = Object.entries(options).filter(([, values]) => values.length > 1)
+    .map(([k]) => `<label class="product-facet"><span>${k === 'maat' ? 'Maat' : 'Serie'}</span><select data-facet="${k}"></select></label>`).join('');
+  extraFacets.addEventListener('change', e => {
+    st[e.target.dataset.facet] = e.target.value;
+    render();
+  });
+
   function facets() {
+    $$('[data-facet]', extraFacets).forEach(select => {
+      const k = select.dataset.facet;
+      const available = P.filter(p => match(p, k));
+      const counts = new Map();
+      for (const p of available) {
+        for (const v of (k === 'maat' ? p.sizes : [p.series])) counts.set(v, (counts.get(v) || 0) + 1);
+      }
+      select.innerHTML = `<option value="">${k === 'maat' ? 'Alle maten' : 'Alle series'}</option>` + options[k]
+        .filter(v => counts.has(v) || v === st[k])
+        .map(v => `<option value="${esc(v)}">${esc(v)} (${counts.get(v) || 0})</option>`).join('');
+      select.value = st[k];
+    });
     // Brand counts follow every other filter, so a number always tells what you will get.
     const base = P.filter(p => match(p, 'brand'));
     const cnt = {}; base.forEach(p => { if (p.b) cnt[p.b] = (cnt[p.b] || 0) + 1; });
@@ -162,7 +241,7 @@
     $('#more-fill').style.transform = `scaleX(${list.length ? shown.length / list.length : 0})`;
     $('#count').textContent = list.length + (list.length === 1 ? ' product' : ' producten');
     $('#apply').textContent = `Toon ${list.length} ${list.length === 1 ? 'product' : 'producten'}`;
-    pills(); facets(); writeURL();
+    showHero(); pills(); facets(); writeURL();
   }
   function appendMore() {
     const from = st.n; st.n += PAGE;
@@ -184,16 +263,18 @@
     st.brands.forEach(b => out.push(['brand:' + b, b]));
     if (st.min > PMIN || st.max < PMAX) out.push(['price', eur(st.min).replace(',00', '') + ' – ' + eur(st.max).replace(',00', '')]);
     if (st.sale) out.push(['sale', 'Aanbiedingen']);
+    if (st.maat) out.push(['maat', st.maat]);
+    if (st.serie) out.push(['serie', st.serie]);
     if (st.q) out.push(['q', '“' + st.q + '”']);
     $('#pills').innerHTML = out.map(([k, t]) => `<button type="button" data-pill="${esc(k)}">${esc(t)}<span aria-hidden="true">×</span><span class="sr"> verwijderen</span></button>`).join('') + (out.length > 1 ? '<button type="button" class="all" data-pill="all">Wis alles</button>' : '');
     const n = out.length; $('#filter-n').hidden = !n; $('#filter-n').textContent = n;
   }
-  function clearAll() { st.sub = -1; st.brands.clear(); st.min = PMIN; st.max = PMAX; st.sale = false; st.q = ''; render(); }
+  function clearAll() { st.sub = -1; st.maat = ''; st.serie = ''; st.brands.clear(); st.min = PMIN; st.max = PMAX; st.sale = false; st.q = ''; render(); }
   $('#pills').addEventListener('click', e => {
     const k = e.target.closest('[data-pill]')?.dataset.pill; if (!k) return;
     if (k === 'all') return clearAll();
     if (k === 'sub') st.sub = -1; else if (k === 'price') { st.min = PMIN; st.max = PMAX; } else if (k === 'sale') st.sale = false;
-    else if (k === 'q') st.q = ''; else if (k.startsWith('brand:')) st.brands.delete(k.slice(6));
+    else if (['q', 'maat', 'serie'].includes(k)) st[k] = ''; else if (k.startsWith('brand:')) st.brands.delete(k.slice(6));
     render();
   });
   $('#clear').addEventListener('click', clearAll); $('#empty-clear').addEventListener('click', clearAll);

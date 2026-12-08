@@ -113,16 +113,70 @@ def deals():
             'items': [{'n': p['n'], 'u': p['u'], 'p': p['p'], 'w': p['w'], 'b': p.get('b', ''), 't': p['t'], 'a': p.get('a', 0), 'off': off(p)} for p in pick]}
 
 
+def homepage_products():
+    outlet = {p['u'] for p in count('outlet')['products']}
+    excluded = {p['u'] for slug in ('outlet', 'new-arrivals') for p in count(slug)['products']}
+    groups = {
+        'kleding': ('shirt', ('Ace Pinstripe Jersey White/Navy', 'BP10B -', 'JA-COM -', 'Short Sleeve Warm-Up Jacket Black')),
+        'clubkleding': ('shirt', ('ABF Jersey', 'Adegeest Windbreaker', 'Alcmaria Victrix Jersey', 'All In Jersey')),
+        'knuppels': ('bat', ('The Goods 26 BBCOR', 'Ghost OG 2027 -8', 'MF150 Professional Edge')),
+        'ballen': ('ball', ('GDN100', 'GDN200', 'A9117', 'Spinner Training Ball')),
+        'slaghandschoenen': ('bglove', ()),
+        'helmen': ('helmet', ()),
+    }
+
+    def card(p, icon):
+        return dict(url=p['u'], name=p['n'], brand=p.get('b', ''), price=p['p'], was=p.get('w', 0),
+                    photo=p.get('t', ''), remote=p.get('i', ''), cut=p.get('a', 0), icon=icon)
+
+    out = {}
+    for slug, (icon, picks) in groups.items():
+        pool = [p for p in count(slug)['products'] if p['u'] not in excluded and p.get('t')]
+        chosen = []
+        for term in picks:
+            match = next((p for p in pool if term.lower() in p['n'].lower() and p not in chosen), None)
+            if match:
+                chosen.append(match)
+        chosen.extend(p for p in pool if p not in chosen)
+        out[slug] = [card(p, icon) for p in chosen[:4]]
+    arrivals = count('new-arrivals')['products']
+    arrival_categories = [('kleding', 'shirt'), ('knuppels', 'bat'), ('handschoenen', 'glove'),
+                          ('tassen', 'bag'), ('ballen', 'ball'), ('schoenen', 'shoe'),
+                          ('helmen', 'helmet'), ('slaghandschoenen', 'bglove')]
+    by_category = [(icon, {p['u'] for p in count(slug)['products']}) for slug, icon in arrival_categories]
+    used, cards = set(), []
+    for icon, urls in by_category:
+        p = next((p for p in arrivals if p['u'] in urls and p['u'] not in outlet and p['u'] not in used and p.get('t')), None)
+        if p:
+            cards.append(card(p, icon))
+            used.add(p['u'])
+    out['nieuw'] = cards
+    return out
+
+
 js = js.replace('Tot 50% korting', 'Tot %d%% korting' % deals()['max'])  # menu, mega menu and search use the real highest outlet discount
 hero_ids = re.findall(r"'(\d{8,12})', '#", _rd('home.js'))  # the hero products, in order (see HERO in src/home.js)
 hero_pre = '<link rel="preload" as="image" href="assets/hero/%s.webp" fetchpriority="high">\n' % hero_ids[0]
 # The small photos of the hero picker go into the page as data, so the first screen needs six requests fewer.
 hero_th = {i: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(here, 'assets', 'hero', i + '-s.webp'), 'rb').read()).decode() for i in hero_ids}
-home = rd('v2-homepage.html').replace('<meta name="theme-color"', '<!--EARLY-->' + hero_pre + '<!--/EARLY-->\n<meta name="theme-color"', 1).replace('/*HOME_JS*/', 'window.SSK_HEROTH=' + json.dumps(hero_th, separators=(',', ':')) + ';\nwindow.SSK_POS=' + json.dumps(positions(), separators=(',', ':')) + ';\nwindow.SSK_DEALS=' + json.dumps(deals(), ensure_ascii=False, separators=(',', ':')) + ';\n/*HOME_JS*/', 1).replace('{{N_GLOVES}}', str(count('handschoenen')['count'])).replace('{{N_BATS}}', str(count('knuppels')['count'])).replace('{{N_CLUBS}}', str(len(count('clubkleding')['subs'])))
+home = rd('v2-homepage.html').replace('<meta name="theme-color"', '<!--EARLY-->' + hero_pre + '<!--/EARLY-->\n<meta name="theme-color"', 1).replace('/*HOME_JS*/', 'window.SSK_HEROTH=' + json.dumps(hero_th, separators=(',', ':')) + ';\nwindow.SSK_POS=' + json.dumps(positions(), separators=(',', ':')) + ';\nwindow.SSK_DEALS=' + json.dumps(deals(), ensure_ascii=False, separators=(',', ':')) + ';\nwindow.SSK_FEATURED=' + json.dumps(homepage_products(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n/*HOME_JS*/', 1).replace('{{N_GLOVES}}', str(count('handschoenen')['count'])).replace('{{N_BATS}}', str(count('knuppels')['count'])).replace('{{N_CLUBS}}', str(len(count('clubkleding')['subs'])))
 write(os.path.join(here, 'index.html'), page(home, '', perf=True))
+
+def add_product_sizes(cat):
+    from fetch_products import key_of, pid
+    for p in cat['products']:
+        detail = os.path.join(here, 'product', 'd', pid(key_of(p['u'])) + '.json')
+        if os.path.isfile(detail):
+            with open(detail, encoding='utf-8') as file:
+                sizes = next((values for label, values in json.load(file).get('opts', [])
+                              if re.match(r'^(?:maat|maten|sizes?|japanse maat)\b', label, re.I)), [])
+            if sizes:
+                p['sizes'] = sizes
+
 
 for f in sorted(glob.glob(os.path.join(src, 'catalog', '*.json'))):
     cat = json.load(open(f, encoding='utf-8'))
+    add_product_sizes(cat)
     data = json.dumps(cat, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     text = cat_tpl.replace('{{CAT_NAME}}', H.escape(cat['name'])).replace('{{CAT_COUNT}}', str(cat['count'])).replace('{{PRELOAD}}', preloads(cat))
     write(os.path.join(here, cat['slug'], 'index.html'),

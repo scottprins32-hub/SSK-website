@@ -189,3 +189,18 @@ body.lock{overflow:hidden}
 .ch-pick select{height:54px;padding:0 44px 0 16px;border-radius:var(--r1);border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;color:#fff;font:800 20px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:border-color .2s var(--ease)}
 .ch-pick select:hover,.ch-pick select:focus-visible{border-color:#fff;outline:none}
 .ch-pick option{color:#111;background:#fff;font:500 15px var(--body);text-transform:none}
+
+.product-facet{display:grid;gap:7px;margin:0 0 16px}
+.product-facet span{font:700 15px/1 var(--display);text-transform:uppercase;letter-spacing:.07em;color:var(--navy-900)}
+.product-facet select{width:100%;padding:10px;border:1px solid var(--g300);background:var(--g50);color:var(--navy-900);font:inherit}
+.ch .ch-vis.club-items{height:auto;min-width:0;order:0}
+.ch .club-items:before{display:none}
+.club-items h2{font:700 20px/1.1 var(--display);margin-bottom:12px;color:inherit}
+.club-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr));gap:8px}
+.club-picks a{display:grid;align-content:start;gap:5px;padding:8px;background:var(--g50);border:1px solid var(--g200);color:var(--navy-900)}
+.club-picks a:hover,.club-picks a:focus-visible{border-color:var(--red-600)}
+.ch-vis .club-picks img{position:static;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;padding:0;box-shadow:none;border-radius:0;animation:none;scale:none;translate:none}
+.club-picks small{font:700 12px/1.1 var(--display);text-transform:uppercase;letter-spacing:.05em}
+.club-picks b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+html[data-theme=donker] .product-facet span,html[data-theme=donker] .club-picks a{color:#fff}
+html[data-theme=donker] .product-facet select,html[data-theme=donker] .club-picks a{color:#fff;background:#151515;border-color:#404040}

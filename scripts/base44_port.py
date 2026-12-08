@@ -68,7 +68,9 @@ PICT_IF = r'    if \(Object\.hasOwn\(CATEGORY_PICTOGRAMS, name\)\) \{\n.*?\n    
 
 # Cut-out photos stand free; the category page returns to the same place after Back (see README, "Product photos").
 cat_js = rd(REPO + '/src/cat.js')
-HERO_JS = cat_js[cat_js.index('  // Three products float in the hero:'):cat_js.index("  if (!showcase.length) $('.ch').classList.add('novis');")]
+HERO_JS = cat_js[cat_js.index('  // Three products float in the hero:'):cat_js.index("  const hero = $('#ch-vis')")] + r"""  $('#ch-vis').classList.toggle('cut', free);
+  $('#ch-vis').innerHTML = showcase.map((p, i) => `<img src="${src(p)}" alt="" class="f${i}" width="400" height="400" ${i ? '' : 'fetchpriority="high"'} onerror="this.remove()">`).join('');
+"""
 BACK_JS = cat_js[cat_js.index('  // Coming back from a product (Back button)'):cat_js.index("  /* ---------- motion ---------- */")]
 assert "addEventListener('pagehide'" in BACK_JS and BACK_JS.count('render(true);') == 1
 CUT_CSS = '\n'.join(l for f in ('theme.css', 'perf.css') for l in rd(REPO + '/src/' + f).split('\n') if '.cut' in l)
@@ -180,10 +182,17 @@ def patch(h, route):
             sub(pat, rep, 1, flags)
     sub(r'(?:  // Category and service icons[^\n]*\n(?:  //[^\n]*\n)*)+(?=  const I = \{)', '')   # the comment an earlier port put above the icons
     pict, pict_if = re.search(PICT_MAP, h, re.S), re.search(PICT_IF, h, re.S)
-    sub(r'  const I = \{\n.*?\n  \};\n  function icon\(name, cls\) \{\n.*?\n  \}\n', ICONS, 1, re.S)
+    icons = ICONS
+    if pict and pict_if:
+        icons = re.sub(PICT_MAP, '', icons, flags=re.S)
+        icons = re.sub(PICT_IF, '', icons, flags=re.S)
+    sub(r'  const I = \{\n.*?\n  \};\n  function icon\(name, cls\) \{\n.*?\n  \}\n', icons, 1, re.S)
     if pict and pict_if:                                     # the app's own pictograms: back into the new icon()
         sub(r'  function icon\(name, cls\) \{\n', pict.group(0) + '  function icon(name, cls) {\n' + pict_if.group(0), 1)
-    sub(r"\['Kleding', 'shirt'", "['Kleding', 'hoodie'")
+    if pict and re.search(r"\bapparel\b", pict.group(0)):
+        sub(r"\['Kleding', '(?:shirt|hoodie)'", "['Kleding', 'apparel'")
+    else:
+        sub(r"\['Kleding', 'shirt'", "['Kleding', 'hoodie'")
     sub(r'\n;\(function \(\) \{\n  // Product links open the product page on this site\..*?\n\}\)\(\);\n', '', flags=re.S)
     sub(r'/\*ssk-nav\*/.*?/\*end ssk-nav\*/\n', '', flags=re.S)
     sub(r'icon, eur, img \};\n\}\)\(\);\n', 'icon, eur, img };\n})();\n' + LINK_SHIM + '/*ssk-nav*/;window.SSK_PDATA = window.SSK_PDATA || ' + json.dumps(PDATA) + ';\n' + WARM_JS.strip() + '\n' + NAV_JS.strip() + '/*end ssk-nav*/\n', 1)

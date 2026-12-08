@@ -178,8 +178,6 @@ html[data-theme=donker] .sec-h:after{background:#fff}
 
 /* ---------- Holland Series: the year, large and outlined, drifts in on hover ---------- */
 .split .panel.navy{position:relative;overflow:hidden;isolation:isolate}
-.split .panel.navy:before{content:'2026';position:absolute;right:-10px;top:48%;transform:translateY(-50%);z-index:-1;font:900 clamp(70px,9.5vw,136px)/1 var(--wide);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);transition:-webkit-text-stroke-color .4s var(--ease),transform .7s var(--snap)}
-.split .panel.navy:hover:before{-webkit-text-stroke-color:rgba(200,16,46,.85);transform:translateY(-50%) translateX(-14px) skewX(var(--slant))}
 
 /* ---------- tighter: one clear signal per interaction, more room for content ---------- */
 .hdr{transition:transform .35s var(--ease),box-shadow .25s var(--ease),background-color .25s var(--ease)}
