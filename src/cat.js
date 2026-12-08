@@ -19,6 +19,7 @@
   document.documentElement.classList.add('js');
 
   /* ---------- data ---------- */
+  const clubCategory = C.slug === 'clubkleding';
   const gloves = C.slug === 'handschoenen';
   const seriesNames = {
     SSK: ['ProEdge', 'Pro Edge', 'Pro Custom', 'Advanced', 'Z9', 'Z7', 'Z5', 'Win-Dream', "Hero's Story", 'EBC20', 'EBC10'],
@@ -103,7 +104,10 @@
   const topBrands = brandsAll.map(b => [b, P.filter(p => p.b === b).length]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
   $('#ch-brands').textContent = topBrands.length ? topBrands.join(' · ') : '';
   if (subs.length > 10) {
-    $('#ch-subs').innerHTML = `<label class="ch-pick"><span>Kies je vereniging</span><select id="club-pick" aria-label="Kies je vereniging"><option value="-1">Alle ${subs.length} verenigingen</option>${subs.map(s => `<option value="${s.i}">${esc(s.name)} (${s.n})</option>`).join('')}</select></label>`;
+    const label = clubCategory ? 'Zoek je clubkleding' : 'Kies je vereniging';
+    const allClubs = clubCategory ? 'Alle clubs' : `Alle ${subs.length} verenigingen`;
+    const searchHint = clubCategory ? ' data-search-placeholder="Typ je clubnaam…"' : '';
+    $('#ch-subs').innerHTML = `<label class="ch-pick"><span>${label}</span><select id="club-pick" aria-label="${label}"${searchHint}><option value="-1">${allClubs}</option>${subs.map(s => `<option value="${s.i}">${esc(s.name)} (${s.n})</option>`).join('')}</select></label>`;
     $('#club-pick').addEventListener('change', e => { st.sub = +e.target.value; render(); });
   } else $('#ch-subs').innerHTML = subs.length ? subs.map(s => `<button type="button" data-sub="${s.i}"><span>${esc(s.name)}</span><small class="mono">${s.n}</small></button>`).join('') : '';
   // Three products float in the hero: the biggest discounts on sale pages, otherwise the first in the catalogue,
@@ -117,7 +121,7 @@
     return out;
   };
   const cut3 = three(pool.filter(p => p.a)), free = cut3.length === 3, showcase = free ? cut3 : three(pool);
-  const hero = $('#ch-vis'), clubCategory = C.slug === 'clubkleding';
+  const hero = $('#ch-vis');
   const clubAliases = {
     blokes: ['the-blokes'], cheetahs: ['cheatahs'], 'domstad-dodgers': ['dodgers'],
     'flying-petrels': ['petrels'], 'h-c-a-w': ['hcaw'], 'hellevoet-athletics': ['athletics', 'hellevoetsluis-athletics'],
@@ -157,10 +161,17 @@
 
   /* ---------- toolbar + filter panel ---------- */
   const subChips = $('#tb-subs'), fSubs = $('#f-subs'), fBrands = $('#f-brands');
+  if (clubCategory) {
+    $('#f-subs-grp legend').textContent = 'Zoek je clubkleding';
+    subChips.setAttribute('aria-label', 'Club');
+  }
   if (subs.length) {
     subChips.innerHTML = `<button type="button" data-sub="-1">Alles <small class="mono">${C.count}</small></button>` + subs.map(s => `<button type="button" data-sub="${s.i}">${esc(s.name)} <small class="mono">${s.n}</small></button>`).join('');
     if (subs.length > 12) {
-      fSubs.innerHTML = `<select id="sub-select" aria-label="Subcategorie"><option value="-1">Alle ${subs.length} subcategorieën</option>${subs.map(s => `<option value="${s.i}">${esc(s.name)} (${s.n})</option>`).join('')}</select>`;
+      const label = clubCategory ? 'Zoek je clubkleding' : 'Subcategorie';
+      const all = clubCategory ? 'Alle clubs' : `Alle ${subs.length} subcategorieën`;
+      const searchHint = clubCategory ? ' data-search-placeholder="Typ je clubnaam…"' : '';
+      fSubs.innerHTML = `<select id="sub-select" aria-label="${label}"${searchHint}><option value="-1">${all}</option>${subs.map(s => `<option value="${s.i}">${esc(s.name)} (${s.n})</option>`).join('')}</select>`;
       subChips.hidden = true;
     }
   } else { subChips.hidden = true; $('#f-subs-grp').hidden = true; }
