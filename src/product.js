@@ -13,15 +13,24 @@
   const shop = u => S.shopUrl ? S.shopUrl(u) : u;  // a copy of the site may send shop links to another shop address
   const photo = (f, size) => IMG + size + '/' + f + '.webp';
 
+  const key = window.PKEY || '';
+  // The canonical custom order route stays distinct from named stock models, even if its display title changes.
+  const customGlove = /^SSK-Custom-Glove$/i.test(key);
+  const customLeadTime = 'Ongeveer 2 maanden';
+  const deliveryBanner = text => {
+    const banner = $('.topbar .wrap > span:first-child');
+    if (banner) banner.innerHTML = `${U.ui('truck')} ${esc(text)}`;
+  };
+
   window.SSK_DEFER = true;
   U.mount({ header: U.header(), footer: U.footer2() });
+  if (customGlove) deliveryBanner(`Levertijd: ${customLeadTime.toLowerCase()}`);
   $('#others').innerHTML = U.rounds();
   const brRow = hide => S.BRANDS.map(b => `<a href="${S.brandUrl(b)}"${hide ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="Alles van ${b} in de webshop"`}><span>${b}</span><small>Bekijk ${arrow}</small></a><i></i>`).join('');
   $('#brands').innerHTML = `<div>${brRow(false)}</div><div>${brRow(true)}</div>`;
   const fbot = $('.ftr .bot');
   if (fbot) fbot.insertAdjacentHTML('beforebegin', '<div class="ftr-mark rv" aria-hidden="true"><span>' + U.logo() + '</span><span>Europe</span></div>');
 
-  const key = window.PKEY || '';
   // The shop link is rebuilt from the key with every special character encoded: a few product paths contain & ; and #.
   const shopUrl = key ? S.BASE + '/' + key.split('/').map(encodeURIComponent).join('/') : S.BASE;
   const self = new URL(S.plink(S.BASE + '/' + key), location.href).href;
@@ -105,18 +114,13 @@
 
     /* ----- what it is, what it costs, how to get it ----- */
     const vars = (d.vars || []).filter(v => v[0] && v[2]);
-    const customGlove = brand.toLowerCase() === 'ssk' && /^SSK Custom Gloves?$/i.test(d.n.trim());
-    // The made-to-order configurator SKU is not the same as ready-made SSK Pro Custom models.
     const glove = customGlove || d.cat === 'handschoenen' || d.cat === 'slaghandschoenen';
-    const av = customGlove ? ['made', 'Op bestelling gemaakt', 'Ongeveer 2 maanden']
+    const av = customGlove ? ['made', 'Op bestelling gemaakt', customLeadTime]
       : d.av === 1 ? ['in', 'Op voorraad', 'Binnen 3–5 werkdagen in huis']
         : d.av === 0 ? ['out', 'Nu niet op voorraad', 'Bekijk de levertijd in de webshop'] : ['', '', ''];
     const delivery = customGlove ? `Levertijd: ${av[2].toLowerCase()}`
       : glove && d.av !== 1 ? 'Bekijk de levertijd in de webshop' : 'Op voorraad binnen 3–5 werkdagen in huis';
-    if (glove) {
-      const banner = $('.topbar .wrap > span:first-child');
-      if (banner) banner.innerHTML = `${U.ui('truck')} ${esc(delivery)}`;
-    }
+    if (glove) deliveryBanner(delivery);
     const options = d.opts || [];
     const sizeOption = options.find(([label, values]) => /^(?:maat|maten|sizes?|japanse maat)\b/i.test(label) && values.length);
     const savedSizeKey = 'ssk-product-size:' + key;
