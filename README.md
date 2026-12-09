@@ -50,7 +50,7 @@ The products come from `src/catalog/<slug>.json`, written by `scripts/fetch_cata
 `customizer/` (built from `src/customizer.html` + `cz.css` + `cz.js`) is the site's own page about the customiser; "Glove Customizer" in the menu, the menu drawer and the search open it. It has the hero of a category page and then:
 
 - **Jouw positie:** four positions with their advised sizes and the webs SSK makes in those sizes, each with an example glove drawn by the customiser. A card opens the customiser with exactly that glove.
-- **Wat je kunt kiezen:** one tile per step: hand, sizes and finger protection; the nine webs with the sizes each one comes in; the 28 leather colours; the 15 wrist logos; lettering, number and the nine flags; the review. A tile opens the customiser on that step.
+- **Wat je kunt kiezen:** one tile per step: hand, sizes and finger protection; the thirteen webs with the sizes each one comes in; the 28 leather colours; the 15 wrist logos; lettering, number and the nine flags; the review. A tile opens the customiser on that step.
 - **Begin vanuit een handschoen:** the starter colourways, and a blank start.
 
 Every fact is copied from the customiser's own catalogue (see the note at the top of `src/cz.js`); when the catalogue changes, change it there. Links into the customiser carry `?step=2` (or the step of the tile), which opens it past its own start page, and `lang=nl`. The pictures in `assets/customizer/page/` are drawn by the customiser itself.

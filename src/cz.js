@@ -13,7 +13,7 @@
 
   const PRICE = 374.95, PARTS = 20, VIEWS = 4, FONTS = 12;
   const SIZES = ['11.5"', '11.75"', '12"', '12.25"', '12.5"', '12.75"'];
-  const WEBS = [["Spiral I","spiral-i",["11.5\"","11.75\""]],["Standard I","standard-i",["11.5\"","11.75\""]],["SMK","smk",["11.75\""]],["H","h",["11.75\"","12\"","12.25\"","12.5\"","12.75\""]],["SMLEE","smlee",["11.75\""]],["Modified Trapeze","modified-trapeze",["12\""]],["Em Rocket","em-rocket",["12\""]],["Closed Diamond Net","closed-diamond-net",["12.25\""]],["Trapeze","trapeze",["12.75\""]]];   // name, picture, the sizes it is made in
+  const WEBS = [["Spiral I","spiral-i",["11.5\"","11.75\""]],["Standard I","standard-i",["11.5\"","11.75\""]],["SMS","sms",["11.75\""]],["SMK","smk",["11.75\""]],["H","h",["11.75\"","12\"","12.25\"","12.5\"","12.75\""]],["SMLEE","smlee",["11.75\""]],["Modified Trapeze","modified-trapeze",["12\""]],["Basket","basket",["12\"","12.25\""]],["Em Rocket","em-rocket",["12\""]],["Sasaki 1","sasaki-1",["12\""]],["Sasaki 2","sasaki-2",["12\"","12.25\""]],["Closed Diamond Net","closed-diamond-net",["12.25\""]],["Trapeze","trapeze",["12.75\""]]];   // name, picture, the sizes it is made in
   const LEATHER = [["White","#F2F0EA"],["Camel","#D9B97A"],["Cardinal","#A31E31"],["Pink","#B65B84"],["Red","#C8102E"],["Red Orange","#E03C31"],["Orange","#F05A28"],["Pumpkin","#F2A900"],["Chocolate","#6E5248"],["Orange Tan","#E8A33D"],["Cork Tan","#D78F3C"],["Tan","#C98C3F"],["Yellow Tan","#E8B84C"],["Brown","#6B3B25"],["Maroon","#7B2A2F"],["Salmon","#D6967C"],["Kelly Green","#279B48"],["Forest Green","#1C4E2C"],["Mint","#76B49A"],["Turquoise","#16C0DE"],["Royal","#2145D6"],["Columbia","#78A4B8"],["Navy","#2A304A"],["Dark Navy","#131C3E"],["Electric Blue","#0AB5C8"],["Purple","#7F3C88"],["Black","#303132"],["Grey","#7E8288"]];   // name, colour
   const LACE = 29, STITCH = 14;   // how many lace and stitching colours
   const LOGOS = [["Edge Gold","logo-edge-gold.webp"],["Edge Silver","logo-edge-silver.webp"],["Edge Gun Metal","logo-edge-gun-metal.webp"],["Red/Green","logo-red-green.webp"],["Rainbow","logo-rainbow.webp"],["Black/Gold","logo-black-gold.webp"],["Black/Pink","logo-black-pink.webp"],["Black/Purple","logo-black-purple.webp"],["Black/Silver","logo-black-silver.webp"],["Green/Gold","logo-green-gold.webp"],["Winered/Gold","logo-winered-gold.webp"],["Blue/Gold","logo-blue-gold.webp"],["Navy/Gold","logo-navy-gold.webp"],["Silicone Gold","logo-silicone-gold.webp"],["Silicone Silver","logo-silicone-silver.webp"]];
@@ -76,9 +76,9 @@
     </article>`;
   $('#czp-tiles').innerHTML = [
     tile(2, 'fit', 'Hand, maat &amp; vingerbescherming', `Rechts- of linkshandig, ${SIZES.length} maten van ${esc(SIZES[0])} tot ${esc(SIZES[SIZES.length - 1])}, met of zonder vingerpad of vingerkap.`,
-      `<div class="czp-art czp-fit"><span class="czp-lab">Werphand</span><div class="czp-chips"><span>Rechts</span><span>Links</span></div>
-        <span class="czp-lab">Maat</span><div class="czp-chips">${SIZES.map(s => `<span class="mono">${esc(s)}</span>`).join('')}</div>
-        <span class="czp-lab">Vingerbescherming</span><div class="czp-chips"><span>Geen</span><span>Vingerpad</span><span>Vingerkap</span></div></div>`),
+      `<div class="czp-art czp-fit"><div><span class="czp-lab">Werphand</span><div class="czp-chips"><span>Rechts</span><span>Links</span></div></div>
+        <div><span class="czp-lab">Maat</span><div class="czp-chips">${SIZES.map(s => `<span class="mono">${esc(s)}</span>`).join('')}</div></div>
+        <div><span class="czp-lab">Vingerbescherming</span><div class="czp-chips"><span>Geen</span><span>Vingerpad</span><span>Vingerkap</span></div></div></div>`),
     tile(3, 'web', 'Type web', `${WEBS.length} webs. Niet elk web is er in elke maat: onder elk web staan de maten waarin SSK het maakt.`,
       `<div class="czp-art czp-webgrid">${WEBS.map(w => `<figure><img data-src="${DIR}web-${w[1]}.webp" alt="" width="300" height="400"><figcaption><b>${esc(w[0])}</b><small class="mono">${w[2].map(esc).join(' · ')}</small></figcaption></figure>`).join('')}</div>`),
     tile(4, 'colours', 'Kleuren', `${PARTS} onderdelen, elk in een eigen kleur: ${LEATHER.length} leerkleuren, ${LACE} veterkleuren en ${STITCH} stikselkleuren. De achterkant kan ook in crocodile pattern.`,
