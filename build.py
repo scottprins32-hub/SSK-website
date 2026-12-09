@@ -2,6 +2,7 @@
 
 src/v2-homepage.html (+ home.css, home.js)          -> index.html (the chosen version 2, served by GitHub Pages)
 src/category.html (+ cat.css, cat.js, catalog/*.json) -> <slug>/index.html, one page per category
+src/customizer.html (+ cz.css, cz.js)                -> customizer/index.html (what the Glove Customizer offers, and the way in)
 src/0*.html                                         -> concepts/ (the five earlier versions)
 """
 import base64, glob, html as H, json, os, re, sys, unicodedata
@@ -246,6 +247,11 @@ def products():
 
 products()
 write(os.path.join(here, 'product', 'index.html'), page(rd('product.html'), '../', {'/*PROD_CSS*/': rd('product.css'), '/*PROD_JS*/': rd('product.js')}, perf=True))
+
+# The Glove Customizer page (customizer/): what the customiser offers, per position and per step, and the way in.
+# Its facts and pictures come from the customiser itself; see the note at the top of src/cz.js.
+write(os.path.join(here, 'customizer', 'index.html'),
+      page(rd('customizer.html'), '../', {'/*CAT_CSS*/': cat_css, '/*CZ_CSS*/': rd('cz.css'), '/*CZ_JS*/': rd('cz.js')}, perf=True))
 
 # 404.html: what GitHub Pages shows for an address that does not exist, at any depth. Its links and files therefore
 # start at the site's own address instead of "../". On another address (a custom domain), change SITE_ROOT to "/".
