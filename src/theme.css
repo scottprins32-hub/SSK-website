@@ -119,6 +119,8 @@ html[data-theme=licht] .czw-side .d-lg,html[data-theme=licht] .czw-end b{color:v
 html[data-theme=licht] .czw-steps button{color:var(--g500)}
 html[data-theme=licht] .czw-steps button:hover,html[data-theme=licht] .czw-steps button[aria-selected=true]{color:var(--navy-900);background:var(--g100)}
 html[data-theme=licht] .czw-end>span{color:var(--g600)}
+html[data-theme=licht] .czw-more{color:var(--navy-900)}
+html[data-theme=licht] .czw-more:hover{color:var(--red-600)}
 html[data-theme=licht] .czw-frame{background:#fff;border-color:var(--g200);box-shadow:0 30px 60px -20px rgba(0,0,0,.2)}
 html[data-theme=licht] .czw-bar{border-bottom-color:var(--g200);color:var(--g500)}
 html[data-theme=licht] .czw-bar b{color:var(--navy-900)}
