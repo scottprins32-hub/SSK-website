@@ -6,8 +6,10 @@ shadow connected to it and loose badges next to the product; white inside the pr
 white ball's leather) stays because it does not touch the edge. The result is assets/cards/<product id>.webp
 and the product is marked with "x" (that path) in src/catalog/<slug>.json.
 
-A photo is left alone (the card then shows it on a light panel) when it has hardly any white edge, when the
-product runs off the photo's edge (it would look chopped), or when too little product would be left.
+Where that is not safe (a white product on white, a photo without a white background, a product that runs off
+the edge) a background-removal model (rembg, isnet-general-use) cuts the photo instead. Its result is kept only
+when enough product is left and it removed little that is clearly not edge-white; otherwise the card shows the
+photo on a light panel.
 Products whose shop photo is already a cut-out ("a") need nothing. Cut-outs that exist are not made again;
 unused ones are removed. Needs numpy and scipy.
 """
@@ -20,6 +22,7 @@ from scipy import ndimage
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(here, 'assets', 'cards')
 FAIL = os.path.join(OUT, 'skipped.json')  # photos that cannot be cut, so they are not tried every night
+TRIED = os.path.join(OUT, 'model-tried.json')  # photos the model has had a go at
 WHITE = 242
 
 
@@ -61,6 +64,27 @@ def cut(src, dest):
     return True
 
 
+_SESSION = None
+
+
+def model_cut(src, dest):
+    """Background removal by model, for photos the white-edge cut leaves alone. Keeps the result only when it
+    looks right: at least 4% product, and little removed beyond the white that touches the edge."""
+    global _SESSION
+    from rembg import new_session, remove
+    if _SESSION is None:
+        _SESSION = new_session('isnet-general-use')
+    im = Image.open(src).convert('RGBA')
+    a = np.asarray(im).astype(np.int16)
+    edge_white = edge_components((a[..., :3].min(-1) >= WHITE) | (a[..., 3] <= 8))
+    out = remove(im, session=_SESSION, post_process_mask=True)
+    kept = np.asarray(out)[..., 3] > 128
+    if kept.mean() < .04 or (~kept & ~edge_white).sum() > .45 * kept.sum():
+        return False
+    out.save(dest, 'WEBP', quality=80, method=6)
+    return True
+
+
 def job(t):
     rel = 'assets/cards/' + os.path.basename(t)
     try:
@@ -83,6 +107,19 @@ def main():
                 have[t] = rel
             else:
                 skipped.add(t)
+    # what the white-edge cut left alone goes to the model (once: what fails there stays in skipped.json)
+    tried = set(json.load(open(TRIED))) if os.path.exists(TRIED) and '--force' not in sys.argv else set()
+    for k, t in enumerate(sorted(t for t in skipped & thumbs if t not in tried)):
+        rel = 'assets/cards/' + os.path.basename(t)
+        try:
+            if model_cut(os.path.join(here, t), os.path.join(here, rel)):
+                have[t] = rel; skipped.discard(t)
+        except Exception as e:
+            print('  MODEL FAILED', t, e)
+        tried.add(t)
+        if k % 100 == 99:
+            print('  model:', k + 1)
+    json.dump(sorted(tried & thumbs), open(TRIED, 'w'), indent=0)
     for f, c in cats.items():
         for p in c['products']:
             p.pop('x', None)

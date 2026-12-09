@@ -18,7 +18,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install pillow rjsmin rcssmin numpy scipy
+      - run: pip install pillow rjsmin rcssmin numpy scipy "rembg[cpu]"
+      - uses: actions/cache@v4   # the background-removal model (180 MB), so it is not downloaded every night
+        with: { path: ~/.rembg, key: rembg-isnet-general-use }
       - run: python scripts/fetch_catalog.py
       - run: python scripts/fetch_products.py
       - run: python scripts/fetch_thumbs.py
