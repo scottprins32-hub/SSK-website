@@ -203,6 +203,8 @@ body.home{background:var(--chalk)}
 .czw-end{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .czw-end>span{color:var(--g400);font-size:14px}
 .czw-end b{color:#fff;font-size:15px}
+.czw-more{margin-top:18px;color:#fff}
+.czw-more:hover{color:var(--red-600)}
 .czw-frame{border-radius:10px;overflow:hidden;background:#1A1A1A;border:1px solid #2A2A2A;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03)}
 .czw-bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-bottom:1px solid #2A2A2A;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g400)}
 .czw-bar i{width:10px;height:10px;border-radius:50%;background:#333}

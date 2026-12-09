@@ -55,6 +55,10 @@ The products come from `src/catalog/<slug>.json`, written by `scripts/fetch_cata
 
 Every fact is copied from the customiser's own catalogue (see the note at the top of `src/cz.js`); when the catalogue changes, change it there. Links into the customiser carry `?step=2` (or the step of the tile), which opens it past its own start page, and `lang=nl`. The pictures in `assets/customizer/page/` are drawn by the customiser itself.
 
+The homepage's customiser block links to the page ("Bekijk wat je kunt kiezen").
+
+**On the Base44 copy:** `scripts/base44_customizer.py` puts the page there as `/customizer/`, on top of that app's own head, menu and footer. Its pictures are read from this site, its links open the app's own glove configurator in a new tab, and it is linked from the glove card of the app's configurators page and from its homepage. The app's menu ("Ontwerp op maat") still opens its configurators page.
+
 ### Product pages
 
 Every product has a page on this site: `product/?p=<the product's path in the shop>`. All product cards, the hero, the search and "Laatst bekeken" link to it; ordering still happens in the shop ("Bestel in de webshop").

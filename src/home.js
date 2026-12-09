@@ -12,6 +12,7 @@
 
   /* ---------- links ---------- */
   $('#cz-end').href = S.CUSTOMIZER_URL;
+  $('#cz-more').href = S.ROOT + 'customizer/';   // the site's own page about the customiser
   $('#hx-new').href = U.nav('New Arrivals').url;
   $('#all-arrivals').href = U.nav('New Arrivals').url;
 
