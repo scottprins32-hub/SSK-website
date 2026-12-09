@@ -33,6 +33,8 @@
   const ic = n => S.icon(n);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const CZ = S.CUSTOMIZER_URL;
+  // The site's own page about the customiser (customizer/): what it offers, then the way in. The menu goes there.
+  const CZP = S.ROOT + 'customizer/';
   const nav = n => S.NAV.find(x => x.name === n);
   const MAIN = ['Handschoenen', 'Knuppels', 'Ballen', 'Helmen', 'Catcher', 'Schoenen', 'Clubkleding', 'Outlet'];
 
@@ -71,12 +73,12 @@
       </div>
       <nav class="nav" aria-label="Categorieën"><div class="wrap">
         <a href="#" class="all" data-open="mega">${ui('grid')} Alle categorieën</a>${links}
-        <a class="cz" href="${CZ}">${ui('pen')}Glove Customizer</a>
+        <a class="cz" href="${CZP}">${ui('pen')}Glove Customizer</a>
       </div><div class="mega"><div class="wrap">${mega}</div></div></nav>
     </header>
     <div class="drawer"><div class="scrim" data-close></div><div class="dpanel">
       <header><a class="logo" href="./" style="color:var(--navy-900)">${logo()}<i>Europe</i></a><button data-close aria-label="Sluiten">${ui('x')}</button></header>
-      <a class="btn btn-red" href="${CZ}" style="width:100%;margin:4px 0 12px">Ontwerp je handschoen</a>
+      <a class="btn btn-red" href="${CZP}" style="width:100%;margin:4px 0 12px">Ontwerp je handschoen</a>
       ${categories.map(n => `<a class="c" href="${n.url}">${ic(n.icon)}${n.name}</a>`).join('')}
       <div class="d-theme" role="group" aria-label="Weergave"><span>Weergave</span>
         <button type="button" data-theme-set="licht">${ui('sun')}Licht</button><button type="button" data-theme-set="std">${ui('half')}Standaard</button><button type="button" data-theme-set="donker">${ui('moon')}Donker</button></div>
@@ -354,7 +356,7 @@
       if (!q.length) {
         html = `<div class="sg-h">Populair</div><div class="sg-chips">${POP.map(n => `<a role="option" class="sg-chip" href="${nav(n).url}">${n}</a>`).join('')}</div>
           <div class="sg-h">Merken</div><div class="sg-chips">${S.BRANDS.map(b => `<a role="option" class="sg-chip" href="${S.brandUrl(b)}">${b}</a>`).join('')}</div>
-          <a role="option" class="sg-cz" href="${CZ}">${ui('pen')}<span><b>Glove Customizer</b><small>Ontwerp je eigen handschoen</small></span></a>`;
+          <a role="option" class="sg-cz" href="${CZP}">${ui('pen')}<span><b>Glove Customizer</b><small>Ontwerp je eigen handschoen</small></span></a>`;
       } else {
         const cats = S.NAV.filter(n => q.every(w => norm(n.name + ' ' + n.sub).includes(w))).slice(0, 3);
         const prods = items.filter((p, i) => q.every(w => hay[i].includes(w))).slice(0, 6);

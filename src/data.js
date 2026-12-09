@@ -29,7 +29,7 @@
   const CZ_STEPS = [
     ['Start', 'Kies een startpunt: blanco of een van de kleurinspiraties.'],
     ['Hand, maat & vingerbescherming', 'Werphand, positie, maat van 11.5" tot 12.75" en een vingerpad.'],
-    ['Type web', 'H-Web, Spiral I-Web, Standard I-Web, Cross-web of Spilce-web.'],
+    ['Type web', 'Negen webs, van H-Web en Spiral I-Web tot Trapeze-Web en Closed Diamond Net-Web.'],
     ['Kleuren', '20 onderdelen, elk in een eigen kleur. Ook crocodile pattern.'],
     ['Logo\'s', 'Kies het bullet logo op de pols, van Edge Gold tot Rainbow.'],
     ['Naam op de handschoen', 'Borduur je naam op de duim en initialen of nummer in de cirkel.'],
