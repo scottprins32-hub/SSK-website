@@ -1,0 +1,33 @@
+name: CCV voorraad
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || vars.CCV_INVENTORY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lees producten en maatcombinaties uit CCV
+        env:
+          CCV_CATALOG_API_KEY: ${{ secrets.CCV_CATALOG_API_KEY }}
+          CCV_CATALOG_API_SECRET: ${{ secrets.CCV_CATALOG_API_SECRET }}
+        run: python scripts/sync_ccv_inventory.py
+      - name: Publiceer complete voorraadgegevens
+        run: |
+          git add inventory
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898333+github-actions[bot]@users.noreply.github.com' commit -m 'Update CCV product availability'
+          git push

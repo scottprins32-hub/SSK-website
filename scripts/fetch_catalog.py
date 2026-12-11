@@ -85,6 +85,8 @@ def list_all(url):
     seen, items, n, first = set(), [], 1, ''
     while True:
         page = get(url + ('&' if '?' in url else '?') + 'page=%d' % n) if n > 1 else get(url)
+        if not page:
+            raise RuntimeError(f'No catalogue response from {url}, page {n}')
         if n == 1:
             first = page
         new = [p for p in parse_products(page) if p['u'] not in seen]
@@ -170,6 +172,8 @@ def fetch(name, url):
             previous = {p['u']: p for p in json.load(file)['products']}
     except FileNotFoundError:
         previous = {}
+    if previous and not products and not re.search(r'geen producten (?:gevonden|aanwezig|beschikbaar)', first, re.I):
+        raise RuntimeError(f'No product cards or recognized empty-category message for {name}')
     for p in products:
         before = previous.get(p['u'], {})
         if before.get('i') == p.get('i'):
