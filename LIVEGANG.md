@@ -2,6 +2,8 @@
 
 De storefront krijgt `https://sskeurope.com`. CCV Shop verwerkt producten, winkelmand, accounts, verzendopties en betaling via `https://shop.sskeurope.com`.
 
+De eerste publicatie gebruikt `https://sskeurope.ccvshop.nl` voor winkel, account en afrekenen. Controleer die route bij stap 4 voordat het hoofddomein overgaat. Zet `SHOP_ORIGIN` in `src/lib/storefront-launch.js` op het merkadres zodra de controles in stap 2 daar zijn geslaagd. Publiceer vervolgens de nieuwe linkconfiguratie en test beide ingangen naar de kassa opnieuw.
+
 | Ontwerp | Publieke link | Bestemming |
 | --- | --- | --- |
 | Handschoen | `https://sskeurope.com/ontwerp/handschoen/` | De handschoenconfigurator. De taal, stap en gedeelde ontwerpcodes blijven bruikbaar. |

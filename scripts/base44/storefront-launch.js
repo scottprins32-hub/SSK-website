@@ -1,7 +1,9 @@
 // Imported by the Base44 storefront document builder and legacy routes.
 export const SITE_ORIGIN = 'https://sskeurope.com';
-export const SHOP_ORIGIN = 'https://shop.sskeurope.com';
 const LEGACY_SHOP = 'https://sskeurope.ccvshop.nl';
+const BRANDED_SHOP = 'https://shop.sskeurope.com';
+// Switch after CCV serves the branded domain over HTTPS and checkout is verified there.
+export const SHOP_ORIGIN = LEGACY_SHOP;
 const PREVIEW_SITE = 'https://ssk-europe-website-f48a1ecd.base44.app';
 const FEED = 'https://scottprins32-hub.github.io/SSK-website/';
 const PATHS = {
@@ -23,7 +25,12 @@ export function launchRedirect(incoming, legacy) {
   if (Object.hasOwn(DESTINATIONS, path)) {
     const target = new URL(DESTINATIONS[path]);
     target.search = incoming.search;
-    if (path === PATHS.gloves && ['sskeurope.com','www.sskeurope.com'].includes(incoming.hostname)) target.searchParams.set('shop', 'ssk');
+    if (path === PATHS.gloves) {
+      target.searchParams.delete('shop');
+      if (SHOP_ORIGIN === BRANDED_SHOP && ['sskeurope.com','www.sskeurope.com'].includes(incoming.hostname)) {
+        target.searchParams.set('shop', 'ssk');
+      }
+    }
     return target;
   }
   if (incoming.pathname === '/website/index.php' && commerceActions.has(incoming.searchParams.get('Show'))) {
