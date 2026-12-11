@@ -35,7 +35,10 @@ def stock_label(stock, rule):
 
 
 def product_stock(product):
-    if product.get('is_active') is not True or product.get('show_order_button') in {'N', 'QUOTATION'}:
+    active = product.get('is_active')
+    if not isinstance(active, bool):
+        raise ValueError('CCV did not return the product activity flag')
+    if not active or product.get('show_order_button') in {'N', 'QUOTATION'}:
         return {'state': 'not_orderable', 'variants': []}
     enabled = product.get('stockenabled') is True
     rule = product.get('ordering_without_stock')
@@ -48,8 +51,6 @@ def product_stock(product):
     if combinations.get('next'):
         raise ValueError('CCV returned only part of an expanded attribute collection')
     variants = []
-    if product.get('stocktype') == 'Attribute' and not combinations.get('collection'):
-        raise ValueError('An attribute-stock product has no expanded combinations')
     for variant in combinations.get('collection', []):
         if variant.get('active') is not True:
             continue
@@ -66,7 +67,7 @@ def product_stock(product):
             variant_rule = rule
         amount = variant.get('stock') if product.get('stocktype') == 'Attribute' and enabled else shared_stock
         variants.append({'choices': sorted(choices), 'state': stock_label(amount, variant_rule)})
-    state = stock_label(shared_stock, rule)
+    state = 'unknown' if product.get('stocktype') == 'Attribute' else stock_label(shared_stock, rule)
     if product.get('can_be_ordered') is False and not variants:
         state = 'not_orderable'
     return {'state': state, 'variants': sorted(variants, key=lambda variant: variant['choices'])}
@@ -94,6 +95,39 @@ def get_response(opener, path, key, secret):
             time.sleep(2 ** (attempt + 1))
 
 
+def collection_path(next_link, previous_path, expected_path):
+    next_url = urlsplit(urljoin(SHOP + previous_path, next_link))
+    if next_url.scheme != 'https' or next_url.netloc != urlsplit(SHOP).netloc or next_url.path != expected_path:
+        raise RuntimeError('CCV catalogue returned an unexpected continuation URL')
+    return next_url.path + ('?' + next_url.query if next_url.query else '')
+
+
+def supplement_combinations(product, opener, key, secret):
+    expanded = product.get('attributecombinations') or {}
+    if not isinstance(expanded, dict) or product.get('is_active') is not True or product.get('show_order_button') in {'N', 'QUOTATION'}:
+        return product
+    partial = expanded.get('next') or (expanded.get('href') and 'collection' not in expanded)
+    missing_stock = product.get('stockenabled') is True and product.get('stocktype') == 'Attribute' and not expanded.get('collection')
+    if not partial and not missing_stock:
+        return product
+    base = f"{COLLECTION}{product['id']}/attributecombinations/"
+    path = base + '?size=100'
+    seen = set()
+    rows = []
+    while path:
+        if path in seen or len(seen) >= 500:
+            raise RuntimeError('CCV attribute pagination did not terminate')
+        seen.add(path)
+        page = get_response(opener, path, key, secret)
+        items = page.get('items')
+        if not isinstance(items, list):
+            raise ValueError('CCV did not return an attribute combination list')
+        rows.extend(items)
+        next_link = page.get('next')
+        path = collection_path(next_link, path, base) if next_link else None
+    return {**product, 'attributecombinations': {'collection': rows}}
+
+
 def catalogue(key, secret):
     opener = build_opener(NoRedirect())
     path = COLLECTION + '?' + urlencode({'active': 'true', 'size': 100, 'expand': 'attributecombinations', 'orderby': 'id'})
@@ -112,16 +146,13 @@ def catalogue(key, secret):
             if not isinstance(ident, int) or ident in ids:
                 raise RuntimeError('CCV catalogue did not return unique product IDs')
             ids.add(ident)
-            yield product
+            yield supplement_combinations(product, opener, key, secret)
         if len(visited) % 10 == 0:
             print(f'CCV: {len(ids)} products read across {len(visited)} pages.', flush=True)
         next_link = page.get('next')
         if not next_link:
             break
-        next_url = urlsplit(urljoin(SHOP + path, next_link))
-        if next_url.scheme != 'https' or next_url.netloc != urlsplit(SHOP).netloc or next_url.path != COLLECTION:
-            raise RuntimeError('CCV catalogue returned an unexpected continuation URL')
-        path = next_url.path + ('?' + next_url.query if next_url.query else '')
+        path = collection_path(next_link, path, COLLECTION)
     expected = page.get('total')
     if not ids or (isinstance(expected, int) and expected != len(ids)):
         raise RuntimeError('CCV catalogue appears incomplete')

@@ -46,9 +46,22 @@ class InventoryTest(unittest.TestCase):
         self.assertTrue(all(v['state'] == 'in_stock' for v in product_stock(product(stocktype='Product', stock=2))['variants']))
 
     def test_missing_or_incomplete_attributes_never_published(self):
-        for attribute_data in ({'href': '/products/42/attributecombinations'}, {'collection': []}, {'collection': [1], 'next': 'next'}):
+        for attribute_data in ({'href': '/products/42/attributecombinations'}, {'collection': [1], 'next': 'next'}):
             with self.assertRaises(ValueError):
                 product_stock(product(attributecombinations=attribute_data))
+        self.assertEqual({'state': 'unknown', 'variants': []}, product_stock(product(attributecombinations={'collection': []}, stock=3)))
+        with self.assertRaisesRegex(ValueError, 'activity flag'):
+            product_stock(product(is_active=None))
+
+    def test_reads_authoritative_variant_rows_when_product_expansion_is_empty(self):
+        rows = product()['attributecombinations']['collection']
+        responses = [dict(items=[product(attributecombinations={'collection': []})]),
+                     dict(items=rows[:2], next='/api/rest/v1/products/42/attributecombinations/?start=2'),
+                     dict(items=rows[2:])]
+        with patch('sync_ccv_inventory.get_response', side_effect=responses) as send:
+            result = list(catalogue('key', 'secret'))[0]
+        self.assertEqual(send.call_args_list[1].args[1], '/api/rest/v1/products/42/attributecombinations/?size=100')
+        self.assertEqual(result['attributecombinations']['collection'], rows)
 
     def test_pagination_requires_same_api_and_unique_complete_products(self):
         responses = [dict(items=[product()], next='/api/rest/v1/products/?start=1', total=2),
