@@ -1,0 +1,33 @@
+name: CCV voorraadproef
+on:
+  push:
+    branches: [codex/ccv-voorraad-proef]
+permissions:
+  contents: read
+jobs:
+  check-stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Controleer de alleen-lezen voorraadkoppeling
+        env:
+          CCV_CATALOG_API_KEY: ${{ secrets.CCV_CATALOG_API_KEY }}
+          CCV_CATALOG_API_SECRET: ${{ secrets.CCV_CATALOG_API_SECRET }}
+        run: |
+          python scripts/sync_ccv_inventory.py --output "$RUNNER_TEMP/ssk-inventory"
+          python - "$RUNNER_TEMP/ssk-inventory" <<'PY'
+          import collections, json, pathlib, sys
+          products = [record for path in pathlib.Path(sys.argv[1]).glob('*.json') for record in json.loads(path.read_text())['products'].values()]
+          variants = [variant for product in products for variant in product['variants']]
+          sizes = sum(any(label.lower().startswith(('maat', 'size', 'japanse maat')) for label, _ in variant['choices']) for variant in variants)
+          print(f'Products: {len(products)}. Variants: {len(variants)}. Sizes: {sizes}.')
+          print(f'Variant availability: {dict(collections.Counter(v["state"] for v in variants))}')
+          if not sizes:
+              raise SystemExit('No size combinations were returned by CCV.')
+          if not any(v['state'] in {'in_stock', 'out_of_stock', 'check_delivery', 'backorder'} for v in variants):
+              raise SystemExit('CCV returned variants without usable stock information.')
+          PY
