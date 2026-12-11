@@ -18,16 +18,36 @@ jobs:
           CCV_CATALOG_API_KEY: ${{ secrets.CCV_CATALOG_API_KEY }}
           CCV_CATALOG_API_SECRET: ${{ secrets.CCV_CATALOG_API_SECRET }}
         run: |
-          python scripts/sync_ccv_inventory.py --output "$RUNNER_TEMP/ssk-inventory"
-          python - "$RUNNER_TEMP/ssk-inventory" <<'PY'
-          import collections, json, pathlib, sys
-          products = [record for path in pathlib.Path(sys.argv[1]).glob('*.json') for record in json.loads(path.read_text())['products'].values()]
-          variants = [variant for product in products for variant in product['variants']]
-          sizes = sum(any(label.lower().startswith(('maat', 'size', 'japanse maat')) for label, _ in variant['choices']) for variant in variants)
-          print(f'Products: {len(products)}. Variants: {len(variants)}. Sizes: {sizes}.')
-          print(f'Variant availability: {dict(collections.Counter(v["state"] for v in variants))}')
-          if not sizes:
-              raise SystemExit('No size combinations were returned by CCV.')
-          if not any(v['state'] in {'in_stock', 'out_of_stock', 'check_delivery', 'backorder'} for v in variants):
-              raise SystemExit('CCV returned variants without usable stock information.')
+          python -u - <<'PY'
+          import os, sys
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import build_opener
+          sys.path.insert(0, 'scripts')
+          from sync_ccv_inventory import NoRedirect, get_response
+          key = os.environ['CCV_CATALOG_API_KEY']
+          secret = os.environ['CCV_CATALOG_API_SECRET']
+          endpoints = [
+              (product, mode, f'/api/rest/v1/products/{product}/' + mode)
+              for product in (191038053, 905607338, 141987959)
+              for mode in ('?expand=attributecombinations', 'attributecombinations/', 'productattributesets/')
+          ]
+          def inspect(task):
+              product, mode, path = task
+              try:
+                  data = get_response(build_opener(NoRedirect()), path, key, secret)
+              except Exception as error:
+                  return product, mode, type(error).__name__, str(error)
+              stock = {field: data.get(field) for field in ('active','stockenabled','stocktype','show_order_button')}
+              expanded = {field: data.get(field) for field in ('attributecombinations','productattributesets') if field in data}
+              nested = {field: {k: len(v) if isinstance(v, list) else type(v).__name__ for k,v in entry.items()}
+                        if isinstance(entry, dict) else type(entry).__name__ for field,entry in expanded.items()}
+              items = data.get('items') or []
+              first = items[0] if items else {}
+              example = {name: (len(first[name]) if isinstance(first[name], list) else type(first[name]).__name__)
+                         for name in ('stock','combination','active','attributeset','attributes','attribute_values','attributevalues','productattributevalues') if name in first}
+              inner = first.get('combination') or []
+              if inner: example['combination_shape'] = {name: sorted(value) if isinstance(value, dict) else type(value).__name__ for name,value in inner[0].items()}
+              return product, mode, stock, nested, len(items), example, sorted(first), sorted(data)
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              for result in pool.map(inspect, endpoints): print('CCV probe:', result, flush=True)
           PY
