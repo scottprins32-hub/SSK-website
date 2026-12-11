@@ -1,0 +1,49 @@
+name: Publish SSK storefront data
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Catalogue, CCV voorraad]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: ssk-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Controleer publicatiemethode
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [ "$mode" = legacy ] && [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+          fi
+      - name: Bereid de statische bestanden voor
+        if: steps.pages.outputs.mode == 'workflow'
+        run: |
+          mkdir -p "$RUNNER_TEMP/ssk-pages"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/ssk-pages"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.mode == 'workflow'
+        with:
+          path: ${{ runner.temp }}/ssk-pages
+      - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.mode == 'workflow'
+        id: deployment
