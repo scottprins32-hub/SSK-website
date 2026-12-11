@@ -35,7 +35,7 @@ def stock_label(stock, rule):
 
 
 def product_stock(product):
-    if product.get('active') is not True or product.get('show_order_button') in {'N', 'QUOTATION'}:
+    if product.get('is_active') is not True or product.get('show_order_button') in {'N', 'QUOTATION'}:
         return {'state': 'not_orderable', 'variants': []}
     enabled = product.get('stockenabled') is True
     rule = product.get('ordering_without_stock')
@@ -113,6 +113,8 @@ def catalogue(key, secret):
                 raise RuntimeError('CCV catalogue did not return unique product IDs')
             ids.add(ident)
             yield product
+        if len(visited) % 10 == 0:
+            print(f'CCV: {len(ids)} products read across {len(visited)} pages.', flush=True)
         next_link = page.get('next')
         if not next_link:
             break

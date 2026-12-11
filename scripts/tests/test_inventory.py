@@ -15,7 +15,7 @@ from sync_ccv_inventory import catalogue, get_response, make_shards, product_sto
 
 def product(**extra):
     return {
-        'id': 42, 'active': True, 'show_order_button': 'Y', 'can_be_ordered': True,
+        'id': 42, 'is_active': True, 'show_order_button': 'Y', 'can_be_ordered': True,
         'deeplink': 'https://sskeurope.ccvshop.nl/Test-Product', 'stockenabled': True,
         'stocktype': 'Attribute', 'stock': None, 'ordering_without_stock': 'disallow',
         'attributecombinations': {'collection': [
@@ -41,6 +41,7 @@ class InventoryTest(unittest.TestCase):
             dict(v['choices'])['Maat']: v['state'] for v in item['variants']
         })
         self.assertEqual(product_stock(product(show_order_button='N'))['state'], 'not_orderable')
+        self.assertEqual(product_stock(product(is_active=False))['state'], 'not_orderable')
         self.assertEqual(product_stock(product(stockenabled=False))['variants'][0]['state'], 'unknown')
         self.assertTrue(all(v['state'] == 'in_stock' for v in product_stock(product(stocktype='Product', stock=2))['variants']))
 
