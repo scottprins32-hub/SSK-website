@@ -40,6 +40,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ssk-pages"
           git archive HEAD | tar -xf - -C "$RUNNER_TEMP/ssk-pages"
+          python3 scripts/pages_redirects.py "$RUNNER_TEMP/ssk-pages"
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outputs.mode == 'workflow'
         with:
