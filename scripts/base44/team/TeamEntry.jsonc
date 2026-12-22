@@ -1,0 +1,63 @@
+{
+  "name": "TeamEntry",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "print": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "edit_hash": {
+      "type": "string"
+    },
+    "bucket": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "order_id",
+    "name",
+    "lines",
+    "edit_hash",
+    "bucket",
+    "expires_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

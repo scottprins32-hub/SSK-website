@@ -1,0 +1,716 @@
+Naar de producten|To the products|Zu den Produkten|Vai ai prodotti|Ir a los productos
+Naar de inhoud|Skip to content|Zum Inhalt|Vai al contenuto|Ir al contenido
+Kruimelpad|Breadcrumbs|Brotkrumen|Percorso|Ruta de navegación
+Home|Home|Startseite|Home|Inicio
+Filters|Filters|Filter|Filtri|Filtros
+Subcategorie|Subcategory|Unterkategorie|Sottocategoria|Subcategoría
+Sorteer|Sort|Sortieren|Ordina|Ordenar
+Aanbevolen|Recommended|Empfohlen|Consigliati|Recomendados
+Prijs laag – hoog|Price low – high|Preis aufsteigend|Prezzo crescente|Precio de menor a mayor
+Prijs hoog – laag|Price high – low|Preis absteigend|Prezzo decrescente|Precio de mayor a menor
+Hoogste korting|Highest discount|Höchster Rabatt|Sconto maggiore|Mayor descuento
+Naam A – Z|Name A – Z|Name A – Z|Nome A – Z|Nombre A – Z
+Weergave|View|Ansicht|Visualizzazione|Vista
+# per rij|# per row|# pro Reihe|# per riga|# por fila
+Catalogus bijgewerkt op|Catalogue updated on|Katalog aktualisiert am|Catalogo aggiornato il|Catálogo actualizado el
+. Bekijk de actuele prijs en voorraad op de productpagina in de webshop.|. See the current price and stock on the product page in the webshop.|. Aktuellen Preis und Bestand siehst du auf der Produktseite im Webshop.|. Prezzo e disponibilità aggiornati sono nella pagina prodotto del webshop.|. Consulta el precio y la disponibilidad actuales en la página del producto en la tienda online.
+Producten|Products|Produkte|Prodotti|Productos
+Filters sluiten|Close filters|Filter schließen|Chiudi filtri|Cerrar filtros
+Zoek op naam, code of omschrijving|Search by name, code or description|Suche nach Name, Code oder Beschreibung|Cerca per nome, codice o descrizione|Busca por nombre, código o descripción
+Zoek op naam, merk of productcode|Search by name, brand or product code|Suche nach Name, Marke oder Produktcode|Cerca per nome, marca o codice prodotto|Busca por nombre, marca o código
+Zoek product of merk|Search product or brand|Produkt oder Marke suchen|Cerca prodotto o marca|Busca producto o marca
+Merk|Brand|Marke|Marca|Marca
+Prijs|Price|Preis|Prezzo|Precio
+Minimumprijs|Minimum price|Mindestpreis|Prezzo minimo|Precio mínimo
+Maximumprijs|Maximum price|Höchstpreis|Prezzo massimo|Precio máximo
+Alleen aanbiedingen|Offers only|Nur Angebote|Solo offerte|Solo ofertas
+Wis alle filters|Clear all filters|Alle Filter löschen|Cancella tutti i filtri|Borrar todos los filtros
+Geen producten met deze filters|No products match these filters|Keine Produkte mit diesen Filtern|Nessun prodotto con questi filtri|No hay productos con estos filtros
+Probeer een andere combinatie, of zoek in de hele webshop.|Try another combination, or search the whole webshop.|Probiere eine andere Kombination oder durchsuche den ganzen Webshop.|Prova un’altra combinazione o cerca in tutto il webshop.|Prueba otra combinación o busca en toda la tienda.
+Wis filters|Clear filters|Filter löschen|Cancella filtri|Borrar filtros
+Zoek in de webshop|Search the webshop|Im Webshop suchen|Cerca nel webshop|Buscar en la tienda
+Zoeken in de webshop|Search the webshop|Im Webshop suchen|Cerca nel webshop|Buscar en la tienda
+Toon meer|Show more|Mehr anzeigen|Mostra altro|Mostrar más
+Toon meer resultaten|Show more results|Mehr Ergebnisse|Mostra altri risultati|Mostrar más resultados
+Verder kijken|Keep looking|Weiter stöbern|Continua a guardare|Sigue mirando
+Andere categorieën|Other categories|Andere Kategorien|Altre categorie|Otras categorías
+Deze categorie in de webshop|This category in the webshop|Diese Kategorie im Webshop|Questa categoria nel webshop|Esta categoría en la tienda
+Merken|Brands|Marken|Marche|Marcas
+Terug naar boven|Back to top|Nach oben|Torna su|Volver arriba
+Zoek in de lijst…|Search the list…|In der Liste suchen…|Cerca nell’elenco…|Busca en la lista…
+Zoek|Search|Suche|Cerca|Buscar
+Geen opties gevonden. Probeer een andere zoekterm.|No options found. Try another search term.|Keine Optionen gefunden. Versuche einen anderen Suchbegriff.|Nessuna opzione trovata. Prova un altro termine.|No se han encontrado opciones. Prueba otro término.
+Mijn SSK|My SSK|Mein SSK|Il mio SSK|Mi SSK
+Favorieten|Favourites|Favoriten|Preferiti|Favoritos
+Vergelijk|Compare|Vergleichen|Confronta|Comparar
+Vergelijken|Compare|Vergleichen|Confronta|Comparar
+Bekeken|Viewed|Angesehen|Visti|Vistos
+Keuzehulp|Buying guide|Kaufberatung|Guida alla scelta|Guía de compra
+Sets|Sets|Sets|Set|Conjuntos
+Sluit ×|Close ×|Schließen ×|Chiudi ×|Cerrar ×
+Sluiten|Close|Schließen|Chiudi|Cerrar
+Op voorraad binnen #–# werkdagen in huis|In stock: delivered in #–# working days|Auf Lager: Lieferung in #–# Werktagen|Disponibile: consegna in #–# giorni lavorativi|En stock: entrega en #–# días laborables
+Showroom in Kwintsheul|Showroom in Kwintsheul|Showroom in Kwintsheul|Showroom a Kwintsheul|Showroom en Kwintsheul
+Clubkleding en bedrukken op maat|Club clothing and custom printing|Vereinskleidung und individuelle Bedruckung|Abbigliamento per società e stampa su misura|Ropa de club y estampación a medida
+Menu|Menu|Menü|Menu|Menú
+SSK Europe, naar de homepage|SSK Europe, to the homepage|SSK Europe, zur Startseite|SSK Europe, alla pagina iniziale|SSK Europe, a la página de inicio
+Zoeken|Search|Suchen|Cerca|Buscar
+Suggesties|Suggestions|Vorschläge|Suggerimenti|Sugerencias
+Lichte weergave|Light mode|Helle Ansicht|Modalità chiara|Modo claro
+Licht|Light|Hell|Chiaro|Claro
+Standaard weergave|Default mode|Standardansicht|Modalità standard|Modo estándar
+Standaard|Default|Standard|Standard|Estándar
+Donkere weergave|Dark mode|Dunkle Ansicht|Modalità scura|Modo oscuro
+Donker|Dark|Dunkel|Scuro|Oscuro
+Webshop|Webshop|Webshop|Webshop|Tienda
+Account|Account|Konto|Account|Cuenta
+Winkelwagen|Cart|Warenkorb|Carrello|Carrito
+Categorieën|Categories|Kategorien|Categorie|Categorías
+Alle categorieën|All categories|Alle Kategorien|Tutte le categorie|Todas las categorías
+Alle # categorieën|All # categories|Alle # Kategorien|Tutte le # categorie|Las # categorías
+Handschoenen|Gloves|Handschuhe|Guanti|Guantes
+Knuppels|Bats|Schläger|Mazze|Bates
+Ballen|Balls|Bälle|Palline|Pelotas
+Helmen|Helmets|Helme|Caschetti|Cascos
+Catcher|Catcher|Catcher|Ricevitore|Receptor
+Schoenen|Shoes|Schuhe|Scarpe|Calzado
+Clubkleding|Club clothing|Vereinskleidung|Abbigliamento società|Ropa de club
+Outlet|Outlet|Outlet|Outlet|Outlet
+Ontwerp op maat|Custom design|Selbst gestalten|Personalizza|Diseño a medida
+Teamkleding voor jouw vereniging|Team clothing for your club|Teamkleidung für deinen Verein|Abbigliamento per la tua società|Ropa de equipo para tu club
+Kleding|Clothing|Kleidung|Abbigliamento|Ropa
+Jerseys, broeken, jassen, petten|Jerseys, pants, jackets, caps|Trikots, Hosen, Jacken, Caps|Casacche, pantaloni, giacche, cappellini|Camisetas, pantalones, chaquetas, gorras
+Honkballen en softballen|Baseballs and softballs|Baseballs und Softballs|Palline da baseball e softball|Pelotas de béisbol y sóftbol
+BB-COR, composite, hout, fastpitch|BB-COR, composite, wood, fastpitch|BB-COR, Composite, Holz, Fastpitch|BB-COR, composito, legno, fastpitch|BB-COR, composite, madera, fastpitch
+Veld, catcher, eerste honk, training|Fielding, catcher, first base, training|Feld, Catcher, First Base, Training|Campo, ricevitore, prima base, allenamento|Campo, receptor, primera base, entrenamiento
+Spikes en turfs|Cleats and turfs|Cleats und Turfs|Tacchetti e turf|Tacos y turf
+Slag- en coachhelmen|Batting and coach helmets|Schlag- und Coachhelme|Caschetti da battuta e da coach|Cascos de bateo y de entrenador
+Slaghandschoenen|Batting gloves|Batting Gloves|Guanti da battuta|Guantes de bateo
+Grip aan de knuppel|Grip on the bat|Griff am Schläger|Presa sulla mazza|Agarre en el bate
+Masker, bodyprotector, scheenbeschermers|Mask, chest protector, leg guards|Maske, Brustschutz, Beinschützer|Maschera, pettorina, schinieri|Máscara, peto, espinilleras
+Veld|Field|Spielfeld|Campo|Campo
+Bases, netten, onderhoud|Bases, nets, maintenance|Bases, Netze, Pflege|Basi, reti, manutenzione|Bases, redes, mantenimiento
+Scheidsrechter|Umpire|Umpire|Arbitro|Árbitro
+Umpire gear|Umpire gear|Umpire-Ausrüstung|Attrezzatura arbitro|Equipo de árbitro
+Tassen|Bags|Taschen|Borse|Bolsas
+Bat bags en backpacks|Bat bags and backpacks|Bat Bags und Rucksäcke|Borse portamazze e zaini|Bolsas para bates y mochilas
+Accessoires|Accessories|Zubehör|Accessori|Accesorios
+Alles voor de dugout|Everything for the dugout|Alles für den Dugout|Tutto per il dugout|Todo para el dugout
+Tot #% korting|Up to #% off|Bis zu #% Rabatt|Fino al #% di sconto|Hasta un #% de descuento
+New Arrivals|New Arrivals|Neuheiten|Novità|Novedades
+New|New|Neu|Nuovi|Nuevas
+Arrivals|Arrivals|eingetroffen|arrivi|llegadas
+Net binnen|Just in|Gerade eingetroffen|Appena arrivati|Recién llegado
+Nieuw binnen|Just in|Neu eingetroffen|Nuovi arrivi|Novedades
+De collectie van de Holland Series|The Holland Series collection|Die Kollektion der Holland Series|La collezione delle Holland Series|La colección de las Holland Series
+Alle configurators|All configurators|Alle Konfiguratoren|Tutti i configuratori|Todos los configuradores
+Handschoenen, teamkleding en tassen|Gloves, team clothing and bags|Handschuhe, Teamkleidung und Taschen|Guanti, abbigliamento e borse|Guantes, ropa de equipo y bolsas
+Hoofdmenu|Main menu|Hauptmenü|Menu principale|Menú principal
+Handschoenen moet je passen.|Gloves need to be tried on.|Handschuhe muss man anprobieren.|I guanti vanno provati.|Los guantes hay que probárselos.
+In de showroom van het SSK European Baseball Center vind je de complete collectie. Kom langs, pas en vergelijk.|The full collection is in the showroom of the SSK European Baseball Center. Come by, try and compare.|Im Showroom des SSK European Baseball Center findest du die komplette Kollektion. Komm vorbei, probiere an und vergleiche.|Nello showroom dell’SSK European Baseball Center trovi la collezione completa. Vieni a provare e confrontare.|En el showroom del SSK European Baseball Center está la colección completa. Ven, pruébatela y compara.
+Route plannen|Get directions|Route planen|Indicazioni|Cómo llegar
+Bel ons|Call us|Ruf uns an|Chiamaci|Llámanos
+Openingstijden deze week|Opening hours this week|Öffnungszeiten diese Woche|Orari di questa settimana|Horario de esta semana
+Openingstijden|Opening hours|Öffnungszeiten|Orari|Horario
+Gesloten|Closed|Geschlossen|Chiuso|Cerrado
+vandaag|today|heute|oggi|hoy
+Honkbal en softbal voor spelers, teams en verenigingen.|Baseball and softball for players, teams and clubs.|Baseball und Softball für Spieler, Teams und Vereine.|Baseball e softball per giocatori, squadre e società.|Béisbol y sóftbol para jugadores, equipos y clubes.
+Shop|Shop|Shop|Shop|Tienda
+Service|Service|Service|Assistenza|Servicio
+Levertijden|Delivery times|Lieferzeiten|Tempi di consegna|Plazos de entrega
+Levertijd|Delivery time|Lieferzeit|Tempo di consegna|Plazo de entrega
+Alle levertijden|All delivery times|Alle Lieferzeiten|Tutti i tempi di consegna|Todos los plazos de entrega
+Retour Zenden|Returns|Rücksendung|Resi|Devoluciones
+Niet Te Ruilen|Not exchangeable|Vom Umtausch ausgeschlossen|Non sostituibili|Sin cambios
+Maten|Sizes|Größen|Taglie|Tallas
+Garantie|Warranty|Garantie|Garanzia|Garantía
+Prijslijst|Price list|Preisliste|Listino prezzi|Lista de precios
+Algemene voorwaarden|Terms and conditions|Allgemeine Geschäftsbedingungen|Condizioni generali|Condiciones generales
+Privacy Verklaring|Privacy statement|Datenschutzerklärung|Informativa sulla privacy|Política de privacidad
+Voor clubs|For clubs|Für Vereine|Per le società|Para clubes
+Bedrukken en borduren|Printing and embroidery|Bedrucken und Besticken|Stampa e ricamo|Estampación y bordado
+Veldmateriaal|Field equipment|Platzausrüstung|Attrezzatura da campo|Material de campo
+Voorverkoop ballen #|Ball pre-sale #|Ballvorverkauf #|Prevendita palline #|Preventa de pelotas #
+Broeken|Pants|Hosen|Pantaloni|Pantalones
+Jerseys|Jerseys|Trikots|Casacche|Camisetas
+Shorts|Shorts|Shorts|Pantaloncini|Pantalones cortos
+Honkbal Jassen|Baseball jackets|Baseballjacken|Giacche da baseball|Chaquetas de béisbol
+Windbreakers|Windbreakers|Windbreaker|Giacche a vento|Cortavientos
+Hoodies & T-shirts|Hoodies & T-shirts|Hoodies & T-Shirts|Felpe e T-shirt|Sudaderas y camisetas
+Ondershirts|Undershirts|Unterziehshirts|Sottomaglie|Camisetas interiores
+Compression Gear|Compression gear|Kompressionskleidung|Abbigliamento compressivo|Ropa de compresión
+Sliding Broeken|Sliding shorts|Sliding-Hosen|Pantaloncini da scivolata|Pantalones de deslizamiento
+Petten|Caps|Caps|Cappellini|Gorras
+Riemen|Belts|Gürtel|Cinture|Cinturones
+Sportsokken|Sports socks|Sportsocken|Calze sportive|Calcetines deportivos
+Alles|All|Alle|Tutto|Todo
+Alle|All|Alle|Tutti|Todos
+Alle # subcategorieën|All # subcategories|Alle # Unterkategorien|Tutte le # sottocategorie|Las # subcategorías
+Teamkleding op maat|Custom team clothing|Teamkleidung nach Maß|Abbigliamento su misura|Ropa de equipo a medida
+Kleur|Colour|Farbe|Colore|Color
+Kleuren|Colours|Farben|Colori|Colores
+Alle kleuren|All colours|Alle Farben|Tutti i colori|Todos los colores
+Black|Black|Schwarz|Nero|Negro
+White|White|Weiß|Bianco|Blanco
+Red|Red|Rot|Rosso|Rojo
+Blue|Blue|Blau|Blu|Azul
+Green|Green|Grün|Verde|Verde
+Grey|Grey|Grau|Grigio|Gris
+Gold|Gold|Gold|Oro|Dorado
+Silver|Silver|Silber|Argento|Plateado
+Brown|Brown|Braun|Marrone|Marrón
+Orange|Orange|Orange|Arancione|Naranja
+Pink|Pink|Pink|Rosa|Rosa
+Purple|Purple|Violett|Viola|Morado
+Yellow|Yellow|Gelb|Giallo|Amarillo
+Dark Green|Dark Green|Dunkelgrün|Verde scuro|Verde oscuro
+Dark Grey|Dark Grey|Dunkelgrau|Grigio scuro|Gris oscuro
+Light Blue|Light Blue|Hellblau|Azzurro|Azul claro
+Navy Blue|Navy Blue|Marineblau|Blu navy|Azul marino
+Royal Blue|Royal Blue|Königsblau|Blu royal|Azul royal
+Transparent|Transparent|Transparent|Trasparente|Transparente
+Niet opgegeven|Not specified|Nicht angegeben|Non indicato|No indicado
+Maat|Size|Größe|Taglia|Talla
+Alle maten|All sizes|Alle Größen|Tutte le taglie|Todas las tallas
+Adult|Adult|Erwachsene|Adulto|Adulto
+Youth|Youth|Jugend|Ragazzi|Juvenil
+Jeugd|Youth|Jugend|Ragazzi|Juvenil
+Kids|Kids|Kinder|Bambini|Niños
+Boys|Boys|Jungen|Ragazzi|Niños
+Men|Men|Herren|Uomo|Hombre
+Vorige categorieën|Previous categories|Vorherige Kategorien|Categorie precedenti|Categorías anteriores
+Volgende categorieën|Next categories|Nächste Kategorien|Categorie successive|Categorías siguientes
+Bekijk|View|Ansehen|Vedi|Ver
+Bekijk product|View product|Produkt ansehen|Vedi prodotto|Ver producto
+Bekijk dit product|View this product|Dieses Produkt ansehen|Vedi questo prodotto|Ver este producto
+Toon nog #|Show # more|Weitere # anzeigen|Mostra altri #|Mostrar # más
+van #|of #|von #|di #|de #
+# producten|# products|# Produkte|# prodotti|# productos
+# product|# product|# Produkt|# prodotto|# producto
+Toon # producten|Show # products|# Produkte anzeigen|Mostra # prodotti|Mostrar # productos
+Toon # product|Show # product|# Produkt anzeigen|Mostra # prodotto|Mostrar # producto
+Merk niet vermeld|Brand not listed|Marke nicht angegeben|Marca non indicata|Marca no indicada
+Kleurfilter|Colour filter|Farbfilter|Filtro colore|Filtro de color
+Populair|Popular|Beliebt|Popolari|Populares
+Catalogus laden…|Loading catalogue…|Katalog wird geladen…|Caricamento catalogo…|Cargando catálogo…
+Geen producten gevonden.|No products found.|Keine Produkte gefunden.|Nessun prodotto trovato.|No se han encontrado productos.
+In de omschrijving|In the description|In der Beschreibung|Nella descrizione|En la descripción
+De catalogus kon niet laden. Probeer opnieuw of zoek in de webshop.|The catalogue could not load. Try again or search the webshop.|Der Katalog konnte nicht geladen werden. Versuche es erneut oder suche im Webshop.|Impossibile caricare il catalogo. Riprova o cerca nel webshop.|No se pudo cargar el catálogo. Inténtalo de nuevo o busca en la tienda.
+Honkballen|Baseballs|Baseballs|Palline da baseball|Pelotas de béisbol
+Softballen|Softballs|Softballs|Palline da softball|Pelotas de sóftbol
+Trainingsballen|Training balls|Trainingsbälle|Palline da allenamento|Pelotas de entrenamiento
+Overige|Other|Sonstige|Altro|Otros
+Overigen|Other|Sonstige|Altro|Otros
+Materiaal|Material|Material|Materiale|Material
+Laden|Loading|Laden|Caricamento|Cargando
+# · Pagina niet gevonden|# · Page not found|# · Seite nicht gefunden|# · Pagina non trovata|# · Página no encontrada
+Foutbal|Foul ball|Foul Ball|Foul ball|Foul
+Deze pagina bestaat niet of is verplaatst. Geen punt: je staat zo weer op het veld.|This page does not exist or has moved. No problem: you will be back on the field in no time.|Diese Seite gibt es nicht oder sie wurde verschoben. Kein Problem: Du stehst gleich wieder auf dem Feld.|Questa pagina non esiste o è stata spostata. Nessun problema: torni subito in campo.|Esta página no existe o se ha movido. No pasa nada: enseguida vuelves al campo.
+Naar de homepage|To the homepage|Zur Startseite|Alla pagina iniziale|A la página de inicio
+Bekijk de webshop|Visit the webshop|Zum Webshop|Vai al webshop|Ver la tienda
+Naar het product|To the product|Zum Produkt|Vai al prodotto|Ir al producto
+Terug|Back|Zurück|Indietro|Volver
+Foto's|Photos|Fotos|Foto|Fotos
+Productfoto's|Product photos|Produktfotos|Foto del prodotto|Fotos del producto
+Productfoto|Product photo|Produktfoto|Foto del prodotto|Foto del producto
+Productomschrijving|Product description|Produktbeschreibung|Descrizione del prodotto|Descripción del producto
+Lees meer|Read more|Mehr lesen|Leggi di più|Leer más
+Lees minder|Read less|Weniger lesen|Leggi meno|Leer menos
+Kenmerken en service|Details and service|Details und Service|Dettagli e assistenza|Características y servicio
+Kenmerken|Details|Details|Caratteristiche|Características
+Ook interessant|You may also like|Auch interessant|Potrebbe interessarti|También te puede interesar
+Past hierbij|Goes well with this|Passt dazu|Si abbina a questo|Combina con esto
+Vorige producten|Previous products|Vorherige Produkte|Prodotti precedenti|Productos anteriores
+Volgende producten|Next products|Nächste Produkte|Prodotti successivi|Productos siguientes
+Vergelijkbare producten, scroll horizontaal|Similar products, scroll horizontally|Ähnliche Produkte, horizontal scrollen|Prodotti simili, scorri in orizzontale|Productos similares, desplázate en horizontal
+Laatst bekeken|Recently viewed|Zuletzt angesehen|Visti di recente|Vistos recientemente
+Foto groot|Enlarged photo|Großes Foto|Foto ingrandita|Foto ampliada
+Foto # van # groot bekijken|Enlarge photo # of #|Foto # von # vergrößern|Ingrandisci foto # di #|Ampliar foto # de #
+Foto #|Photo #|Foto #|Foto #|Foto #
+Vorige foto|Previous photo|Vorheriges Foto|Foto precedente|Foto anterior
+Volgende foto|Next photo|Nächstes Foto|Foto successiva|Foto siguiente
+incl. btw|incl. VAT|inkl. MwSt.|IVA inclusa|IVA incluido
+Kies je maat|Choose your size|Wähle deine Größe|Scegli la taglia|Elige tu talla
+Je bevestigt de maat in de webshop.|You confirm the size in the webshop.|Die Größe bestätigst du im Webshop.|Confermi la taglia nel webshop.|Confirmas la talla en la tienda online.
+Rugnummer|Back number|Rückennummer|Numero sulla schiena|Dorsal
+Borstnummer|Chest number|Brustnummer|Numero sul petto|Número en el pecho
+Mouwnummer|Sleeve number|Ärmelnummer|Numero sulla manica|Número en la manga
+Borstnummer Ja of Nee|Chest number yes or no|Brustnummer ja oder nein|Numero sul petto sì o no|Número en el pecho sí o no
+Geen Nummer|No number|Keine Nummer|Nessun numero|Sin número
+geen nummer|no number|keine Nummer|nessun numero|sin número
+Geen Naam|No name|Kein Name|Nessun nome|Sin nombre
+.geen clubnaam (zonder opdruk)|No club name (no print)|Kein Vereinsname (ohne Aufdruck)|Nessun nome società (senza stampa)|Sin nombre de club (sin estampación)
+Naam Club|Club name|Vereinsname|Nome società|Nombre del club
+Naam|Name|Name|Nome|Nombre
+Naam Ja of Nee|Name yes or no|Name ja oder nein|Nome sì o no|Nombre sí o no
+Nummer|Number|Nummer|Numero|Número
+Ja|Yes|Ja|Sì|Sí
+Nee|No|Nein|No|No
+Naam Pet + Locatie|Name on cap + position|Name auf Cap + Position|Nome sul cappellino + posizione|Nombre en la gorra + posición
+Nummer Pet + Locatie|Number on cap + position|Nummer auf Cap + Position|Numero sul cappellino + posizione|Número en la gorra + posición
+Ja, Linkerkant|Yes, left side|Ja, linke Seite|Sì, lato sinistro|Sí, lado izquierdo
+Ja, Rechterkant|Yes, right side|Ja, rechte Seite|Sì, lato destro|Sí, lado derecho
+Ja, Achterkant|Yes, back|Ja, hinten|Sì, dietro|Sí, detrás
+Ja, Achter|Yes, back|Ja, hinten|Sì, dietro|Sí, detrás
+Ja, Links|Yes, left|Ja, links|Sì, a sinistra|Sí, a la izquierda
+Ja (één kleur)|Yes (one colour)|Ja (eine Farbe)|Sì (un colore)|Sí (un color)
+Ja (# kleur)|Yes (# colour)|Ja (# Farbe)|Sì (# colore)|Sí (# color)
+Ja (# kleuren)|Yes (# colours)|Ja (# Farben)|Sì (# colori)|Sí (# colores)
+Ja, # kleuren|Yes, # colours|Ja, # Farben|Sì, # colori|Sí, # colores
+Ja (twee kleuren)|Yes (two colours)|Ja (zwei Farben)|Sì (due colori)|Sí (dos colores)
+Ja (# Kleur Nummer)|Yes (#-colour number)|Ja (#-farbige Nummer)|Sì (numero a # colore)|Sí (número a # color)
+Ja (# Kleur Naam)|Yes (#-colour name)|Ja (#-farbiger Name)|Sì (nome a # colore)|Sí (nombre a # color)
+Ja (# kleur: wit)|Yes (# colour: white)|Ja (# Farbe: Weiß)|Sì (# colore: bianco)|Sí (# color: blanco)
+Ja (# Kleur Nummer Opgenaaid)|Yes (#-colour number, sewn on)|Ja (#-farbige Nummer, aufgenäht)|Sì (numero a # colore, cucito)|Sí (número a # color, cosido)
+Ja (# Kleur Opgenaaid)|Yes (# colour, sewn on)|Ja (# Farbe, aufgenäht)|Sì (# colore, cucito)|Sí (# color, cosido)
+Ja (# kleuren opgenaaid)|Yes (# colours, sewn on)|Ja (# Farben, aufgenäht)|Sì (# colori, cucito)|Sí (# colores, cosido)
+Ja (twee kleuren opgenaaid)|Yes (two colours, sewn on)|Ja (zwei Farben, aufgenäht)|Sì (due colori, cucito)|Sí (dos colores, cosido)
+Ja (drie kleuren opgenaaid)|Yes (three colours, sewn on)|Ja (drei Farben, aufgenäht)|Sì (tre colori, cucito)|Sí (tres colores, cosido)
+Ja, Glove Conditioner|Yes, Glove Conditioner|Ja, Glove Conditioner|Sì, Glove Conditioner|Sí, Glove Conditioner
+Ja, Glove Oil|Yes, Glove Oil|Ja, Glove Oil|Sì, Glove Oil|Sí, Glove Oil
+Bestel in de webshop|Order in the webshop|Im Webshop bestellen|Ordina nel webshop|Pedir en la tienda online
+Bestel|Order|Bestellen|Ordina|Pedir
+Levertijd en voorraad in de webshop|Delivery time and stock in the webshop|Lieferzeit und Bestand im Webshop|Tempi e disponibilità nel webshop|Plazo y disponibilidad en la tienda online
+Passen in de showroom in Kwintsheul|Try it on in the Kwintsheul showroom|Anprobieren im Showroom in Kwintsheul|Provalo nello showroom di Kwintsheul|Pruébatelo en el showroom de Kwintsheul
+Retourneren kan|Returns possible|Rückgabe möglich|Reso possibile|Se admiten devoluciones
+Zo werkt retour zenden|How returns work|So funktioniert die Rücksendung|Come funziona il reso|Cómo funcionan las devoluciones
+Artikelnummer|Item number|Artikelnummer|Codice articolo|Número de artículo
+Artikel|Item|Artikel|Articolo|Artículo
+Categorie|Category|Kategorie|Categoria|Categoría
+Soort|Type|Art|Tipo|Tipo
+Vragen over dit product?|Questions about this product?|Fragen zu diesem Produkt?|Domande su questo prodotto?|¿Preguntas sobre este producto?
+Bel of mail de showroom, of kom langs om het in handen te hebben.|Call or email the showroom, or come by to hold it yourself.|Ruf im Showroom an, schreib eine E-Mail oder komm vorbei und nimm es in die Hand.|Chiama o scrivi allo showroom, oppure vieni a toccarlo con mano.|Llama o escribe al showroom, o ven a verlo en persona.
+♡ Bewaar|♡ Save|♡ Merken|♡ Salva|♡ Guardar
+♥ Bewaard|♥ Saved|♥ Gemerkt|♥ Salvato|♥ Guardado
+Deel|Share|Teilen|Condividi|Compartir
+Controleer de actuele voorraad in de webshop|Check current stock in the webshop|Aktuellen Bestand im Webshop prüfen|Controlla la disponibilità nel webshop|Consulta la disponibilidad en la tienda online
+Voorraad controleren…|Checking stock…|Bestand wird geprüft…|Controllo disponibilità…|Comprobando disponibilidad…
+Op voorraad|In stock|Auf Lager|Disponibile|En stock
+Nu niet op voorraad|Not in stock right now|Derzeit nicht auf Lager|Al momento non disponibile|Ahora sin existencias
+Niet op voorraad · controleer de levertijd|Not in stock · check the delivery time|Nicht auf Lager · Lieferzeit prüfen|Non disponibile · controlla i tempi di consegna|Sin existencias · consulta el plazo de entrega
+Te bestellen · controleer de levertijd|Available to order · check the delivery time|Bestellbar · Lieferzeit prüfen|Ordinabile · controlla i tempi di consegna|Se puede pedir · consulta el plazo de entrega
+Online bestellen is momenteel niet mogelijk|Online ordering is not possible right now|Online-Bestellung derzeit nicht möglich|Al momento non è possibile ordinare online|Ahora no es posible pedir online
+Bekijk de levertijd in de webshop|See the delivery time in the webshop|Lieferzeit im Webshop ansehen|Vedi i tempi di consegna nel webshop|Consulta el plazo de entrega en la tienda online
+Voorraad en uitvoering|Stock and version|Bestand und Ausführung|Disponibilità e versione|Disponibilidad y versión
+Maak een keuze|Make a choice|Bitte wählen|Fai una scelta|Elige una opción
+Deze combinatie is niet leverbaar. Kies een andere uitvoering.|This combination is not available. Choose another version.|Diese Kombination ist nicht lieferbar. Wähle eine andere Ausführung.|Questa combinazione non è disponibile. Scegli un’altra versione.|Esta combinación no está disponible. Elige otra versión.
+Product niet gevonden · SSK Europe|Product not found · SSK Europe|Produkt nicht gefunden · SSK Europe|Prodotto non trovato · SSK Europe|Producto no encontrado · SSK Europe
+Niet gevonden|Not found|Nicht gefunden|Non trovato|No encontrado
+Dit product staat niet in ons overzicht|This product is not in our overview|Dieses Produkt ist nicht in unserer Übersicht|Questo prodotto non è nel nostro elenco|Este producto no está en nuestro catálogo
+Het kan nieuw zijn of net uit het assortiment. In de webshop zie je de actuele stand.|It may be new or just discontinued. The webshop shows the current situation.|Es kann neu oder gerade aus dem Sortiment sein. Den aktuellen Stand siehst du im Webshop.|Potrebbe essere nuovo o appena uscito di produzione. Nel webshop trovi la situazione aggiornata.|Puede ser nuevo o acabar de retirarse. En la tienda online ves la situación actual.
+Nog geen foto|No photo yet|Noch kein Foto|Ancora nessuna foto|Aún sin foto
+Verwijder|Remove|Entfernen|Rimuovi|Quitar
+Opgeslagen in deze browser. Bekijk de productpagina voor de actuele prijs en voorraad.|Saved in this browser. See the product page for the current price and stock.|In diesem Browser gespeichert. Aktuellen Preis und Bestand siehst du auf der Produktseite.|Salvato in questo browser. Prezzo e disponibilità aggiornati sono nella pagina prodotto.|Guardado en este navegador. Consulta el precio y la disponibilidad en la página del producto.
+Vergelijking openen|Open comparison|Vergleich öffnen|Apri confronto|Abrir comparación
+Alleen in deze browser. Je voorkeuren veranderen je bestelling niet.|Only in this browser. Your preferences do not change your order.|Nur in diesem Browser. Deine Vorlieben ändern deine Bestellung nicht.|Solo in questo browser. Le preferenze non modificano il tuo ordine.|Solo en este navegador. Tus preferencias no cambian tu pedido.
+Kies mijn club|Choose my club|Meinen Verein wählen|Scegli la mia società|Elegir mi club
+Sport|Sport|Sportart|Sport|Deporte
+Geen voorkeur|No preference|Keine Vorliebe|Nessuna preferenza|Sin preferencia
+Honkbal|Baseball|Baseball|Baseball|Béisbol
+Softbal|Softball|Softball|Softball|Sóftbol
+Positie|Position|Position|Ruolo|Posición
+Pitcher|Pitcher|Pitcher|Lanciatore|Lanzador
+Infield|Infield|Infield|Interno|Cuadro interior
+Outfield|Outfield|Outfield|Esterno|Jardín
+First base|First base|First Base|Prima base|Primera base
+Werphand|Throwing hand|Wurfhand|Mano di lancio|Mano de lanzar
+Rechts|Right|Rechts|Destra|Derecha
+Links|Left|Links|Sinistra|Izquierda
+Shirtmaat|Shirt size|Shirtgröße|Taglia maglia|Talla de camiseta
+Schoenmaat|Shoe size|Schuhgröße|Numero di scarpe|Talla de calzado
+Bijvoorbeeld #|For example #|Zum Beispiel #|Per esempio #|Por ejemplo #
+Voorkeuren opslaan|Save preferences|Vorlieben speichern|Salva preferenze|Guardar preferencias
+Voorkeuren wissen|Clear preferences|Vorlieben löschen|Cancella preferenze|Borrar preferencias
+Link gekopieerd|Link copied|Link kopiert|Link copiato|Enlace copiado
+Maat Hoodie|Hoodie size|Hoodie-Größe|Taglia felpa|Talla de sudadera
+Maat Pet|Cap size|Cap-Größe|Taglia cappellino|Talla de gorra
+Maat Cap|Cap size|Cap-Größe|Taglia cappellino|Talla de gorra
+Flex Cap Maat|Flex cap size|Flex-Cap-Größe|Taglia flex cap|Talla de gorra flex
+Maat EU|EU size|EU-Größe|Taglia EU|Talla EU
+Maat Helm|Helmet size|Helmgröße|Taglia caschetto|Talla de casco
+Maat Catcher/Coach Helm|Catcher/coach helmet size|Größe Catcher-/Coachhelm|Taglia caschetto ricevitore/coach|Talla de casco receptor/entrenador
+Maat Kousen|Sock size|Strumpfgröße|Taglia calze|Talla de medias
+Japanse Maat|Japanese size|Japanische Größe|Taglia giapponese|Talla japonesa
+Riem Maat|Belt size|Gürtelgröße|Taglia cintura|Talla de cinturón
+Club Embleem|Club emblem|Vereinsemblem|Emblema società|Emblema del club
+Weerstand Model|Resistance model|Widerstandsmodell|Modello di resistenza|Modelo de resistencia
+Inclusief toque|Including cup|Inklusive Tiefschutz|Conchiglia inclusa|Coquilla incluida
+Lengte / Gewicht|Length / weight|Länge / Gewicht|Lunghezza / peso|Longitud / peso
+Pet logo op short|Cap logo on shorts|Cap-Logo auf Shorts|Logo del cappellino sui pantaloncini|Logo de la gorra en el pantalón
+Welke Hand|Which hand|Welche Hand|Quale mano|Qué mano
+Welke hand|Which hand|Welche Hand|Quale mano|Qué mano
+inclusief onderhoudsmiddel(en)|including care product(s)|inklusive Pflegemittel|prodotto per la cura incluso|producto(s) de cuidado incluido(s)
+kleur veter|lace colour|Schnürfarbe|colore del laccio|color del cordón
+Inclusief ESRI Logo Achterop|Including ESRI logo on the back|Inklusive ESRI-Logo hinten|Logo ESRI sul retro incluso|Logotipo ESRI detrás incluido
+Waarde Kadobon|Gift card value|Wert des Gutscheins|Valore del buono regalo|Valor de la tarjeta regalo
+Been|Leg|Bein|Gamba|Pierna
+LHB (Linkshandige Slagman)|LHB (left-handed batter)|LHB (Linkshänder)|LHB (battitore mancino)|LHB (bateador zurdo)
+RHB (Rechtshandige Slagman)|RHB (right-handed batter)|RHB (Rechtshänder)|RHB (battitore destro)|RHB (bateador diestro)
+Rechts (LHB)|Right (LHB)|Rechts (LHB)|Destra (LHB)|Derecha (LHB)
+Links (RHB)|Left (RHB)|Links (RHB)|Sinistra (RHB)|Izquierda (RHB)
+Scarlet (= rood)|Scarlet (= red)|Scarlet (= Rot)|Scarlet (= rosso)|Scarlet (= rojo)
+Tan ("leer" kleur)|Tan ("leather" colour)|Tan ("Leder"-Farbe)|Tan (color "cuoio")|Tan (color "cuero")
++# cm (Standaard lengte)|+# cm (standard length)|+# cm (Standardlänge)|+# cm (lunghezza standard)|+# cm (largo estándar)
+Medium - Blauw|Medium - Blue|Medium - Blau|Medium - Blu|Medium - Azul
+Heavy - Zwart|Heavy - Black|Heavy - Schwarz|Heavy - Nero|Heavy - Negro
+Jeugd Maat (Tot #cm)|Youth size (up to #cm)|Jugendgröße (bis #cm)|Taglia ragazzi (fino a #cm)|Talla juvenil (hasta #cm)
+Reguliere Maat (Tot #cm)|Regular size (up to #cm)|Normale Größe (bis #cm)|Taglia regolare (fino a #cm)|Talla normal (hasta #cm)
+Langere Maat (Tot #cm)|Longer size (up to #cm)|Längere Größe (bis #cm)|Taglia lunga (fino a #cm)|Talla larga (hasta #cm)
+Jeugd (t/m maat #)|Youth (up to size #)|Jugend (bis Größe #)|Ragazzi (fino alla taglia #)|Juvenil (hasta la talla #)
+XS (t/m maat #)|XS (up to size #)|XS (bis Größe #)|XS (fino alla taglia #)|XS (hasta la talla #)
+S (maat #-#)|S (size #-#)|S (Größe #-#)|S (taglia #-#)|S (talla #-#)
+M (maat #-#)|M (size #-#)|M (Größe #-#)|M (taglia #-#)|M (talla #-#)
+L (maat #-#)|L (size #-#)|L (Größe #-#)|L (taglia #-#)|L (talla #-#)
+# stuks|# pieces|# Stück|# pezzi|# unidades
+SSK Europe|SSK Europe|SSK Europe|SSK Europe|SSK Europe
+Naar je winkelwagen|To your cart|Zu deinem Warenkorb|Vai al carrello|Ir a tu carrito
+Naar winkelwagen|To cart|Zum Warenkorb|Al carrello|Al carrito
+€ # per stuk|€ # each|€ # pro Stück|€ # al pezzo|€ # por unidad
+Aantal|Quantity|Anzahl|Quantità|Cantidad
+Eén minder|One less|Eins weniger|Uno in meno|Uno menos
+Eén meer|One more|Eins mehr|Uno in più|Uno más
+Subtotaal|Subtotal|Zwischensumme|Subtotale|Subtotal
+Je voegt dit artikel toe aan je SSK-winkelwagen bij CCV. Daar zie je ook de verzendkosten en kun je afrekenen.|This adds the item to your SSK cart at CCV. There you also see the shipping costs and can check out.|Du legst diesen Artikel in deinen SSK-Warenkorb bei CCV. Dort siehst du auch die Versandkosten und kannst bezahlen.|Aggiungi questo articolo al tuo carrello SSK su CCV. Lì vedi anche le spese di spedizione e puoi pagare.|Añades este artículo a tu carrito SSK en CCV. Allí verás también los gastos de envío y podrás pagar.
+Toevoegen en naar winkelwagen|Add and go to cart|Hinzufügen und zum Warenkorb|Aggiungi e vai al carrello|Añadir e ir al carrito
+Alle maten en opties|All sizes and options|Alle Größen und Optionen|Tutte le taglie e opzioni|Todas las tallas y opciones
+Complete Sets|Complete sets|Komplette Sets|Set completi|Conjuntos completos
+Catcher Handschoenen|Catcher's mitts|Catcher-Mitts|Guanti da ricevitore|Guantes de receptor
+Catcher Helmen|Catcher's helmets|Catcher-Helme|Caschetti da ricevitore|Cascos de receptor
+Maskers|Masks|Masken|Maschere|Máscaras
+Body Protectors|Chest protectors|Brustschützer|Pettorine|Petos
+Legguards|Leg guards|Beinschützer|Schinieri|Espinilleras
+Catcher Uitrusting|Catcher's gear|Catcher-Ausrüstung|Attrezzatura ricevitore|Equipo de receptor
+Trainings materiaal|Training equipment|Trainingsmaterial|Attrezzatura da allenamento|Material de entrenamiento
+Zonnebrillen|Sunglasses|Sonnenbrillen|Occhiali da sole|Gafas de sol
+Handschoen onderhoud|Glove care|Handschuhpflege|Cura del guanto|Cuidado del guante
+Field Masks|Field masks|Feldmasken|Maschere da campo|Máscaras de campo
+Toque broek|Cup shorts|Tiefschutzhosen|Pantaloncini con conchiglia|Pantalón con coquilla
+Fan Artikelen|Fan articles|Fanartikel|Articoli per tifosi|Artículos para aficionados
+Protective gear|Protective gear|Schutzausrüstung|Protezioni|Protecciones
+Honken|Bases|Bases|Basi|Bases
+Platen|Plates|Plates|Piatti|Platos
+Ballen Tonnen/Tassen|Ball buckets/bags|Balleimer/-taschen|Secchi/borse per palline|Cubos/bolsas para pelotas
+Metalen Spikes|Metal cleats|Metall-Spikes|Tacchetti in metallo|Tacos de metal
+Rubber / Plastic Noppen vanaf Maat #|Rubber / plastic studs from size #|Gummi-/Kunststoffstollen ab Größe #|Tacchetti in gomma/plastica dal numero #|Tacos de goma/plástico desde la talla #
+Beeball t/m Maat #|Beeball up to size #|Beeball bis Größe #|Beeball fino al numero #|Beeball hasta la talla #
+Turfs/Coach schoenen|Turf/coach shoes|Turf-/Coachschuhe|Scarpe turf/da coach|Calzado turf/de entrenador
+Veld Handschoenen|Fielding gloves|Feldhandschuhe|Guanti da campo|Guantes de campo
+Eerste Honk Handschoenen|First base mitts|First-Base-Mitts|Guanti da prima base|Guantes de primera base
+Trainings Handschoenen|Training gloves|Trainingshandschuhe|Guanti da allenamento|Guantes de entrenamiento
+Slaghelmen|Batting helmets|Schlaghelme|Caschetti da battuta|Cascos de bateo
+Coach Helmen|Coach helmets|Coachhelme|Caschetti da coach|Cascos de entrenador
+Player Tassen|Player bags|Spielertaschen|Borse giocatore|Bolsas de jugador
+Team Tassen|Team bags|Teamtaschen|Borse squadra|Bolsas de equipo
+Catcher Tassen|Catcher's bags|Catchertaschen|Borse ricevitore|Bolsas de receptor
+Personal Knuppeltassen|Personal bat bags|Persönliche Bat Bags|Borse portamazze personali|Bolsas para bates personales
+Serie|Series|Serie|Serie|Serie
+Alle series|All series|Alle Serien|Tutte le serie|Todas las series
+Lengte|Length|Länge|Lunghezza|Longitud
+Alle lengtes|All lengths|Alle Längen|Tutte le lunghezze|Todas las longitudes
+Drop|Drop|Drop|Drop|Drop
+Alle drops|All drops|Alle Drops|Tutti i drop|Todos los drops
+Keurmerk|Certification|Prüfzeichen|Omologazione|Certificación
+Alle keurmerken|All certifications|Alle Prüfzeichen|Tutte le omologazioni|Todas las certificaciones
+Zoek je clubkleding|Find your club clothing|Finde deine Vereinskleidung|Trova l’abbigliamento della tua società|Busca la ropa de tu club
+Alle clubs|All clubs|Alle Vereine|Tutte le società|Todos los clubes
+Club|Club|Verein|Società|Club
+Kies je vereniging|Choose your club|Wähle deinen Verein|Scegli la tua società|Elige tu club
+Eigen teamkleding ontwerpen|Design your own team clothing|Eigene Teamkleidung gestalten|Crea il tuo abbigliamento di squadra|Diseña tu ropa de equipo
+Binnenkort stel je hier jullie eigen tenue samen.|Soon you can put together your own uniform here.|Bald stellst du hier euer eigenes Outfit zusammen.|Presto potrai comporre qui la vostra divisa.|Pronto podrás crear aquí vuestra equipación.
+Typ je clubnaam…|Type your club name…|Vereinsnamen eingeben…|Scrivi il nome della società…|Escribe el nombre de tu club…
+Zomer Korting|Summer sale|Sommer-Rabatt|Sconti estivi|Rebajas de verano
+Winkel|Shop|Laden|Negozio|Tienda
+Maak het|Make it|Mach es|Rendilo|Hazlo
+van jou.|yours.|zu deinem.|tuo.|tuyo.
+Jouw handschoen. Jullie clubkleuren.|Your glove. Your club colours.|Dein Handschuh. Eure Vereinsfarben.|Il tuo guanto. I colori della vostra società.|Tu guante. Los colores de vuestro club.
+Elk detail begint bij jou.|Every detail starts with you.|Jedes Detail beginnt bei dir.|Ogni dettaglio parte da te.|Cada detalle empieza en ti.
+De handschoen- en tasconfigurator openen in een nieuw tabblad.|The glove and bag configurators open in a new tab.|Handschuh- und Taschenkonfigurator öffnen in einem neuen Tab.|I configuratori di guanti e borse si aprono in una nuova scheda.|Los configuradores de guantes y bolsas se abren en una pestaña nueva.
+Kies je product|Choose your product|Wähle dein Produkt|Scegli il prodotto|Elige tu producto
+Kies een product|Choose a product|Wähle ein Produkt|Scegli un prodotto|Elige un producto
+Teamkleding|Team clothing|Teamkleidung|Abbigliamento squadra|Ropa de equipo
+Van jouw idee naar het veld.|From your idea to the field.|Von deiner Idee aufs Feld.|Dalla tua idea al campo.|De tu idea al campo.
+Liever het assortiment bekijken? Bekijk clubkleding|Prefer to browse? See club clothing|Lieber stöbern? Vereinskleidung ansehen|Preferisci sfogliare? Vedi l’abbigliamento società|¿Prefieres ver el surtido? Ver ropa de club
+Liever het assortiment bekijken?|Prefer to browse the range?|Lieber im Sortiment stöbern?|Preferisci vedere l’assortimento?|¿Prefieres ver el surtido?
+Bekijk clubkleding|See club clothing|Vereinskleidung ansehen|Vedi abbigliamento società|Ver ropa de club
+Clubkleding bekijken|See club clothing|Vereinskleidung ansehen|Vedi abbigliamento società|Ver ropa de club
+Start je handschoenontwerp|Start your glove design|Starte dein Handschuhdesign|Inizia a creare il guanto|Empieza el diseño de tu guante
+Start ontwerp|Start design|Design starten|Inizia|Empezar diseño
+Voorbeeld van een custom SSK-handschoen in cardinalrood en wit|Example of a custom SSK glove in cardinal red and white|Beispiel eines individuellen SSK-Handschuhs in Cardinalrot und Weiß|Esempio di guanto SSK personalizzato rosso cardinale e bianco|Ejemplo de guante SSK personalizado en rojo cardenal y blanco
+Voorbeeld uit de Glove Customizer|Example from the Glove Customizer|Beispiel aus dem Glove Customizer|Esempio dal Glove Customizer|Ejemplo del Glove Customizer
+Jouw spel. Jouw handschoen.|Your game. Your glove.|Dein Spiel. Dein Handschuh.|Il tuo gioco. Il tuo guanto.|Tu juego. Tu guante.
+Kies je model, kleuren en borduring. Bestellen en afrekenen doe je via de SSK Europe-webshop.|Choose your model, colours and embroidery. You order and pay in the SSK Europe webshop.|Wähle Modell, Farben und Stickerei. Bestellen und bezahlen kannst du im SSK-Europe-Webshop.|Scegli modello, colori e ricamo. Ordini e paghi nel webshop SSK Europe.|Elige modelo, colores y bordado. Pides y pagas en la tienda online de SSK Europe.
+Ontwerp je handschoen|Design your glove|Gestalte deinen Handschuh|Crea il tuo guanto|Diseña tu guante
+Ontwerp je eigen handschoen|Design your own glove|Gestalte deinen eigenen Handschuh|Crea il tuo guanto|Diseña tu propio guante
+Bekijk wat je kunt kiezen|See what you can choose|Sieh, was du wählen kannst|Guarda cosa puoi scegliere|Mira lo que puedes elegir
+Voor jullie club|For your club|Für euren Verein|Per la vostra società|Para vuestro club
+Op aanvraag|On request|Auf Anfrage|Su richiesta|Bajo pedido
+Binnenkort|Coming soon|Demnächst|Prossimamente|Próximamente
+Rood ABF-clubshirt uit het SSK Europe-assortiment|Red ABF club jersey from the SSK Europe range|Rotes ABF-Vereinstrikot aus dem SSK-Europe-Sortiment|Casacca rossa ABF dell’assortimento SSK Europe|Camiseta roja del club ABF del surtido de SSK Europe
+Clubvoorbeeld · ABF|Club example · ABF|Vereinsbeispiel · ABF|Esempio società · ABF|Ejemplo de club · ABF
+Eén team. Jullie kleuren.|One team. Your colours.|Ein Team. Eure Farben.|Una squadra. I vostri colori.|Un equipo. Vuestros colores.
+Wil je alvast een tenue met clublogo, namen en nummers? Vraag ons per mail naar de mogelijkheden.|Already want a uniform with club logo, names and numbers? Email us about the options.|Möchtest du schon jetzt ein Outfit mit Vereinslogo, Namen und Nummern? Frag uns per E-Mail nach den Möglichkeiten.|Vuoi già una divisa con logo, nomi e numeri? Chiedici le possibilità via e-mail.|¿Quieres ya una equipación con logo, nombres y números? Pregúntanos por correo.
+Vraag naar custom teamkleding|Ask about custom team clothing|Nach individueller Teamkleidung fragen|Chiedi dell’abbigliamento personalizzato|Pregunta por ropa de equipo a medida
+Voor je team|For your team|Für dein Team|Per la tua squadra|Para tu equipo
+Specificatie|Specification|Spezifikation|Specifica|Especificación
+Zwart-witte SSK ProEdge-tas als productvoorbeeld|Black and white SSK ProEdge bag as an example|Schwarz-weiße SSK-ProEdge-Tasche als Beispiel|Borsa SSK ProEdge bianca e nera come esempio|Bolsa SSK ProEdge blanca y negra como ejemplo
+SSK ProEdge · productvoorbeeld|SSK ProEdge · product example|SSK ProEdge · Produktbeispiel|SSK ProEdge · esempio di prodotto|SSK ProEdge · ejemplo de producto
+Klaar voor de uitwedstrijd.|Ready for the away game.|Bereit fürs Auswärtsspiel.|Pronti per la trasferta.|Listos para jugar fuera.
+Kies je model, materiaal en kleuren. Bewaar je specificatie en vraag SSK Europe daarna om een offerte.|Choose your model, material and colours. Save your specification and then ask SSK Europe for a quote.|Wähle Modell, Material und Farben. Speichere deine Spezifikation und frage SSK Europe danach nach einem Angebot.|Scegli modello, materiale e colori. Salva la specifica e chiedi poi un preventivo a SSK Europe.|Elige modelo, material y colores. Guarda la especificación y pide después presupuesto a SSK Europe.
+Ontwerp jullie tas|Design your bag|Gestaltet eure Tasche|Create la vostra borsa|Diseñad vuestra bolsa
+Tassen voor je team|Bags for your team|Taschen für dein Team|Borse per la tua squadra|Bolsas para tu equipo
+Liever je eigen handschoen?|Prefer your own glove?|Lieber dein eigener Handschuh?|Preferisci un guanto tutto tuo?|¿Prefieres tu propio guante?
+Liever je|Rather have your|Lieber deinen|Preferisci un|¿Prefieres tu
+eigen|own|eigenen|tutto tuo|propio
+handschoen?|glove?|Handschuh?|guanto?|guante?
+Gebouwd|Built|Gemacht|Fatti|Hechos
+voor het|for the|für das|per il|para el
+veld.|field.|Feld.|campo.|campo.
+Clubkleding, handschoenen, knuppels, ballen en helmen van SSK, Rawlings, Wilson, Easton en meer. Bestel online of kom passen in de showroom.|Club clothing, gloves, bats, balls and helmets from SSK, Rawlings, Wilson, Easton and more. Order online or try them on in the showroom.|Vereinskleidung, Handschuhe, Schläger, Bälle und Helme von SSK, Rawlings, Wilson, Easton und mehr. Bestelle online oder probiere im Showroom an.|Abbigliamento, guanti, mazze, palline e caschetti di SSK, Rawlings, Wilson, Easton e altri. Ordina online o vieni a provarli nello showroom.|Ropa de club, guantes, bates, pelotas y cascos de SSK, Rawlings, Wilson, Easton y más. Pide online o pruébatelos en el showroom.
+Bekijk nieuw binnen|See what is new|Neuheiten ansehen|Vedi le novità|Ver novedades
+Shop per categorie|Shop by category|Nach Kategorie shoppen|Acquista per categoria|Compra por categoría
+Scroll naar de webshop|Scroll to the webshop|Zum Webshop scrollen|Scorri al webshop|Baja a la tienda
+SSK Europe in cijfers|SSK Europe in figures|SSK Europe in Zahlen|SSK Europe in cifre|SSK Europe en cifras
+Werkdagen levertijd op voorraad|Working days delivery from stock|Werktage Lieferzeit ab Lager|Giorni lavorativi di consegna da magazzino|Días laborables de entrega en stock
+Artikelen in winkel en webshop|Items in shop and webshop|Artikel in Laden und Webshop|Articoli in negozio e webshop|Artículos en tienda y online
+Knuppels in de webshop|Bats in the webshop|Schläger im Webshop|Mazze nel webshop|Bates en la tienda online
+Verenigingen met clubkleding|Clubs with club clothing|Vereine mit Vereinskleidung|Società con abbigliamento dedicato|Clubes con ropa propia
+Collectie|Collection|Kollektion|Collezione|Colección
+Alle nieuwe artikelen|All new items|Alle Neuheiten|Tutti i nuovi articoli|Todos los artículos nuevos
+Vorige artikelen|Previous items|Vorherige Artikel|Articoli precedenti|Artículos anteriores
+Volgende artikelen|Next items|Nächste Artikel|Articoli successivi|Artículos siguientes
+Nieuwe artikelen|New items|Neue Artikel|Nuovi articoli|Artículos nuevos
+Vind je handschoen|Find your glove|Finde deinen Handschuh|Trova il tuo guanto|Encuentra tu guante
+Welke positie|Which position|Welche Position|In quale ruolo|¿En qué posición
+speel je?|do you play?|spielst du?|giochi?|juegas?
+Kies een positie op het veld|Choose a position on the field|Wähle eine Position auf dem Feld|Scegli un ruolo sul campo|Elige una posición en el campo
+Naar de outlet|To the outlet|Zum Outlet|Vai all’outlet|Ir al outlet
+Uitgelicht|Featured|Im Fokus|In evidenza|Destacado
+Bekijk alles|View all|Alles ansehen|Vedi tutto|Ver todo
+Productgroepen|Product groups|Produktgruppen|Gruppi di prodotti|Grupos de productos
+Kijk rond in|Look around in|Schau dich um in|Dai un’occhiata al|Date una vuelta por
+onze winkel.|our shop.|unserem Laden.|nostro negozio.|nuestra tienda.
+Wat je online ziet, ligt ook bij ons in Kwintsheul. Pas je handschoen, voel het gewicht van een knuppel en kies samen met ons de juiste maat kleding.|What you see online is also here in Kwintsheul. Try your glove, feel the weight of a bat and choose the right clothing size with us.|Was du online siehst, liegt auch bei uns in Kwintsheul. Probiere deinen Handschuh an, spüre das Gewicht eines Schlägers und finde mit uns die richtige Kleidergröße.|Quello che vedi online c’è anche da noi a Kwintsheul. Prova il guanto, senti il peso di una mazza e scegli con noi la taglia giusta.|Lo que ves online también está en Kwintsheul. Pruébate el guante, siente el peso de un bate y elige con nosotros la talla adecuada.
+Artikelen per categorie|Items per category|Artikel pro Kategorie|Articoli per categoria|Artículos por categoría
+Adres en openingstijden|Address and opening hours|Adresse und Öffnungszeiten|Indirizzo e orari|Dirección y horario
+Stel een SSK Pro Custom samen: web, leer, twintig kleuren, logo's en je naam op de duim. Je ziet hem meteen van vier kanten.|Put together an SSK Pro Custom: web, leather, twenty colours, logos and your name on the thumb. You see it from four sides right away.|Stelle einen SSK Pro Custom zusammen: Web, Leder, zwanzig Farben, Logos und dein Name auf dem Daumen. Du siehst ihn sofort von vier Seiten.|Componi un SSK Pro Custom: web, pelle, venti colori, loghi e il tuo nome sul pollice. Lo vedi subito da quattro lati.|Crea un SSK Pro Custom: red, piel, veinte colores, logos y tu nombre en el pulgar. Lo ves al momento por los cuatro lados.
+Stappen in de customizer|Steps in the customizer|Schritte im Customizer|Passaggi nel customizer|Pasos del customizer
+Start de customizer|Start the customizer|Customizer starten|Avvia il customizer|Abrir el customizer
+Vanaf|From|Ab|Da|Desde
+Vanaf € #|From € #|Ab € #|Da € #|Desde € #
+Open de Glove Customizer|Open the Glove Customizer|Glove Customizer öffnen|Apri il Glove Customizer|Abrir el Glove Customizer
+Over SSK|About SSK|Über SSK|Chi è SSK|Sobre SSK
+SSK begon als een kleine winkel in Kyoto, Japan.|SSK started as a small shop in Kyoto, Japan.|SSK begann als kleiner Laden in Kyoto, Japan.|SSK è nata come piccolo negozio a Kyoto, in Giappone.|SSK empezó como una pequeña tienda en Kioto, Japón.
+Vandaag maakt SSK handschoenen met de hand, van premium leer, voor spelers over de hele wereld. In Kwintsheul vind je SSK Europe, samen met de andere topmerken in honkbal en softbal.|Today SSK makes gloves by hand, from premium leather, for players all over the world. In Kwintsheul you find SSK Europe, together with the other top brands in baseball and softball.|Heute fertigt SSK Handschuhe von Hand, aus Premiumleder, für Spieler auf der ganzen Welt. In Kwintsheul findest du SSK Europe zusammen mit den anderen Topmarken im Baseball und Softball.|Oggi SSK realizza guanti a mano, in pelle pregiata, per giocatori di tutto il mondo. A Kwintsheul trovi SSK Europe insieme agli altri grandi marchi di baseball e softball.|Hoy SSK fabrica guantes a mano, con piel de primera, para jugadores de todo el mundo. En Kwintsheul está SSK Europe, junto con las demás grandes marcas de béisbol y sóftbol.
+Voor verenigingen|For clubs|Für Vereine|Per le società|Para clubes
+Clubkleding en bedrukken|Club clothing and printing|Vereinskleidung und Bedruckung|Abbigliamento società e stampa|Ropa de club y estampación
+Wedstrijdjerseys, #D-geborduurde caps, sublimatie en club- en studentenjassen. Met jullie logo, nummers en namen.|Game jerseys, #D embroidered caps, sublimation, and club and varsity jackets. With your logo, numbers and names.|Spieltrikots, #D-bestickte Caps, Sublimation sowie Vereins- und Collegejacken. Mit eurem Logo, Nummern und Namen.|Casacche da gara, cappellini con ricamo #D, sublimazione e giacche di società e college. Con il vostro logo, numeri e nomi.|Camisetas de juego, gorras con bordado #D, sublimación y chaquetas de club y universitarias. Con vuestro logo, números y nombres.
+Op voorraad (webshop)|In stock (webshop)|Auf Lager (Webshop)|Disponibile (webshop)|En stock (tienda online)
+# – # werkdagen|# – # working days|# – # Werktage|# – # giorni lavorativi|# – # días laborables
+#–# werkdagen|#–# working days|#–# Werktage|#–# giorni lavorativi|#–# días laborables
+Bedrukken op voorraad|Printing on stock items|Bedruckung ab Lager|Stampa su articoli disponibili|Estampación de artículos en stock
+Standaard wedstrijdkleding|Standard game wear|Standard-Spielkleidung|Abbigliamento da gara standard|Ropa de juego estándar
+#–# weken|#–# weeks|#–# Wochen|#–# settimane|#–# semanas
+Speciale broeken|Special pants|Spezielle Hosen|Pantaloni speciali|Pantalones especiales
+circa #–# weken|about #–# weeks|ca. #–# Wochen|circa #–# settimane|unas #–# semanas
+Custom jerseys en jassen|Custom jerseys and jackets|Individuelle Trikots und Jacken|Casacche e giacche personalizzate|Camisetas y chaquetas a medida
+Teamkleding op maat · binnenkort|Custom team clothing · coming soon|Teamkleidung nach Maß · demnächst|Abbigliamento su misura · prossimamente|Ropa de equipo a medida · próximamente
+Training en wedstrijd|Training and game|Training und Spiel|Allenamento e gara|Entrenamiento y partido
+Honkbal- en softbalkleding|Baseball and softball clothing|Baseball- und Softballkleidung|Abbigliamento da baseball e softball|Ropa de béisbol y sóftbol
+Jerseys, honkbalbroeken en windbreakers. Van de training tot de eerste pitch.|Jerseys, baseball pants and windbreakers. From practice to the first pitch.|Trikots, Baseballhosen und Windbreaker. Vom Training bis zum ersten Pitch.|Casacche, pantaloni da baseball e giacche a vento. Dall’allenamento al primo lancio.|Camisetas, pantalones de béisbol y cortavientos. Del entrenamiento al primer lanzamiento.
+Bekijk kleding|See clothing|Kleidung ansehen|Vedi abbigliamento|Ver ropa
+Voorverkoop|Pre-sale|Vorverkauf|Prevendita|Preventa
+Voorverkoop aanbieding ballen #. Bestel nu voor het nieuwe seizoen.|Pre-sale offer on balls #. Order now for the new season.|Vorverkaufsangebot Bälle #. Jetzt für die neue Saison bestellen.|Offerta prevendita palline #. Ordina ora per la nuova stagione.|Oferta de preventa de pelotas #. Pide ya para la nueva temporada.
+Bekijk in de webshop|See in the webshop|Im Webshop ansehen|Vedi nel webshop|Ver en la tienda online
+Bezoek onze honkbalwinkel.|Visit our baseball shop.|Besuche unseren Baseballladen.|Visita il nostro negozio di baseball.|Visita nuestra tienda de béisbol.
+Bekijk en vergelijk kleding, handschoenen, knuppels en ander materiaal in onze winkel in Kwintsheul.|See and compare clothing, gloves, bats and other gear in our shop in Kwintsheul.|Sieh und vergleiche Kleidung, Handschuhe, Schläger und anderes Material in unserem Laden in Kwintsheul.|Guarda e confronta abbigliamento, guanti, mazze e altro materiale nel nostro negozio di Kwintsheul.|Mira y compara ropa, guantes, bates y otro material en nuestra tienda de Kwintsheul.
+Winkel op Google Maps|Shop on Google Maps|Laden auf Google Maps|Negozio su Google Maps|Tienda en Google Maps
+Kijk rond op Google Maps|Look around on Google Maps|Umsehen auf Google Maps|Esplora su Google Maps|Date una vuelta en Google Maps
+Start de rondleiding|Start the tour|Rundgang starten|Inizia la visita|Empezar la visita
+Laadt Google Maps|Loads Google Maps|Lädt Google Maps|Carica Google Maps|Carga Google Maps
+Opent in een nieuw venster|Opens in a new window|Öffnet in einem neuen Fenster|Si apre in una nuova finestra|Se abre en una ventana nueva
+#°-rondleiding door de winkel van SSK Europe|#° tour of the SSK Europe shop|#°-Rundgang durch den Laden von SSK Europe|Visita a #° del negozio SSK Europe|Visita de #° por la tienda de SSK Europe
+Korte stop|Shortstop|Shortstop|Interbase|Campocorto
+Eerste honk|First base|First Base|Prima base|Primera base
+Tweede honk|Second base|Second Base|Seconda base|Segunda base
+Derde honk|Third base|Third Base|Terza base|Tercera base
+Linksveld|Left field|Left Field|Esterno sinistro|Jardín izquierdo
+Midveld|Centre field|Center Field|Esterno centro|Jardín central
+Rechtsveld|Right field|Right Field|Esterno destro|Jardín derecho
+Slagman|Batter|Batter|Battitore|Bateador
+Positie #|Position #|Position #|Ruolo #|Posición #
+Kort en ondiep, zodat de bal snel van handschoen naar werphand gaat. Meestal # tot # inch.|Short and shallow, so the ball moves quickly from glove to throwing hand. Usually # to # inches.|Kurz und flach, damit der Ball schnell vom Handschuh in die Wurfhand kommt. Meist # bis # Zoll.|Corto e poco profondo, così la palla passa veloce dal guanto alla mano di lancio. Di solito da # a # pollici.|Corto y poco profundo, para pasar la bola rápido del guante a la mano de lanzar. Normalmente de # a # pulgadas.
+Een gesloten web, zodat de slagman je grip niet ziet. Meestal # tot # inch.|A closed web, so the batter cannot see your grip. Usually # to # inches.|Ein geschlossenes Web, damit der Batter deinen Griff nicht sieht. Meist # bis # Zoll.|Un web chiuso, così il battitore non vede la tua presa. Di solito da # a # pollici.|Una red cerrada, para que el bateador no vea tu agarre. Normalmente de # a # pulgadas.
+Een mitt met extra vulling, gemaakt voor honderden worpen per wedstrijd. Meestal # tot # inch.|A mitt with extra padding, made for hundreds of pitches per game. Usually # to # inches.|Ein Mitt mit extra Polsterung, gemacht für hunderte Würfe pro Spiel. Meist # bis # Zoll.|Un guanto con imbottitura extra, fatto per centinaia di lanci a partita. Di solito da # a # pollici.|Un guante con relleno extra, hecho para cientos de lanzamientos por partido. Normalmente de # a # pulgadas.
+Een lange, diepe mitt waarmee je lage en wijde aangooien opschept.|A long, deep mitt that scoops up low and wide throws.|Ein langer, tiefer Mitt, mit dem du tiefe und weite Würfe aufnimmst.|Un guanto lungo e profondo per raccogliere tiri bassi e larghi.|Un guante largo y profundo para recoger tiros bajos y abiertos.
+Lang en diep, voor hoge ballen en extra bereik. Meestal # tot # inch.|Long and deep, for fly balls and extra reach. Usually # to # inches.|Lang und tief, für hohe Bälle und mehr Reichweite. Meist # bis # Zoll.|Lungo e profondo, per palle alte e maggiore portata. Di solito da # a # pollici.|Largo y profundo, para bolas altas y más alcance. Normalmente de # a # pulgadas.
+Knuppel, slaghandschoenen en helm: alles voor aan slag.|Bat, batting gloves and helmet: everything for your at-bat.|Schläger, Batting Gloves und Helm: alles für deinen At-Bat.|Mazza, guanti da battuta e caschetto: tutto per il turno di battuta.|Bate, guantes de bateo y casco: todo para tu turno al bate.
+Bekijk # infieldhandschoenen|See # infield gloves|# Infield-Handschuhe ansehen|Vedi # guanti da interno|Ver # guantes de cuadro
+Bekijk # outfieldhandschoenen|See # outfield gloves|# Outfield-Handschuhe ansehen|Vedi # guanti da esterno|Ver # guantes de jardín
+Bekijk # knuppels|See # bats|# Schläger ansehen|Vedi # mazze|Ver # bates
+Bekijk handschoenen|See gloves|Handschuhe ansehen|Vedi guanti|Ver guantes
+Tot|Up to|Bis zu|Fino al|Hasta
+korting.|off.|Rabatt.|di sconto.|de descuento.
+# artikelen in de outlet, van handschoenen tot knuppels en catcheruitrusting.|# items in the outlet, from gloves to bats and catcher's gear.|# Artikel im Outlet, von Handschuhen bis zu Schlägern und Catcher-Ausrüstung.|# articoli nell’outlet, dai guanti alle mazze e all’attrezzatura da ricevitore.|# artículos en el outlet, de guantes a bates y equipo de receptor.
+# artikelen|# items|# Artikel|# articoli|# artículos
+Jerseys, jassen en broeken|Jerseys, jackets and pants|Trikots, Jacken und Hosen|Casacche, giacche e pantaloni|Camisetas, chaquetas y pantalones
+BBCOR, USA, fastpitch, hout|BBCOR, USA, fastpitch, wood|BBCOR, USA, Fastpitch, Holz|BBCOR, USA, fastpitch, legno|BBCOR, USA, fastpitch, madera
+Wedstrijd- en trainingskleding|Game and training clothing|Spiel- und Trainingskleidung|Abbigliamento da gara e allenamento|Ropa de juego y entrenamiento
+Honkbal, softbal en training|Baseball, softball and training|Baseball, Softball und Training|Baseball, softball e allenamento|Béisbol, sóftbol y entrenamiento
+Veld, catcher en eerste honk|Fielding, catcher and first base|Feld, Catcher und First Base|Campo, ricevitore e prima base|Campo, receptor y primera base
+Slaghelmen en faceguards|Batting helmets and face guards|Schlaghelme und Faceguards|Caschetti e protezioni viso|Cascos de bateo y protectores faciales
+Handschoenen en bescherming|Gloves and protection|Handschuhe und Schutz|Guanti e protezioni|Guantes y protección
+Cardinal / Wit|Cardinal / White|Cardinal / Weiß|Cardinal / Bianco|Cardinal / Blanco
+Zalm / Mint|Salmon / Mint|Lachs / Mint|Salmone / Menta|Salmón / Menta
+Zwart / Goud|Black / Gold|Schwarz / Gold|Nero / Oro|Negro / Dorado
+Roze / Wit|Pink / White|Rosa / Weiß|Rosa / Bianco|Rosa / Blanco
+Zwart / Grijs|Black / Grey|Schwarz / Grau|Nero / Grigio|Negro / Gris
+Nederland|Netherlands|Niederlande|Paesi Bassi|Países Bajos
+Probeer het zelf|Try it yourself|Probier es selbst|Provalo tu|Pruébalo
+Kies een startpunt: blanco of een van de kleurinspiraties.|Choose a starting point: blank or one of the colour ideas.|Wähle einen Startpunkt: leer oder eine der Farbideen.|Scegli un punto di partenza: vuoto o una delle idee colore.|Elige un punto de partida: en blanco o una de las ideas de color.
+Start|Start|Start|Inizio|Inicio
+Werphand, positie, maat van #|Throwing hand, position, size from #|Wurfhand, Position, Größe von #|Mano di lancio, ruolo, misura da #|Mano de lanzar, posición, tamaño desde #
+Werphand, positie, maat van #" tot #" en een vingerpad.|Throwing hand, position, size from #" to #" and a finger pad.|Wurfhand, Position, Größe von #" bis #" und ein Fingerpad.|Mano di lancio, ruolo, misura da #" a #" e un finger pad.|Mano de lanzar, posición, tamaño de #" a #" y una almohadilla para el dedo.
+Hand, maat & vingerbescherming|Hand, size & finger protection|Hand, Größe & Fingerschutz|Mano, misura e protezione dito|Mano, tamaño y protección del dedo
+H-Web, Spiral I-Web, Standard I-Web, Cross-web of Spilce-web.|H-Web, Spiral I-Web, Standard I-Web, Cross-web or Spilce-web.|H-Web, Spiral I-Web, Standard I-Web, Cross-web oder Spilce-web.|H-Web, Spiral I-Web, Standard I-Web, Cross-web o Spilce-web.|H-Web, Spiral I-Web, Standard I-Web, Cross-web o Spilce-web.
+Type web|Web type|Web-Typ|Tipo di web|Tipo de red
+# onderdelen, elk in een eigen kleur. Ook crocodile pattern.|# parts, each in its own colour. Also in crocodile pattern.|# Teile, jedes in eigener Farbe. Auch mit Krokomuster.|# parti, ognuna del suo colore. Anche con motivo coccodrillo.|# piezas, cada una de su color. También con estampado de cocodrilo.
+Kies het bullet logo op de pols, van Edge Gold tot Rainbow.|Choose the bullet logo on the wrist, from Edge Gold to Rainbow.|Wähle das Bullet-Logo am Handgelenk, von Edge Gold bis Rainbow.|Scegli il bullet logo sul polso, da Edge Gold a Rainbow.|Elige el bullet logo de la muñeca, de Edge Gold a Rainbow.
+Logo's|Logos|Logos|Loghi|Logos
+Borduur je naam op de duim en initialen of nummer in de cirkel.|Embroider your name on the thumb and initials or a number in the circle.|Lass deinen Namen auf den Daumen und Initialen oder Nummer in den Kreis sticken.|Ricama il tuo nome sul pollice e iniziali o numero nel cerchio.|Borda tu nombre en el pulgar e iniciales o número en el círculo.
+Naam op de handschoen|Name on the glove|Name auf dem Handschuh|Nome sul guanto|Nombre en el guante
+Je handschoen van vier kanten, alle keuzes op een rij, en bestellen.|Your glove from four sides, all choices listed, and order.|Dein Handschuh von vier Seiten, alle Auswahlen im Überblick, und bestellen.|Il tuo guanto da quattro lati, tutte le scelte in fila, e ordina.|Tu guante por los cuatro lados, todas las opciones en una lista, y pedir.
+Controleren|Check|Prüfen|Controllo|Revisar
+Openingstijden tijdens de feestdagen|Holiday opening hours|Öffnungszeiten an den Feiertagen|Orari durante le feste|Horario en fiestas
+Fijne feestdagen|Happy holidays|Frohe Feiertage|Buone feste|Felices fiestas
+Onze showroom is gesloten op|Our showroom is closed on|Unser Showroom ist geschlossen am|Il nostro showroom è chiuso il|Nuestro showroom cierra el
+Online bestellen kan gewoon.|You can still order online.|Online bestellen geht wie gewohnt.|Gli ordini online restano aperti.|Se puede pedir online con normalidad.
+Ontwerp je eigen SSK Pro Custom. Kies je web, het leer, de veters, de logo's en je naam: elke keuze zie je meteen op de handschoen, van vier kanten.|Design your own SSK Pro Custom. Choose your web, leather, laces, logos and name: you see every choice on the glove right away, from four sides.|Gestalte deinen eigenen SSK Pro Custom. Wähle Web, Leder, Schnürung, Logos und deinen Namen: Jede Auswahl siehst du sofort am Handschuh, von vier Seiten.|Crea il tuo SSK Pro Custom. Scegli web, pelle, lacci, loghi e nome: vedi subito ogni scelta sul guanto, da quattro lati.|Diseña tu propio SSK Pro Custom. Elige la red, la piel, los cordones, los logos y tu nombre: ves cada elección al momento en el guante, por los cuatro lados.
+Start met ontwerpen|Start designing|Jetzt gestalten|Inizia a creare|Empieza a diseñar
+Wat kun je kiezen?|What can you choose?|Was kannst du wählen?|Cosa puoi scegliere?|¿Qué puedes elegir?
+Wat je kunt kiezen|What you can choose|Was du wählen kannst|Cosa puoi scegliere|Qué puedes elegir
+Jouw positie|Your position|Deine Position|Il tuo ruolo|Tu posición
+Gemaakt voor waar jij speelt|Made for where you play|Gemacht für deine Position|Fatto per dove giochi|Hecho para donde juegas
+Waar sta je in het veld? Bij elke positie staan de maten die erbij passen en de webs die SSK in die maten maakt. Het is advies: elke maat is te bestellen en elk onderdeel pas je daarna nog aan.|Where do you play? Each position shows the sizes that suit it and the webs SSK makes in those sizes. It is advice: every size can be ordered and you can still change every part.|Wo stehst du auf dem Feld? Zu jeder Position findest du passende Größen und die Webs, die SSK in diesen Größen fertigt. Es ist eine Empfehlung: Jede Größe ist bestellbar und jedes Teil kannst du danach noch ändern.|Dove giochi? Per ogni ruolo trovi le misure adatte e i web che SSK produce in quelle misure. È un consiglio: ogni misura è ordinabile e puoi ancora cambiare ogni parte.|¿Dónde juegas? En cada posición ves los tamaños adecuados y las redes que SSK fabrica en ellos. Es un consejo: puedes pedir cualquier tamaño y cambiar después cada pieza.
+Jij bepaalt elk onderdeel|You decide every part|Du bestimmst jedes Teil|Decidi tu ogni parte|Tú decides cada pieza
+De customizer loopt in zeven stappen. Dit is wat er in elke stap te kiezen valt; klik een stap aan om er direct te beginnen.|The customizer has seven steps. This is what you choose in each step; click a step to start right there.|Der Customizer hat sieben Schritte. Das wählst du in jedem Schritt; klicke auf einen Schritt, um direkt dort zu beginnen.|Il customizer ha sette passaggi. Ecco cosa scegli in ognuno; clicca un passaggio per iniziare da lì.|El customizer tiene siete pasos. Esto es lo que eliges en cada uno; haz clic en un paso para empezar ahí.
+Startpunten|Starting points|Startpunkte|Punti di partenza|Puntos de partida
+Begin vanuit een handschoen|Start from a glove|Beginne mit einem Handschuh|Parti da un guanto|Empieza con un guante
+Kies een kleurstelling als startpunt of begin blanco. In de customizer verander je daarna alles wat je wilt.|Choose a colour scheme as a starting point or begin blank. In the customizer you can then change anything you like.|Wähle eine Farbkombination als Startpunkt oder beginne leer. Im Customizer änderst du danach alles, was du willst.|Scegli una combinazione di colori o parti da zero. Nel customizer poi cambi tutto quello che vuoi.|Elige una combinación de colores o empieza en blanco. En el customizer cambias después todo lo que quieras.
+Klaar om de jouwe te bouwen?|Ready to build yours?|Bereit, deinen zu bauen?|Pronto a creare il tuo?|¿Listo para crear el tuyo?
+Liever uit voorraad? Bekijk handschoenen|Prefer one from stock? See gloves|Lieber ab Lager? Handschuhe ansehen|Preferisci uno pronto? Vedi i guanti|¿Prefieres uno en stock? Ver guantes
+Liever uit voorraad?|Prefer one from stock?|Lieber ab Lager?|Preferisci uno pronto?|¿Prefieres uno en stock?
+# onderdelen in kleur · # webs · # maten · # kanten|# coloured parts · # webs · # sizes · # sides|# farbige Teile · # Webs · # Größen · # Seiten|# parti a colori · # web · # misure · # lati|# piezas de color · # redes · # tamaños · # lados
+Binnenveld|Infield|Infield|Interni|Cuadro interior
+Buitenveld|Outfield|Outfield|Esterni|Jardines
+Derde honk / pitcher|Third base / pitcher|Third Base / Pitcher|Terza base / lanciatore|Tercera base / lanzador
+Geadviseerde maten|Recommended sizes|Empfohlene Größen|Misure consigliate|Tamaños recomendados
+# webs in deze maten|# webs in these sizes|# Webs in diesen Größen|# web in queste misure|# redes en estos tamaños
+Start met dit model|Start with this model|Mit diesem Modell starten|Inizia da questo modello|Empezar con este modelo
+Weet ik nog niet|Not sure yet|Weiß ich noch nicht|Non lo so ancora|Aún no lo sé
+Rechts- of linkshandig, # maten van #" tot #", met of zonder vingerpad of vingerkap.|Right or left-handed, # sizes from #" to #", with or without a finger pad or finger hood.|Rechts- oder linkshändig, # Größen von #" bis #", mit oder ohne Fingerpad oder Fingerkappe.|Destro o mancino, # misure da #" a #", con o senza finger pad o finger hood.|Diestro o zurdo, # tamaños de #" a #", con o sin almohadilla o capucha para el dedo.
+Vingerbescherming|Finger protection|Fingerschutz|Protezione dito|Protección del dedo
+Geen|None|Keine|Nessuna|Ninguna
+Vingerpad|Finger pad|Fingerpad|Finger pad|Almohadilla
+Vingerkap|Finger hood|Fingerkappe|Finger hood|Capucha
+# webs. Niet elk web is er in elke maat: onder elk web staan de maten waarin SSK het maakt.|# webs. Not every web comes in every size: below each web you see the sizes SSK makes it in.|# Webs. Nicht jedes Web gibt es in jeder Größe: Unter jedem Web stehen die Größen, in denen SSK es fertigt.|# web. Non tutti esistono in ogni misura: sotto ogni web trovi le misure in cui SSK lo produce.|# redes. No todas existen en todos los tamaños: debajo de cada una ves en cuáles la fabrica SSK.
+# onderdelen, elk in een eigen kleur: # leerkleuren, # veterkleuren en # stikselkleuren. De achterkant kan ook in crocodile pattern.|# parts, each in its own colour: # leather colours, # lace colours and # stitching colours. The back can also be in crocodile pattern.|# Teile, jedes in eigener Farbe: # Lederfarben, # Schnürfarben und # Nahtfarben. Die Rückseite gibt es auch mit Krokomuster.|# parti, ognuna del suo colore: # colori di pelle, # di lacci e # di cuciture. Il dorso può avere anche il motivo coccodrillo.|# piezas, cada una de su color: # colores de piel, # de cordón y # de costura. El dorso también puede llevar estampado de cocodrilo.
+# logo's voor op de pols, van Edge Gold tot Rainbow.|# logos for the wrist, from Edge Gold to Rainbow.|# Logos fürs Handgelenk, von Edge Gold bis Rainbow.|# loghi per il polso, da Edge Gold a Rainbow.|# logos para la muñeca, de Edge Gold a Rainbow.
+Je naam op de duim in # letterstijlen, een nummer, en een vlag van # landen op de wijsvinger.|Your name on the thumb in # letter styles, a number, and a flag of # countries on the index finger.|Dein Name auf dem Daumen in # Schriftarten, eine Nummer und eine Flagge aus # Ländern auf dem Zeigefinger.|Il tuo nome sul pollice in # stili, un numero e una bandiera tra # Paesi sull’indice.|Tu nombre en el pulgar en # estilos de letra, un número y una bandera de # países en el índice.
+Je handschoen van vier kanten en al je keuzes op een rij. Je ontwerp wordt in je browser bewaard en je deelt het als link of als ontwerpcode.|Your glove from four sides with all your choices listed. Your design is kept in your browser and you share it as a link or a design code.|Dein Handschuh von vier Seiten und alle Auswahlen im Überblick. Dein Design wird im Browser gespeichert und du teilst es als Link oder Designcode.|Il tuo guanto da quattro lati e tutte le tue scelte. Il design resta nel browser e lo condividi come link o codice.|Tu guante por los cuatro lados y todas tus elecciones. El diseño se guarda en tu navegador y lo compartes como enlace o código.
+Blanco beginnen|Start blank|Leer beginnen|Parti da zero|Empezar en blanco
+Offerte op maat|Custom quote|Individuelles Angebot|Preventivo su misura|Presupuesto a medida
+Naar de collectie|To the collection|Zur Kollektion|Vai alla collezione|Ver la colección
+Opslaan lukt niet. Controleer je browserinstellingen.|Saving failed. Check your browser settings.|Speichern nicht möglich. Prüfe deine Browsereinstellungen.|Impossibile salvare. Controlla le impostazioni del browser.|No se puede guardar. Revisa la configuración del navegador.
+Prijs op aanvraag|Price on request|Preis auf Anfrage|Prezzo su richiesta|Precio a consultar
+Open een artikel om het hier terug te vinden.|Open an item to find it back here.|Öffne einen Artikel, um ihn hier wiederzufinden.|Apri un articolo per ritrovarlo qui.|Abre un artículo para encontrarlo aquí.
+Wat zoek je?|What are you looking for?|Was suchst du?|Cosa cerchi?|¿Qué buscas?
+Catcher en trainingssets|Catcher and training sets|Catcher- und Trainingssets|Set da ricevitore e allenamento|Conjuntos de receptor y entrenamiento
+Een ondiepe pocket helpt bij snel overgooien.|A shallow pocket helps with quick transfers.|Eine flache Pocket hilft beim schnellen Umgreifen.|Una tasca poco profonda aiuta nei passaggi rapidi.|Un bolsillo poco profundo ayuda a soltar la bola rápido.
+Een diepere pocket helpt bij hoge ballen.|A deeper pocket helps with fly balls.|Eine tiefere Pocket hilft bei hohen Bällen.|Una tasca più profonda aiuta con le palle alte.|Un bolsillo más profundo ayuda con las bolas altas.
+Kies een catchermitt met extra padding.|Choose a catcher's mitt with extra padding.|Wähle einen Catcher-Mitt mit extra Polsterung.|Scegli un guanto da ricevitore con imbottitura extra.|Elige un guante de receptor con relleno extra.
+Een gesloten web houdt je grip uit zicht.|A closed web hides your grip.|Ein geschlossenes Web verdeckt deinen Griff.|Un web chiuso nasconde la presa.|Una red cerrada oculta tu agarre.
+Zoek een first base mitt met een lang vangvlak.|Look for a first base mitt with a long catching area.|Suche einen First-Base-Mitt mit langer Fangfläche.|Cerca un guanto da prima base con superficie di presa lunga.|Busca un guante de primera base con superficie de atrape larga.
+Controleer ook de toegestane lengte en drop bij je club.|Also check the permitted length and drop with your club.|Prüfe auch die erlaubte Länge und den Drop bei deinem Verein.|Controlla anche lunghezza e drop ammessi con la tua società.|Consulta también la longitud y el drop permitidos en tu club.
+Controleer het USA Baseball-logo bij het artikel.|Check the item for the USA Baseball logo.|Achte beim Artikel auf das USA-Baseball-Logo.|Controlla il logo USA Baseball sull’articolo.|Comprueba el logo USA Baseball en el artículo.
+Voor kunstgras en training.|For artificial turf and training.|Für Kunstrasen und Training.|Per erba sintetica e allenamento.|Para césped artificial y entrenamiento.
+Controleer of je veld metalen spikes toestaat.|Check whether your field allows metal cleats.|Prüfe, ob auf deinem Platz Metall-Spikes erlaubt sind.|Controlla se il tuo campo ammette i tacchetti in metallo.|Comprueba si tu campo permite tacos de metal.
+Voor gras en gravel met vaste kunststof noppen.|For grass and dirt, with moulded plastic studs.|Für Rasen und Sand, mit festen Kunststoffstollen.|Per erba e terra rossa, con tacchetti fissi in plastica.|Para césped y tierra, con tacos fijos de plástico.
+Je kunt drie artikelen vergelijken. Verwijder er eerst één.|You can compare three items. Remove one first.|Du kannst drei Artikel vergleichen. Entferne zuerst einen.|Puoi confrontare tre articoli. Prima rimuovine uno.|Puedes comparar tres artículos. Quita uno antes.
+Deel clubshop|Share club shop|Vereinsshop teilen|Condividi negozio società|Compartir tienda del club
+Open clubshop|Open club shop|Vereinsshop öffnen|Apri negozio società|Abrir tienda del club
+Kopieer link|Copy link|Link kopieren|Copia link|Copiar enlace
+Kopieer de link|Copy the link|Link kopieren|Copia il link|Copia el enlace
+Kopieer deze link|Copy this link|Diesen Link kopieren|Copia questo link|Copia este enlace
+Gekopieerd|Copied|Kopiert|Copiato|Copiado
+Teamlijst|Team list|Teamliste|Elenco squadra|Lista de equipo
+Teambestelling|Team order|Teambestellung|Ordine di squadra|Pedido de equipo
+Teambestelling met één link|Team order with one link|Teambestellung mit einem Link|Ordine di squadra con un link|Pedido de equipo con un enlace
+Maak een lijst voor je team. Namen en nummers zijn wensen voor bedrukking. Controleer de mogelijkheden en kosten bij SSK. Deze lijst plaatst geen bestelling.|Make a list for your team. Names and numbers are printing requests. Check the options and costs with SSK. This list does not place an order.|Erstelle eine Liste für dein Team. Namen und Nummern sind Wünsche für die Bedruckung. Kläre Möglichkeiten und Kosten mit SSK. Diese Liste ist keine Bestellung.|Crea un elenco per la tua squadra. Nomi e numeri sono richieste di stampa. Verifica possibilità e costi con SSK. Questo elenco non è un ordine.|Haz una lista para tu equipo. Los nombres y números son peticiones de estampación. Consulta opciones y costes con SSK. Esta lista no es un pedido.
+Controleer bij SSK|Check with SSK|Bei SSK erfragen|Verifica con SSK|Consultar con SSK
+Verwijder regel|Remove line|Zeile entfernen|Rimuovi riga|Quitar línea
++ Regel|+ Line|+ Zeile|+ Riga|+ Línea
+Download teamlijst|Download team list|Teamliste herunterladen|Scarica elenco|Descargar lista
+Geen gegevens|No data|Keine Daten|Nessun dato|Sin datos
+Ander artikel|Other item|Anderer Artikel|Altro articolo|Otro artículo
+Snel bekijken|Quick view|Schnellansicht|Vista rapida|Vista rápida
+Artikel ophalen…|Loading item…|Artikel wird geladen…|Caricamento articolo…|Cargando artículo…
+Artikelen ophalen…|Loading items…|Artikel werden geladen…|Caricamento articoli…|Cargando artículos…
+Bekijk product en opties|See product and options|Produkt und Optionen ansehen|Vedi prodotto e opzioni|Ver producto y opciones
+Open het product om de gegevens te bekijken.|Open the product to see the details.|Öffne das Produkt, um die Angaben zu sehen.|Apri il prodotto per vedere i dettagli.|Abre el producto para ver los datos.
+Bekijk de beschikbare uitvoering op de productpagina.|See the available version on the product page.|Die verfügbare Ausführung findest du auf der Produktseite.|Vedi la versione disponibile nella pagina prodotto.|Consulta la versión disponible en la página del producto.
+Prijs en voorraad controleren…|Checking price and stock…|Preis und Bestand werden geprüft…|Controllo prezzo e disponibilità…|Comprobando precio y disponibilidad…
+Controleer de actuele prijs en voorraad via de productpagina.|Check the current price and stock on the product page.|Prüfe aktuellen Preis und Bestand auf der Produktseite.|Controlla prezzo e disponibilità nella pagina prodotto.|Consulta el precio y la disponibilidad en la página del producto.
+Op voorraad · afrekenen en verzendkosten via CCV|In stock · checkout and shipping costs via CCV|Auf Lager · Bezahlung und Versandkosten über CCV|Disponibile · pagamento e spedizione tramite CCV|En stock · pago y gastos de envío a través de CCV
+Kies # tot # stuks|Choose # to # pieces|Wähle # bis # Stück|Scegli da # a # pezzi|Elige de # a # unidades
+Controleren…|Checking…|Wird geprüft…|Controllo…|Comprobando…
+Artikel gewijzigd|Item changed|Artikel geändert|Articolo modificato|Artículo modificado
+Bodyprotector|Chest protector|Brustschutz|Pettorina|Peto
+Complete catchersets|Complete catcher's sets|Komplette Catcher-Sets|Set completi da ricevitore|Conjuntos completos de receptor
+Trainingshandschoen|Training glove|Trainingshandschuh|Guanto da allenamento|Guante de entrenamiento
+Trainingsmateriaal|Training equipment|Trainingsmaterial|Attrezzatura da allenamento|Material de entrenamiento
+Stel je set samen|Build your set|Stelle dein Set zusammen|Componi il tuo set|Crea tu conjunto
+Sport of trainingsdoel|Sport or training goal|Sportart oder Trainingsziel|Sport o obiettivo|Deporte u objetivo
+Kies per onderdeel een artikel. De richtprijs is exclusief opties en verzending. Controleer maat en uitvoering per product.|Choose an item for each part. The guide price excludes options and shipping. Check size and version per product.|Wähle pro Teil einen Artikel. Der Richtpreis gilt ohne Optionen und Versand. Prüfe Größe und Ausführung je Produkt.|Scegli un articolo per ogni parte. Il prezzo indicativo esclude opzioni e spedizione. Controlla taglia e versione di ogni prodotto.|Elige un artículo para cada parte. El precio orientativo no incluye opciones ni envío. Comprueba talla y versión de cada producto.
+De catalogus is tijdelijk onbereikbaar. Probeer het later opnieuw.|The catalogue is temporarily unavailable. Try again later.|Der Katalog ist vorübergehend nicht erreichbar. Versuche es später erneut.|Il catalogo è temporaneamente non disponibile. Riprova più tardi.|El catálogo no está disponible por ahora. Inténtalo más tarde.
+Geen artikelen gekozen|No items chosen|Keine Artikel gewählt|Nessun articolo scelto|Ningún artículo elegido
+Kies een artikel|Choose an item|Wähle einen Artikel|Scegli un articolo|Elige un artículo
+Het eerder bewaarde artikel staat niet meer in deze lijst.|The item you saved earlier is no longer in this list.|Der zuvor gespeicherte Artikel ist nicht mehr in dieser Liste.|L’articolo salvato in precedenza non è più nell’elenco.|El artículo guardado antes ya no está en esta lista.
+Je set blijft op dit apparaat staan. Open een artikel om het te bestellen.|Your set stays on this device. Open an item to order it.|Dein Set bleibt auf diesem Gerät. Öffne einen Artikel, um ihn zu bestellen.|Il set resta su questo dispositivo. Apri un articolo per ordinarlo.|Tu conjunto se queda en este dispositivo. Abre un artículo para pedirlo.
+Prijs gedaald|Price dropped|Preis gesunken|Prezzo ridotto|Precio rebajado
+Voorbeeld bedrukking · plaatsing en kleur zijn indicatief.|Print example · position and colour are indicative.|Bedruckungsbeispiel · Position und Farbe sind ungefähr.|Esempio di stampa · posizione e colore indicativi.|Ejemplo de estampación · posición y color orientativos.
+Bekijk tenue|See uniform|Outfit ansehen|Vedi divisa|Ver equipación
+Een combinatie uit de clubshop. Vraag je club welke artikelen verplicht zijn.|A combination from the club shop. Ask your club which items are required.|Eine Kombination aus dem Vereinsshop. Frag deinen Verein, welche Artikel Pflicht sind.|Una combinazione dal negozio della società. Chiedi quali articoli sono obbligatori.|Una combinación de la tienda del club. Pregunta a tu club qué artículos son obligatorios.
+Exclusief bedrukking, maattoeslagen en verzending.|Excluding printing, size surcharges and shipping.|Ohne Bedruckung, Größenzuschläge und Versand.|Esclusi stampa, supplementi taglia e spedizione.|Sin estampación, suplementos de talla ni envío.
+Richtprijs|Guide price|Richtpreis|Prezzo indicativo|Precio orientativo
+Ook handig|Also useful|Auch praktisch|Utile anche|También útil
+Eén link voor je hele team|One link for your whole team|Ein Link für dein ganzes Team|Un link per tutta la squadra|Un enlace para todo el equipo
+Iedereen vult zelf maat, naam en nummer in. Jij krijgt één nette lijst.|Everyone fills in their own size, name and number. You get one tidy list.|Jeder trägt Größe, Name und Nummer selbst ein. Du bekommst eine saubere Liste.|Ognuno inserisce taglia, nome e numero. Tu ricevi un elenco ordinato.|Cada uno pone su talla, nombre y número. Tú recibes una lista ordenada.
+Start een teambestelling|Start a team order|Teambestellung starten|Inizia un ordine di squadra|Empezar un pedido de equipo
+Taal|Language|Sprache|Lingua|Idioma
+Mail|Email|E-Mail|E-mail|Correo
+Customizer, stap #|Customizer, step #|Customizer, Schritt #|Customizer, passaggio #|Customizer, paso #
+Bekijk de collectie van de Hoofdklasse Holland Series # in de webshop.|See the Hoofdklasse Holland Series # collection in the webshop.|Sieh dir die Kollektion der Hoofdklasse Holland Series # im Webshop an.|Scopri la collezione Hoofdklasse Holland Series # nel webshop.|Mira la colección de las Hoofdklasse Holland Series # en la tienda online.
+SSK Europe · Honkbal, softbal en clubkleding|SSK Europe · Baseball, softball and club clothing|SSK Europe · Baseball, Softball und Vereinskleidung|SSK Europe · Baseball, softball e abbigliamento società|SSK Europe · Béisbol, sóftbol y ropa de club
+SSK European Baseball Center in Kwintsheul: handschoenen, knuppels, ballen, helmen en clubkleding. Ontwerp je eigen SSK Pro Custom handschoen in de Glove Customizer.|SSK European Baseball Center in Kwintsheul, the Netherlands: gloves, bats, balls, helmets and club clothing. Design your own SSK Pro Custom glove in the Glove Customizer.|SSK European Baseball Center in Kwintsheul, Niederlande: Handschuhe, Schläger, Bälle, Helme und Vereinskleidung. Gestalte deinen eigenen SSK-Pro-Custom-Handschuh im Glove Customizer.|SSK European Baseball Center a Kwintsheul, Paesi Bassi: guanti, mazze, palline, caschetti e abbigliamento per società. Crea il tuo guanto SSK Pro Custom nel Glove Customizer.|SSK European Baseball Center en Kwintsheul, Países Bajos: guantes, bates, pelotas, cascos y ropa de club. Diseña tu propio guante SSK Pro Custom en el Glove Customizer.
+SSK Europe · Ontwerp je eigen handschoen|SSK Europe · Design your own glove|SSK Europe · Gestalte deinen eigenen Handschuh|SSK Europe · Crea il tuo guanto|SSK Europe · Diseña tu propio guante
+Honkbal en softbal in Kwintsheul. Ontwerp je eigen SSK Pro Custom handschoen.|Baseball and softball in Kwintsheul. Design your own SSK Pro Custom glove.|Baseball und Softball in Kwintsheul. Gestalte deinen eigenen SSK-Pro-Custom-Handschuh.|Baseball e softball a Kwintsheul. Crea il tuo guanto SSK Pro Custom.|Béisbol y sóftbol en Kwintsheul. Diseña tu propio guante SSK Pro Custom.
+Ontwerp je eigen SSK Pro Custom honkbalhandschoen: kies je positie, web, leer, veters, logo en naam. Bekijk wat je kunt kiezen en start de customizer.|Design your own SSK Pro Custom baseball glove: choose position, web, leather, laces, logo and name. See what you can choose and start the customizer.|Gestalte deinen eigenen SSK-Pro-Custom-Baseballhandschuh: Position, Web, Leder, Schnürung, Logo und Name. Sieh, was du wählen kannst, und starte den Customizer.|Crea il tuo guanto da baseball SSK Pro Custom: ruolo, web, pelle, lacci, logo e nome. Scopri cosa puoi scegliere e avvia il customizer.|Diseña tu propio guante de béisbol SSK Pro Custom: posición, red, piel, cordones, logo y nombre. Mira lo que puedes elegir y abre el customizer.
+Ontwerp je SSK handschoen of teamkleding. Bekijk de mogelijkheden voor custom tassen en vraag SSK Europe om advies.|Design your SSK glove or team clothing. See the options for custom bags and ask SSK Europe for advice.|Gestalte deinen SSK-Handschuh oder Teamkleidung. Entdecke die Möglichkeiten für individuelle Taschen und frag SSK Europe um Rat.|Crea il tuo guanto SSK o l’abbigliamento della squadra. Scopri le borse personalizzate e chiedi consiglio a SSK Europe.|Diseña tu guante SSK o la ropa de tu equipo. Mira las opciones de bolsas a medida y pide consejo a SSK Europe.
+Bekijk dit product bij SSK Europe: foto's, beschrijving, maten en prijs. Bestel in de webshop of kom passen in de showroom in Kwintsheul.|See this product at SSK Europe: photos, description, sizes and price. Order in the webshop or try it on in the Kwintsheul showroom.|Sieh dir dieses Produkt bei SSK Europe an: Fotos, Beschreibung, Größen und Preis. Bestelle im Webshop oder probiere im Showroom in Kwintsheul an.|Guarda questo prodotto da SSK Europe: foto, descrizione, taglie e prezzo. Ordina nel webshop o provalo nello showroom di Kwintsheul.|Mira este producto en SSK Europe: fotos, descripción, tallas y precio. Pide en la tienda online o pruébatelo en el showroom de Kwintsheul.
+Ontwerp je handschoen, teamkleding of tas|Design your glove, team clothing or bag|Gestalte Handschuh, Teamkleidung oder Tasche|Crea guanto, abbigliamento o borsa|Diseña tu guante, ropa de equipo o bolsa
+Wis|Clear|Löschen|Cancella|Borrar
+Kleur:|Colour:|Farbe:|Colore:|Color:
+Hoofdklasse Holland Series #|Hoofdklasse Holland Series #|Hoofdklasse Holland Series #|Hoofdklasse Holland Series #|Hoofdklasse Holland Series #
+# van #|# of #|# von #|# di #|# de #
+Mijn club|My club|Mein Verein|La mia società|Mi club
+Jas|Jacket|Jacke|Giacca|Chaqueta
+Trainingsshirt|Training shirt|Trainingsshirt|Maglia da allenamento|Camiseta de entrenamiento
+✓ Mijn club|✓ My club|✓ Mein Verein|✓ La mia società|✓ Mi club
+Club vergeten|Forget club|Verein vergessen|Dimentica società|Olvidar club
+verwijderen|remove|entfernen|rimuovi|quitar
+Samen vanaf € #|Together from € #|Zusammen ab € #|Insieme da € #|Juntos desde € #
+Tenue|Uniform|Spielkleidung|Divisa|Uniforme
+Er ging iets mis|Something went wrong|Etwas ist schiefgelaufen|Qualcosa è andato storto|Algo ha salido mal
+Probeer deze pagina opnieuw te laden, of ga terug naar de homepage.|Try reloading this page, or go back to the homepage.|Lade diese Seite neu oder geh zurück zur Startseite.|Prova a ricaricare la pagina o torna alla homepage.|Vuelve a cargar esta página o vuelve a la página de inicio.
+Maroon|Maroon|Weinrot|Bordeaux|Granate
+Baby Blue|Baby blue|Babyblau|Celeste|Azul celeste

@@ -1,0 +1,73 @@
+{
+  "name": "TeamOrder",
+  "type": "object",
+  "properties": {
+    "club": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "deadline": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "closed": {
+      "type": "boolean",
+      "default": false
+    },
+    "join_hash": {
+      "type": "string"
+    },
+    "manage_hash": {
+      "type": "string"
+    },
+    "bucket": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "club",
+    "items",
+    "join_hash",
+    "manage_hash",
+    "bucket",
+    "expires_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
