@@ -26,11 +26,12 @@ jobs:
       - run: python scripts/fetch_thumbs.py
       - run: python scripts/hero_cutouts.py
       - run: python scripts/card_cutouts.py
+      - run: python scripts/fetch_glove_catalog.py
       - run: python build.py
       - run: python scripts/export_storefront_catalog.py
       - name: Commit changes
         run: |
-          git add src/catalog catalog assets/thumbs assets/cut assets/cards product '*/index.html' index.html concepts
+          git add src/catalog src/glove-catalog.json catalog assets/thumbs assets/cut assets/cards product '*/index.html' index.html concepts
           if git diff --cached --quiet; then echo "Catalogue unchanged"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898333+github-actions[bot]@users.noreply.github.com" commit -m "Refresh the catalogue from the shop"
           git push

@@ -250,8 +250,12 @@ write(os.path.join(here, 'product', 'index.html'), page(rd('product.html'), '../
 
 # The Glove Customizer page (customizer/): what the customiser offers, per position and per step, and the way in.
 # Its facts and pictures come from the customiser itself; see the note at the top of src/cz.js.
+glove = json.load(open(os.path.join(src, 'glove-catalog.json'), encoding='utf-8'))  # the customiser's own catalogue (scripts/fetch_glove_catalog.py)
+cz_js = _rd('cz.js')
+assert cz_js.count('/*GLOVE_CATALOG*/') == 1
+cz_js = minjs(cz_js.replace('/*GLOVE_CATALOG*/', json.dumps(glove, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
 write(os.path.join(here, 'customizer', 'index.html'),
-      page(rd('customizer.html'), '../', {'/*CAT_CSS*/': cat_css, '/*CZ_CSS*/': rd('cz.css'), '/*CZ_JS*/': rd('cz.js')}, perf=True))
+      page(rd('customizer.html'), '../', {'/*CAT_CSS*/': cat_css, '/*CZ_CSS*/': rd('cz.css'), '/*CZ_JS*/': cz_js}, perf=True))
 
 # 404.html: what GitHub Pages shows for an address that does not exist, at any depth. Its links and files therefore
 # start at the site's own address instead of "../". On another address (a custom domain), change SITE_ROOT to "/".
