@@ -23,6 +23,7 @@ jobs:
         with: { path: ~/.rembg, key: rembg-isnet-general-use }
       - run: python scripts/fetch_catalog.py
       - run: python scripts/fetch_products.py
+      - run: python scripts/i18n_products.py build
       - run: python scripts/fetch_thumbs.py
       - run: python scripts/hero_cutouts.py
       - run: python scripts/card_cutouts.py
