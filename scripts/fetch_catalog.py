@@ -84,7 +84,8 @@ def list_all(url):
     """All products of a category or subcategory, following ?page=N until nothing new comes back."""
     seen, items, n, first = set(), [], 1, ''
     while True:
-        page = get(url + ('&' if '?' in url else '?') + 'page=%d' % n) if n > 1 else get(url)
+        # Always with a page number, the first one too: the shop forwards its bare category links to sskeurope.com.
+        page = get(url + ('&' if '?' in url else '?') + 'page=%d' % n)
         if not page:
             raise RuntimeError(f'No catalogue response from {url}, page {n}')
         if n == 1:
