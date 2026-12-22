@@ -34,8 +34,8 @@ for f in dist.glob('ssk-lang*'):
 put(dist / 'dictionaries.json', 'src/data/ssk-lang.json')
 put(HERE / 'lang/core.js', 'src/lib/language/core.js')
 put(HERE / 'lang/server.js', 'src/lib/language/server.js')
-for name, target in {'team.server.js': 'src/lib/team.server.js', 'team-page.js': 'src/lib/team-page.js', 'team.js': 'public/team.js', 'team.css': 'public/team.css', 'team-invite.js': 'public/team-invite.js',
-                     'TeamOrder.jsonc': 'base44/entities/TeamOrder.jsonc', 'TeamEntry.jsonc': 'base44/entities/TeamEntry.jsonc', 'route.js': 'src/routes/api/team.js'}.items():
+for name, target in {'team.server.js': 'base44/functions/team-order/team.server.js', 'entry.ts': 'base44/functions/team-order/entry.ts', 'team-page.js': 'src/lib/team-page.js', 'team.js': 'public/team.js', 'team.css': 'public/team.css', 'team-invite.js': 'public/team-invite.js',
+                     'TeamOrder.jsonc': 'base44/entities/TeamOrder.jsonc', 'TeamEntry.jsonc': 'base44/entities/TeamEntry.jsonc'}.items():
     put(HERE / 'team' / name, target)
 # The browser keeps a file until its address changes, so the address follows the contents.
 def mark(*names):

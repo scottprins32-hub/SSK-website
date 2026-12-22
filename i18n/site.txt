@@ -714,3 +714,4 @@ Er ging iets mis|Something went wrong|Etwas ist schiefgelaufen|Qualcosa è andat
 Probeer deze pagina opnieuw te laden, of ga terug naar de homepage.|Try reloading this page, or go back to the homepage.|Lade diese Seite neu oder geh zurück zur Startseite.|Prova a ricaricare la pagina o torna alla homepage.|Vuelve a cargar esta página o vuelve a la página de inicio.
 Maroon|Maroon|Weinrot|Bordeaux|Granate
 Baby Blue|Baby blue|Babyblau|Celeste|Azul celeste
+Honkbal en softbal|Baseball and softball|Baseball und Softball|Baseball e softball|Béisbol y sóftbol
