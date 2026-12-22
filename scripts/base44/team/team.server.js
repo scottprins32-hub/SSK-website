@@ -38,10 +38,14 @@ export function createTeams({ orders, entries, now = () => new Date(), address =
   // Answers are kept until sixty days after the deadline, or ninety days without one.
   const expiry = deadline => new Date((deadline ? Date.parse(deadline) + 60 * 86400000 : now().getTime() + 90 * 86400000)).toISOString();
   const over = order => !!order.closed || (!!order.deadline && now().toISOString().slice(0, 10) > order.deadline);
+  // Lists past their date go for good: when a list is made, and when a link is not found, which the night watch tries every night.
+  async function purge() {
+    try { for (const old of await orders.filter({ expires_at: { $lt: now().toISOString() } }, 'expires_at', 10)) if (Date.parse(old.expires_at) < now().getTime()) await wipe(old); } catch { /* Next time. */ }
+  }
   async function open(body, kind) {
     if (typeof body.id !== 'string' || !/^[a-zA-Z0-9_-]{8,60}$/.test(body.id) || typeof body.token !== 'string' || !/^[a-f0-9]{32}$/.test(body.token)) throw new TeamError('not_found', 404);
     let order; try { order = await orders.get(body.id); } catch (e) { if (e?.status && e.status !== 404) throw e; }
-    if (!order || !same(await hash(body.token), order[kind + '_hash']) || Date.parse(order.expires_at) < now().getTime()) throw new TeamError('not_found', 404);
+    if (!order || !same(await hash(body.token), order[kind + '_hash']) || Date.parse(order.expires_at) < now().getTime()) { await purge(); throw new TeamError('not_found', 404); }
     return order;
   }
   const answers = order => entries.filter({ order_id: order.id }, 'created_date', LIMITS.entries + 5);
@@ -74,7 +78,7 @@ export function createTeams({ orders, entries, now = () => new Date(), address =
       const order = { club: text(body.club, 60, true), title: text(body.title, 60), items: itemKeys(body.items), deadline: day(body.deadline, now()), expected: people(body.expected), closed: false };
       const id = await room(orders, 'order', LIMITS.ordersPerHour), join = secret(), manage = secret();
       const made = await orders.create({ ...order, bucket: id, join_hash: await hash(join), manage_hash: await hash(manage), expires_at: expiry(order.deadline) });
-      try { for (const old of await orders.filter({ expires_at: { $lt: now().toISOString() } }, 'expires_at', 3)) if (Date.parse(old.expires_at) < now().getTime()) await wipe(old); } catch { /* The next order tidies up. */ }
+      await purge();
       return { id: made.id, join, manage };
     },
     async join(body) {
