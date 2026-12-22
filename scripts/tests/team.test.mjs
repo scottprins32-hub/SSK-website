@@ -55,3 +55,8 @@ test('only the own site may call it, with a small JSON body', async () => {
   assert.equal((await send({ ...good, origin: 'https://evil.example' }, '{}')).status, 403); assert.equal((await send({ 'content-type': 'application/json' }, '{}')).status, 403); assert.equal((await send({ ...good, 'content-type': 'text/plain' }, '{}')).status, 400);
   assert.equal((await send(good, 'x'.repeat(30000))).status, 413); assert.equal((await send(good, '{')).status, 400); assert.equal((await send(good, JSON.stringify({ ...order, deadline: '' }))).status, 200);
 });
+test('a list past its date is wiped, also when only an unknown link is opened', async () => {
+  const s = setup(), run = s.team(), made = await run(order); await run({ action: 'save', id: made.id, token: made.join, name: 'Sam', lines: [line()] });
+  s.clock.now = new Date('2027-03-12T12:00:00Z'); await code(() => s.team('9')({ action: 'join', id: '0'.repeat(24), token: '0'.repeat(32) }), 'not_found');
+  assert.equal(s.orders.rows.size, 0); assert.equal(s.entries.rows.size, 0);
+});
