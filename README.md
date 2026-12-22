@@ -53,7 +53,7 @@ The products come from `src/catalog/<slug>.json`, written by `scripts/fetch_cata
 - **Wat je kunt kiezen:** one tile per step: hand, sizes and finger protection; the thirteen webs with the sizes each one comes in; the 28 leather colours; the 15 wrist logos; lettering, number and the nine flags; the review. A tile opens the customiser on that step.
 - **Begin vanuit een handschoen:** the starter colourways, and a blank start.
 
-Every fact is copied from the customiser's own catalogue (see the note at the top of `src/cz.js`); when the catalogue changes, change it there. Links into the customiser carry `?step=2` (or the step of the tile), which opens it past its own start page, and `lang=nl`. The pictures in `assets/customizer/page/` are drawn by the customiser itself.
+Every fact comes from one file, the catalogue the customiser publishes (`catalog.json`). The nightly Catalogue workflow copies it to `src/glove-catalog.json` and `build.py` puts it in the page; an open page also asks for the newest itself, so the Base44 copy follows without a new port. Nothing is typed here. Links into the customiser carry `?step=2` (or the step of the tile), which opens it past its own start page, and `lang=nl`. The pictures in `assets/customizer/page/` are drawn by the customiser itself.
 
 The homepage's customiser block links to the page ("Bekijk wat je kunt kiezen").
 

@@ -46,7 +46,9 @@ assert n == 1
 NEW_TAB = """
 ;(function () {
   const to = window.SSK.CUSTOMIZER_URL;
-  document.querySelectorAll('main a[href]').forEach(a => { if (a.href.indexOf(to) === 0) { a.target = '_blank'; a.rel = 'noopener'; } });
+  // Set at the moment of use: the page draws its cards again when the catalogue is newer than this snapshot.
+  const mark = e => { const a = e.target.closest && e.target.closest('main a[href]'); if (a && a.href.indexOf(to) === 0) { a.target = '_blank'; a.rel = 'noopener'; } };
+  ['pointerdown', 'focusin', 'click'].forEach(n => document.addEventListener(n, mark, true));
 })();
 """
 
