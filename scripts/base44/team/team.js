@@ -18,7 +18,7 @@
   const euro = n => new Intl.NumberFormat({ nl: 'nl-NL', en: 'en-IE', de: 'de-DE', it: 'it-IT', es: 'es-ES' }[lang], { style: 'currency', currency: 'EUR' }).format(n);
   const date = d => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
   async function api(body) {
-    let r; try { r = await fetch('/api/team', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) }); } catch { throw Error('err'); }
+    let r; try { r = await fetch('/api/functions/team-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) }); } catch { throw Error('err'); }
     const data = await r.json().catch(() => ({})); if (r.ok) return data;
     throw Error({ not_found: 'gone', closed: 'closed', too_many: 'many', full: 'full' }[data.error] || (r.status === 400 ? 'bad' : 'err'));
   }
